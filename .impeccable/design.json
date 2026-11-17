@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T21:34:59+00:00",
+  "title": "Design System: Joist",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Ember Orange",
+        "canonical": "oklch(70.5% 0.187 47.6)",
+        "tonalRamp": [
+          "#180500",
+          "#3f1801",
+          "#6a2e06",
+          "#9a450a",
+          "#cc5d0e",
+          "#fd7a26",
+          "#fdb794",
+          "#feeae0"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Ink on Ember",
+        "canonical": "oklch(18.7% 0.011 268.1)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404246",
+          "#5e6168",
+          "#7f8289",
+          "#a2a5ac",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ledger Paper",
+        "canonical": "oklch(97.0% 0.005 95.1)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#434240",
+          "#62615e",
+          "#83827f",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Recessed Paper",
+        "canonical": "oklch(94.6% 0.008 91.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a7a59f",
+          "#cac9c5",
+          "#efeeeb"
+        ]
+      },
+      "surface-elevated": {
+        "role": "neutral",
+        "displayName": "Clean Sheet",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(91.6% 0.011 89.7)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423d",
+          "#64615a",
+          "#85827b",
+          "#a8a59d",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Firm Rule",
+        "canonical": "oklch(85.5% 0.014 88.7)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423c",
+          "#646158",
+          "#868279",
+          "#a8a59b",
+          "#ccc9c2",
+          "#f0eee9"
+        ]
+      },
+      "border-extra": {
+        "role": "neutral",
+        "displayName": "Heavy Rule",
+        "canonical": "oklch(63.1% 0.015 88.7)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#44423b",
+          "#656157",
+          "#868278",
+          "#a9a59b",
+          "#ccc9c1",
+          "#f0eee9"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(21.8% 0.006 91.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#43423f",
+          "#62615d",
+          "#83827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(47.8% 0.011 93.7)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423d",
+          "#63615a",
+          "#84827b",
+          "#a7a59d",
+          "#cbc9c3",
+          "#efeeea"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "oklch(64.0% 0.012 89.8)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423c",
+          "#646159",
+          "#85827a",
+          "#a8a59d",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Done Green",
+        "canonical": "oklch(62.7% 0.170 149.2)",
+        "tonalRamp": [
+          "#001003",
+          "#002e0f",
+          "#045020",
+          "#047532",
+          "#029d44",
+          "#47c168",
+          "#8de09d",
+          "#cafed2"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Money-Owed Gold",
+        "canonical": "oklch(68.1% 0.142 75.8)",
+        "tonalRamp": [
+          "#120900",
+          "#342101",
+          "#593c07",
+          "#81580c",
+          "#ac7611",
+          "#d79729",
+          "#f0c07a",
+          "#ffebd1"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Urgent Red",
+        "canonical": "oklch(57.7% 0.215 27.3)",
+        "tonalRamp": [
+          "#1d0201",
+          "#4b0505",
+          "#80040a",
+          "#b80211",
+          "#e73430",
+          "#fd7568",
+          "#fdb4aa",
+          "#fee9e6"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Scrim"
+      },
+      "overlay-strong": {
+        "role": "neutral",
+        "displayName": "Strong Scrim"
+      },
+      "on-overlay": {
+        "role": "neutral",
+        "displayName": "Text on Scrim",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "big-number": {
+        "displayName": "Big number",
+        "purpose": "The headline figure in a record head."
+      },
+      "record-title": {
+        "displayName": "Record title",
+        "purpose": "The record's name in its head."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "The top bar title; the page's only h1."
+      },
+      "panel-title": {
+        "displayName": "Panel title",
+        "purpose": "Panel and section heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else; 13px under Compact (--d-text)."
+      },
+      "cell": {
+        "displayName": "Cell",
+        "purpose": "Table cells, menu items, nav links and tabs."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Uppercase section labels in --text-soft."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code-like data such as keyboard hints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 1px rgb(17 19 24 / 0.04)",
+        "purpose": "Resting whisper on buttons and cards (Ember light)."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 8px 24px rgb(17 19 24 / 0.08)",
+        "purpose": "Quiet lift; hierarchy is mostly borders (Ember light)."
+      },
+      {
+        "name": "shadow-pop",
+        "value": "0 18px 40px -12px rgb(17 17 14 / 0.22), 0 2px 6px rgb(17 17 14 / 0.06)",
+        "purpose": "Floating layers only: menus, the peek, dialogs, toasts (light scheme)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Panels and menus (100-180ms)."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for state transitions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Control and row state changes."
+      },
+      {
+        "name": "menu-pop",
+        "value": "120ms",
+        "purpose": "Menus pop in."
+      },
+      {
+        "name": "panel-slide",
+        "value": "180ms",
+        "purpose": "Toasts and the peek slide in."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "peek-floats",
+        "value": "768px"
+      },
+      {
+        "name": "rail-shows",
+        "value": "1024px"
+      },
+      {
+        "name": "record-rail-sticky",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action that moves the work on; one per view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Send estimate</button>",
+      "css": ".ds-btn { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: 14px; font-weight: 500; box-shadow: 0 1px 0 rgb(0 0 0 / 0.03); cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; } .ds-btn-primary { background: var(--accent, #f97316); border-color: color-mix(in srgb, var(--accent, #f97316) 80%, #000); color: var(--on-accent, #111318); } .ds-btn-primary:hover { background: color-mix(in srgb, var(--accent, #f97316) 78%, #000000); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action: clean sheet, hairline border, ink text.",
+      "html": "<button class=\"ds-btn-secondary\">Edit</button>",
+      "css": ".ds-btn-secondary { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: 14px; font-weight: 500; box-shadow: 0 1px 0 rgb(0 0 0 / 0.03); cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: color-mix(in srgb, var(--text, #1b1a17) 5%, transparent); } .ds-btn-secondary:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line field; the border turns accent on focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Search jobs\" />",
+      "css": ".ds-input { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; width: 16rem; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: var(--d-text, 14px); } .ds-input::placeholder { color: var(--text-soft, #8f8c84); } .ds-input:hover { border-color: var(--border-strong, #d3cfc5); } .ds-input:focus { outline: none; border-color: var(--accent, #f97316); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #f97316) 12%, transparent); }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Status with a coloured dot; the pill body is never tinted.",
+      "html": "<span class=\"ds-pill\"><span class=\"ds-pill-dot ds-pill-danger\"></span>Overdue</span> <span class=\"ds-pill\"><span class=\"ds-pill-dot ds-pill-warning\"></span>Owed</span> <span class=\"ds-pill\"><span class=\"ds-pill-dot ds-pill-success\"></span>Paid</span> <span class=\"ds-pill\"><span class=\"ds-pill-dot\"></span>Draft</span>",
+      "css": ".ds-pill { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.4rem; height: 22px; padding: 0 8px 0 7px; border-radius: 999px; border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: 12px; font-weight: 550; white-space: nowrap; } .ds-pill-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--text-soft, #8f8c84); } .ds-pill-success { background: var(--success, #16a34a); } .ds-pill-warning { background: var(--warning, #ca8a04); } .ds-pill-danger { background: var(--danger, #dc2626); }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Working surface with a titled head over a hairline.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-head\"><h3 class=\"ds-panel-title\">Open tasks</h3><span class=\"ds-panel-meta\">3</span></header><div class=\"ds-panel-body\">Call homeowner about shingle colour<br/>Order materials</div></section>",
+      "css": ".ds-panel { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; width: 22rem; border: 1px solid var(--border, #e6e3db); border-radius: 14px; background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: 14px; } .ds-panel-head { display: flex; min-height: 46px; align-items: center; justify-content: space-between; padding: 10px var(--d-pad, 16px); border-bottom: 1px solid var(--border, #e6e3db); } .ds-panel-title { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -0.01em; } .ds-panel-meta { font-size: 12px; color: var(--text-muted, #5f5d56); font-variant-numeric: tabular-nums; } .ds-panel-body { padding: var(--d-pad, 16px); line-height: 1.5; }"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Nav rail links; the active one is a clean sheet with an accent bar.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-link\" href=\"#\">Today</a><a class=\"ds-rail-link ds-rail-link-active\" href=\"#\" aria-current=\"page\">Jobs</a><a class=\"ds-rail-link\" href=\"#\">Leads</a><a class=\"ds-rail-link\" href=\"#\">Tasks</a></nav>",
+      "css": ".ds-rail { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 10px; background: color-mix(in srgb, var(--surface, #efede7) 60%, var(--bg, #f6f5f1)); } .ds-rail-link { position: relative; display: flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 8px; color: var(--text-muted, #5f5d56); font-size: 13.5px; font-weight: 500; text-decoration: none; transition: background 100ms, color 100ms; } .ds-rail-link:hover { background: color-mix(in srgb, var(--text, #1b1a17) 5%, transparent); color: var(--text, #1b1a17); } .ds-rail-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; } .ds-rail-link-active { background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-weight: 600; box-shadow: 0 0 0 1px var(--border, #e6e3db), 0 1px 2px rgb(0 0 0 / 0.05); } .ds-rail-link-active::before { content: ''; position: absolute; left: -8px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent, #f97316); }"
+    },
+    {
+      "name": "Record Tabs",
+      "kind": "nav",
+      "refersTo": "tabs",
+      "description": "Record body tabs; the selected tab gets a 2px accent underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Overview</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Work <span class=\"ds-tab-count\">4</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Money</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Files</button></div>",
+      "css": ".ds-tabs { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: flex; gap: 2px; border-bottom: 1px solid var(--border, #e6e3db); } .ds-tab { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--text-muted, #5f5d56); font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer; } .ds-tab:hover { color: var(--text, #1b1a17); } .ds-tab:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; } .ds-tab[aria-selected='true'] { color: var(--text, #1b1a17); } .ds-tab[aria-selected='true']::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent, #f97316); } .ds-tab-count { min-width: 1.2rem; padding: 0 5px; border-radius: 999px; background: var(--surface, #efede7); font-size: 11px; color: var(--text-muted, #5f5d56); text-align: center; }"
+    },
+    {
+      "name": "Next Step",
+      "kind": "custom",
+      "refersTo": "next-step",
+      "description": "The record head's signature block: what to do next, beside the button that does it.",
+      "html": "<div class=\"ds-next-step\"><div><div class=\"ds-next-label\">Next step</div><div class=\"ds-next-text\">Collect the deposit: <span class=\"ds-num\">$4,200.00</span></div></div><button class=\"ds-next-btn\">Record payment</button></div>",
+      "css": ".ds-next-step { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 26rem; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent, #f97316) 35%, var(--border, #e6e3db)); background: color-mix(in srgb, var(--accent, #f97316) 7%, var(--surface-elevated, #ffffff)); color: var(--text, #1b1a17); } .ds-next-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-soft, #8f8c84); } .ds-next-text { font-size: 14px; font-weight: 600; } .ds-num { font-variant-numeric: tabular-nums; } .ds-next-btn { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid color-mix(in srgb, var(--accent, #f97316) 80%, #000); background: var(--accent, #f97316); color: var(--on-accent, #111318); font-size: 14px; font-weight: 500; cursor: pointer; } .ds-next-btn:hover { background: color-mix(in srgb, var(--accent, #f97316) 78%, #000000); } .ds-next-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Ledger",
+    "overview": "Joist is a calm working ledger for contractors: paper and ink. A warm neutral canvas carries white working surfaces separated by hairline rules, and the page reads like a well-kept book of accounts rather than a dashboard. Brand shows in details, not decoration.\n\nIt is dense on purpose, and density is a setting: every row, control and gap reads from the `--d-*` variables, and a person's Compact preference tightens the whole app at once. Numbers line up in tabular figures. One accent, used sparingly, marks the primary action, focus, selection and the current lifecycle step; urgency is red, money owed is gold, done is green.\n\nEmber is the default and Joist's own palette. Seven other palettes (Azure, Slate, Emerald, Violet, Rose, Sand, Graphite) reuse the same keys with their own values, in light and dark, so everything here is written against tokens, never against Ember's hex. Ember is the only palette with dark ink on its accent; the others use white. Graphite uses tighter radii (4 / 6 / 8px).",
+    "keyCharacteristics": [
+      "Paper and ink: warm neutrals, white working surfaces, hairline borders.",
+      "One accent, used sparingly.",
+      "Status colour only where it means something.",
+      "Density is a setting, read from `--d-*` variables.",
+      "Numbers line up (tabular figures).",
+      "One family: Geist.",
+      "Short motion that shows state, off when the person asks for less motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "The accent marks the primary action, focus, selection and the current lifecycle step. Never decoration, never urgency.",
+        "section": "colors"
+      },
+      {
+        "name": "The Meaning-Only Status Rule",
+        "body": "Urgent or late is `danger`, money owed is `warning`, done is `success`. Informational counts stay `text` or `text-muted`, untinted. Overdue gets the red treatment only when its count is above zero.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ledger Figures Rule",
+        "body": "Money, dates and counts use tabular figures (`.num`), so columns of numbers line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "If it does not float over the work, it does not get `--shadow-pop`.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use CSS variables and Tailwind token utilities (`bg-surface-elevated`, `text-muted`, `border-base`, `rounded-theme-md`) so every palette and both schemes work.",
+      "**Do** read `--d-*` variables for rows, controls, padding and gaps in any new component.",
+      "**Do** set money, dates and counts in tabular figures (`.num`).",
+      "**Do** keep the accent for the primary action, focus, selection and the current step.",
+      "**Do** keep customer pages (`/public/*`) in the light scheme with the company's palette.",
+      "**Do** use Geist for everything, and Geist Mono only for code-like data."
+    ],
+    "donts": [
+      "**Don't** use raw Tailwind colours (`red-500`, `green-50`) or branch on a palette id.",
+      "**Don't** use the accent for urgency or decoration, or tint informational counts.",
+      "**Don't** add a second hue for hover; darken the accent instead.",
+      "**Don't** put `--shadow-pop` on anything that does not float.",
+      "**Don't** redraw the Joist mark in a component or CSS, show both brands at full size, or show \"Powered by Joist\" in the staff shell (`src/theme/brand.md`).",
+      "**Don't** mix shells or add a second `h1`; follow `docs/design-language.md`."
+    ]
+  }
+}

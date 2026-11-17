@@ -177,6 +177,14 @@ Do not paste tokens or layout rules into new files — follow these:
 - `crm_backend/docs/EXPERIMENT_UI_UX.md` — the decision log behind the
   Workbench; [docs/design-history.md](docs/design-history.md) — what it
   replaced
+- [PRODUCT.md](PRODUCT.md) — who Joist is for and its product principles,
+  for Impeccable
+- [DESIGN.md](DESIGN.md) — the Workbench in Impeccable's format; it mirrors
+  Ember's values
+
+Token values are defined in the palette files in `src/theme/themes/`.
+`tokens.md` documents them, and `DESIGN.md` mirrors Ember for Impeccable;
+if either disagrees with the palette files, the palette files win.
 
 Appearance goes through CSS variables from `src/theme` and Tailwind mappings in
 `tailwind.config.js`. No raw palette colors (`red-500`, `green-50`, …) for chrome

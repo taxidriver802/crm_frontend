@@ -1,7 +1,10 @@
 # Design language (the Workbench)
 
-How Joist looks and how its pages are put together. Token values live in
-[`src/theme/tokens.md`](../src/theme/tokens.md); the brand in
+How Joist looks and how its pages are put together. Token values are
+defined in the palette files in [`src/theme/themes/`](../src/theme/themes/)
+and documented in [`src/theme/tokens.md`](../src/theme/tokens.md);
+[`DESIGN.md`](../DESIGN.md) mirrors Ember's values for Impeccable, and
+[`PRODUCT.md`](../PRODUCT.md) records who Joist is for. The brand is in
 [`src/theme/brand.md`](../src/theme/brand.md); component APIs and the
 "Adding a page" steps in the [README](../README.md#shared-ui-the-workbench).
 The decision log behind this language is
