@@ -18,7 +18,7 @@ export const slate = {
 
     "--text": "#0f1417",
     "--text-muted": "#5a656c",
-    "--text-soft": "#849099",
+    "--text-soft": "#626b72",
     "--on-accent": "#ffffff",
 
     "--accent": "#0f766e",
@@ -69,7 +69,7 @@ export const slate = {
 
     "--text": "#e8eef0",
     "--text-muted": "#96a0a6",
-    "--text-soft": "#6d777d",
+    "--text-soft": "#949ca0",
     "--on-accent": "#ffffff",
 
     "--accent": "#0f766e",

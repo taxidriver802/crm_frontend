@@ -22,7 +22,7 @@ export const rooftop = {
 
     "--text": "#1b1a17",
     "--text-muted": "#5f5d56",
-    "--text-soft": "#8f8c84",
+    "--text-soft": "#6c6a64",
     "--on-accent": "#111318",
 
     "--accent": "#f97316",
@@ -73,7 +73,7 @@ export const rooftop = {
 
     "--text": "#f2f1ec",
     "--text-muted": "#a8a69e",
-    "--text-soft": "#76746d",
+    "--text-soft": "#9a9994",
     "--on-accent": "#111318",
 
     "--accent": "#f97316",

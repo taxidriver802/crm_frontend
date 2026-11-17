@@ -18,7 +18,7 @@ export const rose = {
 
     "--text": "#1a1114",
     "--text-muted": "#6a575c",
-    "--text-soft": "#917f84",
+    "--text-soft": "#75666a",
     "--on-accent": "#ffffff",
 
     "--accent": "#e11d48",
@@ -69,7 +69,7 @@ export const rose = {
 
     "--text": "#f4eaec",
     "--text-muted": "#b39aa0",
-    "--text-soft": "#867078",
+    "--text-soft": "#a29197",
     "--on-accent": "#ffffff",
 
     "--accent": "#fb7185",

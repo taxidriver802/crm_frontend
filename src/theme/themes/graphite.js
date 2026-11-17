@@ -18,7 +18,7 @@ export const graphite = {
 
     "--text": "#09090b",
     "--text-muted": "#52525b",
-    "--text-soft": "#71717a",
+    "--text-soft": "#65656d",
     "--on-accent": "#ffffff",
 
     "--accent": "#3f3f46",
@@ -68,8 +68,8 @@ export const graphite = {
     "--border-extra": "#71717a",
 
     "--text": "#fafafa",
-    "--text-muted": "#a1a1aa",
-    "--text-soft": "#71717a",
+    "--text-muted": "#afafb6",
+    "--text-soft": "#a3a3a9",
     "--on-accent": "#09090b",
 
     "--accent": "#d4d4d8",

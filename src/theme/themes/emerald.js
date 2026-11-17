@@ -17,7 +17,7 @@ export const emerald = {
 
     "--text": "#101814",
     "--text-muted": "#52635b",
-    "--text-soft": "#84918b",
+    "--text-soft": "#626c68",
     "--on-accent": "#ffffff",
 
     "--accent": "#059669",
@@ -67,7 +67,7 @@ export const emerald = {
 
     "--text": "#e9f1ed",
     "--text-muted": "#98aaa1",
-    "--text-soft": "#6e7f77",
+    "--text-soft": "#94a09a",
     "--on-accent": "#ffffff",
 
     "--accent": "#10b981",

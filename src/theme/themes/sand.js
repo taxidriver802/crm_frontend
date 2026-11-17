@@ -18,7 +18,7 @@ export const sand = {
 
     "--text": "#1c1610",
     "--text-muted": "#6b5e4e",
-    "--text-soft": "#948675",
+    "--text-soft": "#706659",
     "--on-accent": "#ffffff",
 
     "--accent": "#9a3412",
@@ -69,7 +69,7 @@ export const sand = {
 
     "--text": "#f3ece0",
     "--text-muted": "#b0a490",
-    "--text-soft": "#857a68",
+    "--text-soft": "#a29a8c",
     "--on-accent": "#ffffff",
 
     "--accent": "#ea580c",

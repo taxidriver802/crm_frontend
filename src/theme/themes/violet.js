@@ -18,7 +18,7 @@ export const violet = {
 
     "--text": "#16111c",
     "--text-muted": "#5e5668",
-    "--text-soft": "#8c8496",
+    "--text-soft": "#6d6775",
     "--on-accent": "#ffffff",
 
     "--accent": "#7c3aed",
@@ -69,7 +69,7 @@ export const violet = {
 
     "--text": "#eeeaf4",
     "--text-muted": "#a396b0",
-    "--text-soft": "#7a7086",
+    "--text-soft": "#9b94a4",
     "--on-accent": "#ffffff",
 
     "--accent": "#8b5cf6",

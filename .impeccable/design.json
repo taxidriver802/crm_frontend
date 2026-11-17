@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T21:34:59+00:00",
+  "generatedAt": "2026-11-17T22:29:18+00:00",
   "title": "Design System: Joist",
   "extensions": {
     "colorMeta": {
@@ -157,16 +157,16 @@
       "text-soft": {
         "role": "neutral",
         "displayName": "Pencil",
-        "canonical": "oklch(64.0% 0.012 89.8)",
+        "canonical": "oklch(52.4% 0.010 91.6)",
         "tonalRamp": [
-          "#0c0b0a",
+          "#0b0b0a",
           "#262522",
-          "#44423c",
-          "#646159",
-          "#85827a",
-          "#a8a59d",
-          "#cbc9c3",
-          "#f0eeea"
+          "#43423e",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
         ]
       },
       "success": {
@@ -354,7 +354,7 @@
       "refersTo": "input",
       "description": "Single-line field; the border turns accent on focus.",
       "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Search jobs\" />",
-      "css": ".ds-input { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; width: 16rem; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: var(--d-text, 14px); } .ds-input::placeholder { color: var(--text-soft, #8f8c84); } .ds-input:hover { border-color: var(--border-strong, #d3cfc5); } .ds-input:focus { outline: none; border-color: var(--accent, #f97316); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #f97316) 12%, transparent); }"
+      "css": ".ds-input { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; width: 16rem; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: var(--d-text, 14px); } .ds-input::placeholder { color: var(--text-soft, #6c6a64); } .ds-input:hover { border-color: var(--border-strong, #d3cfc5); } .ds-input:focus { outline: none; border-color: var(--accent, #f97316); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #f97316) 12%, transparent); }"
     },
     {
       "name": "Status Pill",
@@ -362,7 +362,7 @@
       "refersTo": "status-pill",
       "description": "Status with a coloured dot; the pill body is never tinted.",
       "html": "<span class=\"ds-pill\"><span class=\"ds-pill-dot ds-pill-danger\"></span>Overdue</span> <span class=\"ds-pill\"><span class=\"ds-pill-dot ds-pill-warning\"></span>Owed</span> <span class=\"ds-pill\"><span class=\"ds-pill-dot ds-pill-success\"></span>Paid</span> <span class=\"ds-pill\"><span class=\"ds-pill-dot\"></span>Draft</span>",
-      "css": ".ds-pill { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.4rem; height: 22px; padding: 0 8px 0 7px; border-radius: 999px; border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: 12px; font-weight: 550; white-space: nowrap; } .ds-pill-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--text-soft, #8f8c84); } .ds-pill-success { background: var(--success, #16a34a); } .ds-pill-warning { background: var(--warning, #ca8a04); } .ds-pill-danger { background: var(--danger, #dc2626); }"
+      "css": ".ds-pill { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.4rem; height: 22px; padding: 0 8px 0 7px; border-radius: 999px; border: 1px solid var(--border, #e6e3db); background: var(--surface-elevated, #ffffff); color: var(--text, #1b1a17); font-size: 12px; font-weight: 550; white-space: nowrap; } .ds-pill-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--text-soft, #6c6a64); } .ds-pill-success { background: var(--success, #16a34a); } .ds-pill-warning { background: var(--warning, #ca8a04); } .ds-pill-danger { background: var(--danger, #dc2626); }"
     },
     {
       "name": "Panel",
@@ -394,7 +394,7 @@
       "refersTo": "next-step",
       "description": "The record head's signature block: what to do next, beside the button that does it.",
       "html": "<div class=\"ds-next-step\"><div><div class=\"ds-next-label\">Next step</div><div class=\"ds-next-text\">Collect the deposit: <span class=\"ds-num\">$4,200.00</span></div></div><button class=\"ds-next-btn\">Record payment</button></div>",
-      "css": ".ds-next-step { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 26rem; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent, #f97316) 35%, var(--border, #e6e3db)); background: color-mix(in srgb, var(--accent, #f97316) 7%, var(--surface-elevated, #ffffff)); color: var(--text, #1b1a17); } .ds-next-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-soft, #8f8c84); } .ds-next-text { font-size: 14px; font-weight: 600; } .ds-num { font-variant-numeric: tabular-nums; } .ds-next-btn { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid color-mix(in srgb, var(--accent, #f97316) 80%, #000); background: var(--accent, #f97316); color: var(--on-accent, #111318); font-size: 14px; font-weight: 500; cursor: pointer; } .ds-next-btn:hover { background: color-mix(in srgb, var(--accent, #f97316) 78%, #000000); } .ds-next-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; }"
+      "css": ".ds-next-step { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 26rem; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent, #f97316) 35%, var(--border, #e6e3db)); background: color-mix(in srgb, var(--accent, #f97316) 7%, var(--surface-elevated, #ffffff)); color: var(--text, #1b1a17); } .ds-next-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-soft, #6c6a64); } .ds-next-text { font-size: 14px; font-weight: 600; } .ds-num { font-variant-numeric: tabular-nums; } .ds-next-btn { font-family: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif; min-height: var(--d-control, 34px); padding: 8px 12px; border-radius: var(--radius-md, 8px); border: 1px solid color-mix(in srgb, var(--accent, #f97316) 80%, #000); background: var(--accent, #f97316); color: var(--on-accent, #111318); font-size: 14px; font-weight: 500; cursor: pointer; } .ds-next-btn:hover { background: color-mix(in srgb, var(--accent, #f97316) 78%, #000000); } .ds-next-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent, #f97316) 55%, transparent); outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -437,7 +437,8 @@
       "**Do** set money, dates and counts in tabular figures (`.num`).",
       "**Do** keep the accent for the primary action, focus, selection and the current step.",
       "**Do** keep customer pages (`/public/*`) in the light scheme with the company's palette.",
-      "**Do** use Geist for everything, and Geist Mono only for code-like data."
+      "**Do** use Geist for everything, and Geist Mono only for code-like data.",
+      "**Do** keep every text token, `text-soft` included, at 4.5:1 or more on every surface it can sit on (canvas, surfaces, rail, hovered and selected rows), in both schemes of every palette, and keep `text-soft` quieter than `text-muted`."
     ],
     "donts": [
       "**Don't** use raw Tailwind colours (`red-500`, `green-50`) or branch on a palette id.",

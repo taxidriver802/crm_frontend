@@ -26,7 +26,7 @@ Warm neutrals: "paper and ink".
 | `--border-extra`     | `#8d897f`              | `#6f6d66`           | Rare stronger rule                |
 | `--text`             | `#1b1a17`              | `#f2f1ec`           | Ink                               |
 | `--text-muted`       | `#5f5d56`              | `#a8a69e`           | Secondary text                    |
-| `--text-soft`        | `#8f8c84`              | `#76746d`           | Hints, timestamps                 |
+| `--text-soft`        | `#6c6a64`              | `#9a9994`           | Hints, timestamps, labels. Kept at 4.5:1 or more on every surface, in every palette |
 | `--overlay`          | `rgb(17 19 24 / 0.45)` | `rgb(0 0 0 / 0.55)` | Modal and palette scrim           |
 | `--overlay-strong`   | `rgb(17 19 24 / 0.72)` | `rgb(0 0 0 / 0.78)` | Lightbox                          |
 | `--on-overlay`       | `#ffffff`              | `#ffffff`           | Text on scrims                    |

@@ -18,7 +18,7 @@ export const azure = {
 
     "--text": "#111318",
     "--text-muted": "#5c6370",
-    "--text-soft": "#8b919c",
+    "--text-soft": "#656a72",
     "--on-accent": "#ffffff",
 
     "--accent": "#2563eb",
@@ -69,7 +69,7 @@ export const azure = {
 
     "--text": "#ececef",
     "--text-muted": "#9b9ca6",
-    "--text-soft": "#6f707a",
+    "--text-soft": "#96979e",
     "--on-accent": "#ffffff",
 
     "--accent": "#2563eb",

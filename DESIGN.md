@@ -12,7 +12,7 @@ colors:
   border-extra: "#8d897f"
   text: "#1b1a17"
   text-muted: "#5f5d56"
-  text-soft: "#8f8c84"
+  text-soft: "#6c6a64"
   success: "#16a34a"
   warning: "#ca8a04"
   danger: "#dc2626"
@@ -402,6 +402,10 @@ turn them off.
 - **Do** keep customer pages (`/public/*`) in the light scheme with the
   company's palette.
 - **Do** use Geist for everything, and Geist Mono only for code-like data.
+- **Do** keep every text token, `text-soft` included, at 4.5:1 or more on
+  every surface it can sit on (canvas, surfaces, rail, hovered and selected
+  rows), in both schemes of every palette, and keep `text-soft` quieter than
+  `text-muted`.
 
 ### Don't:
 
