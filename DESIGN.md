@@ -364,7 +364,8 @@ peek 16px. Status pills, count badges and avatars are fully round.
 - **Tabs:** 40px, 13.5px / 550 muted; the selected tab turns ink with a
   2px accent underline. Counts sit in a small round recessed badge.
 - **Phone tab bar:** clean sheet over a top hairline, respecting the safe
-  area; the active item turns ink with an accent icon.
+  area. Items are at least 48px tall with 12px labels in muted ink; the
+  active item turns ink at 650 with an accent icon.
 
 ### Next step
 

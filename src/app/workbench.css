@@ -632,19 +632,34 @@ html[data-sidebar="closed"] .rail,
     display: none;
   }
 }
+/* The phone's primary navigation: 12px labels in muted ink, at least a
+   48px tap target, and a pressed state so a tap registers outdoors. */
 .tabbar-item {
   display: flex;
   min-width: 3.5rem;
+  min-height: 48px;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 4px 0;
+  gap: 3px;
+  padding: 4px 2px;
   border-radius: 10px;
-  font-size: 10.5px;
+  font-size: 12px;
+  line-height: 1.2;
   font-weight: 500;
-  color: var(--text-soft);
+  color: var(--text-muted);
+  -webkit-tap-highlight-color: transparent;
+  transition: background 100ms;
+}
+.tabbar-item > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tabbar-item:active {
+  background: var(--hover);
 }
 .tabbar-item-active {
   color: var(--text);
