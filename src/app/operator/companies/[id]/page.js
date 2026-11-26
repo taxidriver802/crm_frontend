@@ -22,6 +22,8 @@ import { formatBytes, formatDate, formatDateTime } from "@/lib/helper";
 import { companyStatusLabel, isSignedOut, operatorApi, personName } from "@/lib/operator";
 
 const EVENT_LABEL = {
+  registered: "Signed up",
+  email_verified: "Owner confirmed their email",
   approved: "Approved",
   denied: "Denied",
   status_changed: "Status changed",

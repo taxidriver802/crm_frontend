@@ -717,6 +717,10 @@ function UsersPageContent() {
                       <div className="flex flex-col gap-1">
                         <StatusBadge kind="user" status={displayStatus} size="md" />
 
+                        {user.status === "active" && !user.email_verified_at ? (
+                          <span className="text-xs text-muted">Email not confirmed</span>
+                        ) : null}
+
                         {user.status === "invited" && user.invite_revoked_at ? (
                           <span className="text-xs text-muted">Invite was revoked</span>
                         ) : null}

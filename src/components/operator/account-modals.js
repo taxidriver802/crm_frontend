@@ -18,6 +18,8 @@ const NEEDS_REASON = new Set(["denied", "suspended", "pending_deletion", "past_d
  *   { path (or endpoint, a full /operator path), title, description, submitLabel, tone, reason: "required" | "optional",
  *     choices?: [{ value, label }]  (sent as `to`),
  *     days?: true                   (sent as `days`),
+ *     notify?: { label, help }      (a checkbox, sent as `notify`),
+ *     body?: {}                     (sent as is: confirm_unverified once the warning is shown),
  *     warning? }
  * The modal is written the way the invite modal is: ModalFrame, a heading
  * with a description, Field controls, an inline Alert, FormActions.
@@ -33,6 +35,7 @@ function ActionForm({ companyId, action, onClose, onDone }) {
   const [to, setTo] = useState(action.choices?.[0]?.value ?? "");
   const [days, setDays] = useState("7");
   const [reason, setReason] = useState("");
+  const [notify, setNotify] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -48,8 +51,9 @@ function ActionForm({ companyId, action, onClose, onDone }) {
     setSubmitting(true);
     setError("");
     try {
-      const body = { reason: reason.trim() || undefined };
+      const body = { ...action.body, reason: reason.trim() || undefined };
       if (action.choices) body.to = to;
+      if (action.notify) body.notify = notify;
       if (action.days) body.days = Number(days);
       // Most changes are the company's; an export request has its own address.
       const endpoint = action.endpoint || `/companies/${encodeURIComponent(companyId)}/${action.path}`;
@@ -115,6 +119,21 @@ function ActionForm({ companyId, action, onClose, onDone }) {
           />
         </Field>
 
+        {action.notify ? (
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5"
+              checked={notify}
+              onChange={(e) => setNotify(e.target.checked)}
+            />
+            <span>
+              <span className="font-medium">{action.notify.label}</span>
+              <span className="block text-xs text-muted">{action.notify.help}</span>
+            </span>
+          </label>
+        ) : null}
+
         {error ? <Alert variant="inline">{error}</Alert> : null}
 
         <FormActions className="justify-end pt-2">
@@ -134,6 +153,10 @@ function ActionForm({ companyId, action, onClose, onDone }) {
   );
 }
 
+function unverifiedWarning(owner) {
+  return `The owner (${owner.email}) hasn’t confirmed their email address yet. Approving sends the welcome email there anyway.`;
+}
+
 /** The actions a company's state offers, for the detail page's header. */
 export function accountActions(company) {
   const owner = company.owner;
@@ -151,9 +174,9 @@ export function accountActions(company) {
       description: "It starts a 30-day trial and its staff can sign in.",
       submitLabel: "Approve",
       reason: "optional",
-      warning: unverified
-        ? `The owner (${owner.email}) hasn’t confirmed their email address yet.`
-        : null,
+      warning: unverified ? unverifiedWarning(owner) : null,
+      // The warning above is the confirmation the server asks for.
+      body: unverified ? { confirm_unverified: true } : undefined,
     });
     actions.primary.push({
       key: "deny",
@@ -164,6 +187,10 @@ export function accountActions(company) {
       submitLabel: "Deny",
       tone: "danger",
       reason: "required",
+      notify: {
+        label: "Email the owner",
+        help: "Tells them the company wasn’t approved. The reason isn’t included.",
+      },
     });
     return actions;
   }
@@ -207,6 +234,14 @@ export function accountActions(company) {
       submitLabel: "Change status",
       reason: "optional",
       choices: statusMoves.map((value) => ({ value, label: companyStatusLabel(value) })),
+      // Approving a denied company later: the same check as Approve.
+      ...(company.status === "denied" && unverified
+        ? {
+            // A denied company can only move to trial, so this is always an approval.
+            warning: unverifiedWarning(owner),
+            body: { confirm_unverified: true },
+          }
+        : {}),
     });
   }
 

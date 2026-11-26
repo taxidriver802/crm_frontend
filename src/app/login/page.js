@@ -36,9 +36,17 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [emailFieldError, setEmailFieldError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // A new owner who hasn't confirmed their email: { email, slug } to send
+  // the link to again, and whether it was sent.
+  const [unverified, setUnverified] = useState(null);
+  const [resending, setResending] = useState(false);
 
   useEffect(() => {
-    const remembered = readStoredCompanySlug();
+    // The welcome email's link names the company: ?company=<slug>.
+    const fromLink = normalizeCompanySlug(
+      new URLSearchParams(window.location.search).get("company") || "",
+    );
+    const remembered = COMPANY_SLUG_RE.test(fromLink) ? fromLink : readStoredCompanySlug();
     setRememberedSlug(normalizeCompanySlug(remembered));
     setSlug(remembered);
   }, []);
@@ -125,6 +133,7 @@ export default function LoginPage() {
     }
     setEmailFieldError("");
     setError("");
+    setUnverified(null);
 
     try {
       setSubmitting(true);
@@ -143,14 +152,45 @@ export default function LoginPage() {
       router.replace("/dashboard");
     } catch (err) {
       // The right password for a company that can't be used now: the server
-      // says why (waiting for approval, closed, on hold).
+      // says why (email not confirmed, waiting for approval, closed, on hold).
+      const code = String(err?.data?.code || "");
       setError(
-        err?.status === 403 && String(err?.data?.code || "").startsWith("company_")
+        err?.status === 403 && (code.startsWith("company_") || code === "email_unverified")
           ? err.message
           : "Invalid credentials",
       );
+      if (err?.status === 403 && code === "email_unverified") {
+        setUnverified({ email, slug: normalizedSlug, sent: false });
+      }
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function resendLink() {
+    if (!unverified) return;
+    setResending(true);
+    try {
+      const res = await fetch("/api/auth/verify-email/resend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        body: JSON.stringify({ email: unverified.email, company_slug: unverified.slug }),
+      });
+      if (res.status === 429) {
+        setError("Too many requests for this account. Wait an hour, then try again.");
+        return;
+      }
+      if (!res.ok) {
+        setError("Check the company slug and email, then try again.");
+        return;
+      }
+      setError("");
+      setUnverified((prev) => (prev ? { ...prev, sent: true } : prev));
+    } catch {
+      setError("Couldn’t reach Joist. Check your connection and try again.");
+    } finally {
+      setResending(false);
     }
   }
 
@@ -229,6 +269,11 @@ export default function LoginPage() {
         </p>
 
         {error ? <Alert variant="inline">{error}</Alert> : null}
+        {unverified?.sent ? (
+          <Alert tone="success">
+            We’ve emailed a new link to {unverified.email}. It lasts 24 hours.
+          </Alert>
+        ) : null}
 
         <FormActions>
           <button
@@ -239,6 +284,11 @@ export default function LoginPage() {
             {submitting ? "Signing in…" : "Sign in"}
           </button>
         </FormActions>
+        {unverified && !unverified.sent ? (
+          <button type="button" className="btn w-full" onClick={resendLink} disabled={resending}>
+            {resending ? "Sending…" : "Send the link again"}
+          </button>
+        ) : null}
       </form>
 
       <p className="mt-4 text-center text-sm text-muted">
