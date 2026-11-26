@@ -10,6 +10,12 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/error-boundary";
 import { DetailSkeleton } from "@/components/loading/loadingSkeletons";
+import { DetailMoreMenu, DetailMoreMenuItem } from "@/components/detail-more-menu";
+import {
+  AccountActionModal,
+  EditAccountModal,
+  accountActions,
+} from "@/components/operator/account-modals";
 import { formatBytes, formatDate, formatDateTime } from "@/lib/helper";
 import { companyStatusLabel, isSignedOut, operatorApi, personName } from "@/lib/operator";
 
@@ -20,6 +26,8 @@ const EVENT_LABEL = {
   held: "Put on hold",
   released: "Hold lifted",
   edited: "Edited",
+  restored: "Restored",
+  extended: "Timer extended",
   export_approved: "Final export approved",
   export_sent: "Export sent",
   deleted: "Deleted",
@@ -40,6 +48,14 @@ export default function OperatorCompanyPage({ params }) {
   const router = useRouter();
   const [company, setCompany] = useState(null);
   const [error, setError] = useState("");
+  const [action, setAction] = useState(null);
+  const [editing, setEditing] = useState(false);
+
+  function changed(next) {
+    setAction(null);
+    setEditing(false);
+    setCompany(next);
+  }
 
   async function load() {
     try {
@@ -69,6 +85,7 @@ export default function OperatorCompanyPage({ params }) {
         <>
           <DetailHeader
             subtitle={company.slug}
+            actions={<CompanyActions company={company} onAction={setAction} onEdit={() => setEditing(true)} />}
             badges={
               <>
                 <StatusBadge kind="company" size="md" status={companyStatusLabel(company.status)} />
@@ -160,8 +177,56 @@ export default function OperatorCompanyPage({ params }) {
               </ol>
             )}
           </SectionCard>
+          <AccountActionModal
+            companyId={company.id}
+            action={action}
+            onClose={() => setAction(null)}
+            onDone={changed}
+          />
+          <EditAccountModal
+            company={company}
+            open={editing}
+            onClose={() => setEditing(false)}
+            onDone={changed}
+          />
         </>
       ) : null}
     </OperatorFrame>
+  );
+}
+
+/** The header's actions, written the way the task detail writes them. */
+function CompanyActions({ company, onAction, onEdit }) {
+  const { primary, more } = accountActions(company);
+  return (
+    <>
+      <button type="button" className="btn btn-sm" onClick={onEdit}>
+        Edit
+      </button>
+      {primary.map((item) => (
+        <button
+          key={item.key}
+          type="button"
+          className={item.primary ? "btn btn-primary btn-sm" : "btn btn-sm"}
+          onClick={() => onAction(item)}
+        >
+          {item.label}
+        </button>
+      ))}
+      {more.length ? (
+        <DetailMoreMenu label="More">
+          {more.map((item) => (
+            <DetailMoreMenuItem
+              key={item.key}
+              type="button"
+              className={item.tone === "danger" ? "text-danger" : "text-main"}
+              onClick={() => onAction(item)}
+            >
+              {item.label}
+            </DetailMoreMenuItem>
+          ))}
+        </DetailMoreMenu>
+      ) : null}
+    </>
   );
 }

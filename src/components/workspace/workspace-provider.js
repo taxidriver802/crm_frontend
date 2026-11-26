@@ -15,7 +15,7 @@ import { api } from "@/lib/api";
 import { applyPatch, pinKey, withDefaults } from "@/lib/preferences";
 import { useThemeController } from "@/components/theme/theme-controller";
 import { useToast } from "@/components/toast/toast-provider";
-import { writeStoredCompanySlug } from "@/lib/company-slug";
+import { readStoredCompanySlug, writeStoredCompanySlug } from "@/lib/company-slug";
 
 const WorkspaceContext = createContext(null);
 
@@ -77,6 +77,11 @@ export function WorkspaceProvider({ children }) {
   // the visitor to sign in instead of waiting forever.
   const [signedOut, setSignedOut] = useState(false);
   const [company, setCompany] = useState(null);
+  // The company's account state from /auth/me: past_due and suspended show a
+  // banner. A company that allows no access answers /auth/me with a 403 and
+  // its code instead; that is `lockout`, and the shell shows it full page.
+  const [account, setAccount] = useState(null);
+  const [lockout, setLockout] = useState(null);
   const [mine, setMine] = useState({});
   const [defaults, setDefaults] = useState({});
   const [loaded, setLoaded] = useState(false);
@@ -95,11 +100,26 @@ export function WorkspaceProvider({ children }) {
       setUser(data.user || null);
       setSignedOut(false);
       setCompany(data.company || null);
+      setAccount(data.account || null);
+      setLockout(null);
       if (data.company?.slug) writeStoredCompanySlug(data.company.slug);
       if (data.company?.palette_id) setCompanyPaletteId(data.company.palette_id);
       return data;
     } catch (e) {
       if (e?.status === 401) setSignedOut(true);
+      else if (e?.status === 403 && String(e?.data?.code || "").startsWith("company_")) {
+        setLockout({ code: e.data.code, message: e.message });
+        // The page keeps the company's brand, looked up the way sign-in does.
+        const slug = readStoredCompanySlug();
+        if (slug) {
+          fetch(`/api/public/companies/${encodeURIComponent(slug)}`, { credentials: "omit" })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (data?.company) setCompany(data.company);
+            })
+            .catch(() => {});
+        }
+      }
       return null;
     }
   }, [setCompanyPaletteId]);
@@ -281,6 +301,8 @@ export function WorkspaceProvider({ children }) {
       signedOut,
       company,
       setCompany,
+      account,
+      lockout,
       reloadIdentity: loadIdentity,
       role: user?.role || null,
       isAdmin: user?.role === "owner" || user?.role === "admin",
@@ -302,6 +324,8 @@ export function WorkspaceProvider({ children }) {
       user,
       signedOut,
       company,
+      account,
+      lockout,
       loadIdentity,
       prefs,
       mine,

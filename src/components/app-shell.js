@@ -40,6 +40,7 @@ import { CreateMenu } from "@/components/shell/create-menu";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { Avatar } from "@/components/shell/user-menu";
 import { ShortcutsDialog, useGlobalShortcuts } from "@/components/shell/shortcuts";
+import { AccountBanner, AccountGate } from "@/components/shell/account-notice";
 
 const RAIL_STORAGE_KEY = "crm-desktop-sidebar";
 const RAIL_EVENT = "crm-railchange";
@@ -428,6 +429,7 @@ function AppShellFrame({ children }) {
           </header>
 
           <OfflineBanner />
+          <AccountBanner />
 
           {mobileMenuOpen ? (
             <>
@@ -590,13 +592,15 @@ export function ShellGate({ children }) {
     <ChromeDispatchContext.Provider value={setChromeStable}>
       <ChromeValueContext.Provider value={chrome}>
         <WorkspaceProvider>
-          <PeekProvider>
-            <HelpProvider>
-              <AppShellFrame>
-                <StablePage>{children}</StablePage>
-              </AppShellFrame>
-            </HelpProvider>
-          </PeekProvider>
+          <AccountGate>
+            <PeekProvider>
+              <HelpProvider>
+                <AppShellFrame>
+                  <StablePage>{children}</StablePage>
+                </AppShellFrame>
+              </HelpProvider>
+            </PeekProvider>
+          </AccountGate>
         </WorkspaceProvider>
       </ChromeValueContext.Provider>
     </ChromeDispatchContext.Provider>

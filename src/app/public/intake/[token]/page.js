@@ -39,6 +39,7 @@ export default function PublicIntakePage() {
   const [brandLoaded, setBrandLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [gone, setGone] = useState("");
   const [done, setDone] = useState(false);
 
   function setField(key, value) {
@@ -131,6 +132,8 @@ export default function PublicIntakePage() {
         );
         const body = await res.json().catch(() => ({}));
         if (!cancelled && res.ok) setCompany(body.company || null);
+        // The company's account is closed: the form is gone.
+        if (!cancelled && res.status === 410) setGone(body.error || "This page is no longer available.");
       } catch {
         if (!cancelled) setCompany(null);
       } finally {
@@ -144,6 +147,18 @@ export default function PublicIntakePage() {
   }, [rawToken]);
 
   usePublicCompanyTheme(company);
+
+  if (gone) {
+    return (
+      <PublicFrame
+        eyebrow="Request a quote"
+        title="Form unavailable"
+        {...publicBrandProps(company)}
+      >
+        <EmptyState title="This form is unavailable" description={gone} />
+      </PublicFrame>
+    );
+  }
 
   if (!rawToken) {
     return (

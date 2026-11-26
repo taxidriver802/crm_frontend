@@ -141,8 +141,14 @@ export default function LoginPage() {
       writeStoredCompanySlug(data.company?.slug || normalizedSlug);
       if (data.company?.palette_id) setCompanyPaletteId(data.company.palette_id);
       router.replace("/dashboard");
-    } catch {
-      setError("Invalid credentials");
+    } catch (err) {
+      // The right password for a company that can't be used now: the server
+      // says why (waiting for approval, closed, on hold).
+      setError(
+        err?.status === 403 && String(err?.data?.code || "").startsWith("company_")
+          ? err.message
+          : "Invalid credentials",
+      );
     } finally {
       setSubmitting(false);
     }
