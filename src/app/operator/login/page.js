@@ -16,6 +16,9 @@ export default function OperatorLoginPage() {
   const [error, setError] = useState("");
   const [emailFieldError, setEmailFieldError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // Two-step sign-in: after the right password, the authenticator's code.
+  const [needsCode, setNeedsCode] = useState(false);
+  const [code, setCode] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -32,14 +35,69 @@ export default function OperatorLoginPage() {
       setSubmitting(true);
       await operatorApi("/auth/login", {
         method: "POST",
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, code: needsCode ? code : undefined }),
       });
       router.replace("/operator");
     } catch (err) {
-      setError(err?.status === 429 ? err.message : "Invalid credentials");
+      const errorCode = err?.data?.code;
+      if (errorCode === "totp_required") {
+        setNeedsCode(true);
+        return;
+      }
+      setError(
+        err?.status === 429 || errorCode === "totp_invalid" || errorCode === "totp_unreadable"
+          ? err.message
+          : "Invalid credentials",
+      );
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (needsCode) {
+    return (
+      <AuthFrame title="Operator sign-in" description="Enter the code from your authenticator app.">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Field label="Code" htmlFor="operator-code" required help="The 6-digit code for Joist operator.">
+            <input
+              id="operator-code"
+              type="text"
+              className="input"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              required
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9 ]{6,7}"
+              maxLength={7}
+              autoFocus
+            />
+          </Field>
+
+          {error ? <Alert variant="inline">{error}</Alert> : null}
+
+          <FormActions>
+            <button type="submit" className="btn btn-primary w-full" disabled={submitting}>
+              {submitting ? "Signing in…" : "Sign in"}
+            </button>
+          </FormActions>
+
+          <p className="text-center text-sm text-muted">
+            <button
+              type="button"
+              className="font-medium text-accent"
+              onClick={() => {
+                setNeedsCode(false);
+                setCode("");
+                setError("");
+              }}
+            >
+              Use another account
+            </button>
+          </p>
+        </form>
+      </AuthFrame>
+    );
   }
 
   return (

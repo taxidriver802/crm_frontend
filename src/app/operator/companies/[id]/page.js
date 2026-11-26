@@ -38,8 +38,26 @@ const EVENT_LABEL = {
   export_failed: "Export failed",
   export_downloaded: "Export downloaded",
   extended: "Timer extended",
+  timer_moved: "Moved on by the timer",
+  reminder_sent: "Reminder emailed",
+  ready_to_delete: "Ready to delete",
   deleted: "Deleted",
 };
+
+// Who did it, when no operator did: the owner, the timer or Joist itself.
+const NO_OPERATOR_ACTOR = {
+  registered: "the owner",
+  email_verified: "the owner",
+  export_requested: "the owner",
+  export_downloaded: "the owner",
+  timer_moved: "the lifecycle timer",
+  reminder_sent: "the lifecycle timer",
+  ready_to_delete: "the lifecycle timer",
+};
+
+function eventActor(event) {
+  return event.operator_email || NO_OPERATOR_ACTOR[event.event] || "Joist";
+}
 
 function eventSummary(event) {
   const label = EVENT_LABEL[event.event] || event.event;
@@ -62,6 +80,11 @@ export default function OperatorCompanyPage({ params }) {
   function changed(next) {
     setAction(null);
     setEditing(false);
+    // A delete answers with no company: it is gone.
+    if (!next) {
+      router.replace("/operator/companies");
+      return;
+    }
     setCompany(next);
   }
 
@@ -103,6 +126,11 @@ export default function OperatorCompanyPage({ params }) {
           >
             {company.status_reason ? (
               <p className="text-sm text-muted">{company.status_reason}</p>
+            ) : null}
+            {company.ready_to_delete ? (
+              <Alert tone="warning">
+                Its deletion date passed on {formatDate(company.next_status_at)}. Delete it, or restore it.
+              </Alert>
             ) : null}
           </DetailHeader>
 
@@ -216,7 +244,7 @@ export default function OperatorCompanyPage({ params }) {
                     <div className="font-medium">{eventSummary(event)}</div>
                     <div className="text-xs text-muted">
                       {formatDateTime(event.created_at)} ·{" "}
-                      {event.operator_email || "the lifecycle timer"}
+                      {eventActor(event)}
                       {event.detail?.reason ? ` · ${event.detail.reason}` : ""}
                     </div>
                   </li>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { OperatorFrame } from "@/components/operator/operator-frame";
 import { StatCard } from "@/components/ui/stat-card";
@@ -46,6 +47,20 @@ export default function OperatorOverviewPage() {
       description={data ? `${data.companies} companies · ${data.active_people} people active` : "Loading…"}
     >
       {error ? <Alert variant="inline">{error}</Alert> : null}
+      {data && !data.totp_enabled ? (
+        <Alert tone="warning">
+          Two-step sign-in is off. Turn it on in{" "}
+          <Link href="/operator/account" className="font-medium text-accent">
+            Account
+          </Link>
+          .
+        </Alert>
+      ) : null}
+      {data?.lifecycle?.dry_run ? (
+        <Alert tone="info">
+          The lifecycle timer is in dry run. It logs what it would do and changes no company.
+        </Alert>
+      ) : null}
 
       <section aria-label="Companies by status" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {data
@@ -131,6 +146,36 @@ export default function OperatorOverviewPage() {
         )}
       </SectionCard>
 
+      <SectionCard
+        title="Ready to delete"
+        description="Companies pending deletion whose 30 days are up. Delete them, or restore them."
+      >
+        {!data ? (
+          error ? null : <SectionSkeleton rows={1} />
+        ) : data.ready_to_delete.length === 0 ? (
+          <EmptyState title="Nothing to delete" />
+        ) : (
+          <div className="space-y-2">
+            {data.ready_to_delete.map((company) => (
+              <ListRow
+                key={company.id}
+                href={`/operator/companies/${company.id}`}
+                returnTo={false}
+                className="flex flex-wrap items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">{company.name}</div>
+                  <div className="truncate text-xs text-muted">
+                    Deletion date passed on {formatDate(company.next_status_at)}
+                  </div>
+                </div>
+                <StatusBadge kind="company" status={companyStatusLabel(company.status)} />
+              </ListRow>
+            ))}
+          </div>
+        )}
+      </SectionCard>
+
       <SectionCard title="Timers in the next 7 days">
         {!data ? (
           error ? null : <SectionSkeleton rows={2} />
@@ -152,6 +197,31 @@ export default function OperatorOverviewPage() {
                   </div>
                 </div>
                 <StatusBadge kind="company" status={companyStatusLabel(company.status)} />
+              </ListRow>
+            ))}
+          </div>
+        )}
+      </SectionCard>
+
+      <SectionCard
+        title="Deleted in the last 30 days"
+        description="Kept as a tombstone. Each slug stays reserved until the date shown."
+      >
+        {!data ? (
+          error ? null : <SectionSkeleton rows={1} />
+        ) : data.recently_deleted.length === 0 ? (
+          <EmptyState title="No companies deleted" />
+        ) : (
+          <div className="space-y-2">
+            {data.recently_deleted.map((stone) => (
+              <ListRow key={stone.company_id} className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">{stone.name}</div>
+                  <div className="truncate text-xs text-muted">
+                    {stone.slug} · deleted {formatDate(stone.deleted_at)} · slug reserved until{" "}
+                    {formatDate(stone.slug_reserved_until)}
+                  </div>
+                </div>
               </ListRow>
             ))}
           </div>

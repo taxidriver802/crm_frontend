@@ -20,6 +20,7 @@ const NEEDS_REASON = new Set(["denied", "suspended", "pending_deletion", "past_d
  *     days?: true                   (sent as `days`),
  *     notify?: { label, help }      (a checkbox, sent as `notify`),
  *     body?: {}                     (sent as is: confirm_unverified once the warning is shown),
+ *     confirmSlug?: slug            (typed in again, sent as `confirm_slug`),
  *     warning? }
  * The modal is written the way the invite modal is: ModalFrame, a heading
  * with a description, Field controls, an inline Alert, FormActions.
@@ -36,6 +37,7 @@ function ActionForm({ companyId, action, onClose, onDone }) {
   const [days, setDays] = useState("7");
   const [reason, setReason] = useState("");
   const [notify, setNotify] = useState(false);
+  const [typedSlug, setTypedSlug] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -48,12 +50,17 @@ function ActionForm({ companyId, action, onClose, onDone }) {
       setError("Give a reason for this change.");
       return;
     }
+    if (action.confirmSlug && typedSlug.trim().toLowerCase() !== action.confirmSlug) {
+      setError("Type the company’s slug to confirm.");
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
       const body = { ...action.body, reason: reason.trim() || undefined };
       if (action.choices) body.to = to;
       if (action.notify) body.notify = notify;
+      if (action.confirmSlug) body.confirm_slug = typedSlug.trim().toLowerCase();
       if (action.days) body.days = Number(days);
       // Most changes are the company's; an export request has its own address.
       const endpoint = action.endpoint || `/companies/${encodeURIComponent(companyId)}/${action.path}`;
@@ -118,6 +125,23 @@ function ActionForm({ companyId, action, onClose, onDone }) {
             maxLength={500}
           />
         </Field>
+
+        {action.confirmSlug ? (
+          <Field
+            label="Type the slug to confirm"
+            required
+            help={`The company’s slug is ${action.confirmSlug}.`}
+          >
+            <input
+              value={typedSlug}
+              onChange={(e) => setTypedSlug(e.target.value)}
+              className="input"
+              required
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </Field>
+        ) : null}
 
         {action.notify ? (
           <label className="flex items-start gap-3 text-sm">
@@ -196,6 +220,20 @@ export function accountActions(company) {
   }
 
   if (company.status === "pending_deletion") {
+    if (company.ready_to_delete) {
+      actions.primary.push({
+        key: "delete",
+        label: "Delete",
+        path: "delete",
+        title: "Delete this company",
+        description:
+          "Its records, files and people are removed for good. A tombstone keeps its name, dates and history, and its slug is held for 180 days.",
+        submitLabel: "Delete company",
+        tone: "danger",
+        reason: "optional",
+        confirmSlug: company.slug,
+      });
+    }
     actions.primary.push({
       key: "restore",
       label: "Restore",

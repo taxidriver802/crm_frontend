@@ -13,6 +13,7 @@ import { isSignedOut, operatorApi } from "@/lib/operator";
 const NAV = [
   { href: "/operator", label: "Overview" },
   { href: "/operator/companies", label: "Companies" },
+  { href: "/operator/account", label: "Account" },
 ];
 
 function isActive(pathname, href) {
