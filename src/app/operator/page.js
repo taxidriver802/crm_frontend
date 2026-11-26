@@ -99,6 +99,38 @@ export default function OperatorOverviewPage() {
         )}
       </SectionCard>
 
+      <SectionCard title="Export requests" description="Closing companies asking for their final export.">
+        {!data ? (
+          error ? null : <SectionSkeleton rows={1} />
+        ) : data.export_requests.length === 0 ? (
+          <EmptyState title="No export requests" />
+        ) : (
+          <div className="space-y-2">
+            {data.export_requests.map((req) => (
+              <ListRow
+                key={req.id}
+                href={`/operator/companies/${req.company.id}`}
+                returnTo={false}
+                className="flex flex-wrap items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">{req.company.name}</div>
+                  <div className="truncate text-xs text-muted">
+                    {personName(req.requested_by)} · {req.requested_by?.email || "owner"} · asked{" "}
+                    {formatDateTime(req.created_at)}
+                  </div>
+                </div>
+                {req.final_sent_before ? (
+                  <StatusBadge kind="user" status="Pending">
+                    Sent one before
+                  </StatusBadge>
+                ) : null}
+              </ListRow>
+            ))}
+          </div>
+        )}
+      </SectionCard>
+
       <SectionCard title="Timers in the next 7 days">
         {!data ? (
           error ? null : <SectionSkeleton rows={2} />

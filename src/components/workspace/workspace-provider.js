@@ -108,7 +108,7 @@ export function WorkspaceProvider({ children }) {
     } catch (e) {
       if (e?.status === 401) setSignedOut(true);
       else if (e?.status === 403 && String(e?.data?.code || "").startsWith("company_")) {
-        setLockout({ code: e.data.code, message: e.message });
+        setLockout({ code: e.data.code, message: e.message, role: e.data.role || null });
         // The page keeps the company's brand, looked up the way sign-in does.
         const slug = readStoredCompanySlug();
         if (slug) {

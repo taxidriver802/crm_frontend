@@ -17,6 +17,13 @@ import { useUrlTab } from "@/components/records/record-layout";
 import { writeStoredCompanySlug } from "@/lib/company-slug";
 import { NAV_ITEMS, resolveNav } from "@/lib/preferences";
 import { cx } from "@/lib/cx";
+import { formatBytes, formatDateTime } from "@/lib/helper";
+import {
+  EXPORT_KIND_LABEL,
+  downloadUrl,
+  exportStatusLabel,
+  useCompanyExports,
+} from "@/lib/company-exports";
 
 const SECTIONS = [
   { id: "appearance", label: "Appearance", icon: "sliders" },
@@ -357,8 +364,74 @@ function LayoutSettings() {
   );
 }
 
+/** The owner's copy of everything the company keeps here (PLAN_operator.md §3). */
+function ExportSettings() {
+  const { showToast } = useToast();
+  const { exports, error, reload } = useCompanyExports();
+  const [busy, setBusy] = useState(false);
+
+  async function start() {
+    setBusy(true);
+    try {
+      await api("/company-export", { method: "POST" });
+      showToast("Export started. It will be ready to download here in a moment.", { tone: "success" });
+      await reload();
+    } catch (e) {
+      showToast(e?.message || "Could not start the export", { tone: "danger" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <SettingsPanel
+      title="Export your data"
+      description="Every record and file the company keeps here, as one zip. Only you can download it, for 72 hours. One a day."
+      right={
+        <button type="button" className="btn btn-sm" disabled={busy || exports === null} onClick={start}>
+          {busy ? "Starting…" : "Export data"}
+        </button>
+      }
+    >
+      {error ? (
+        <p className="text-sm text-danger" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {exports === null ? (
+        <div className="skeleton h-10 w-full" />
+      ) : exports.length === 0 ? (
+        <p className="text-xs text-muted">No exports yet.</p>
+      ) : (
+        <ul className="space-y-2">
+          {exports.map((exp) => (
+            <li key={exp.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <div className="min-w-0">
+                <div className="font-medium">
+                  {EXPORT_KIND_LABEL[exp.kind] || "Export"} · {exportStatusLabel(exp.status)}
+                </div>
+                <div className="text-xs text-muted">
+                  {formatDateTime(exp.created_at)}
+                  {exp.byte_size != null ? ` · ${formatBytes(exp.byte_size)}` : ""}
+                  {exp.can_download && exp.expires_at ? ` · until ${formatDateTime(exp.expires_at)}` : ""}
+                </div>
+              </div>
+              {exp.can_download ? (
+                <a href={downloadUrl(exp)} className="btn btn-sm" download>
+                  <Icon name="download" className="h-3.5 w-3.5" />
+                  Download
+                </a>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </SettingsPanel>
+  );
+}
+
 function WorkspaceSettings({ askConfirm }) {
-  const { company, setCompany, prefs, mine, defaults, saveAsDefaults } = useWorkspace();
+  const { company, setCompany, prefs, mine, defaults, saveAsDefaults, role } = useWorkspace();
   const { setCompanyPaletteId } = useThemeController();
   const { showToast } = useToast();
   const [brandingOpen, setBrandingOpen] = useState(false);
@@ -489,6 +562,8 @@ function WorkspaceSettings({ askConfirm }) {
           </Link>
         </div>
       </SettingsPanel>
+
+      {role === "owner" ? <ExportSettings /> : null}
 
       <CompanyBrandingModal
         open={brandingOpen}

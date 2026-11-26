@@ -15,7 +15,9 @@ import {
   AccountActionModal,
   EditAccountModal,
   accountActions,
+  exportActions,
 } from "@/components/operator/account-modals";
+import { EXPORT_KIND_LABEL, exportStatusLabel } from "@/lib/company-exports";
 import { formatBytes, formatDate, formatDateTime } from "@/lib/helper";
 import { companyStatusLabel, isSignedOut, operatorApi, personName } from "@/lib/operator";
 
@@ -27,9 +29,13 @@ const EVENT_LABEL = {
   released: "Hold lifted",
   edited: "Edited",
   restored: "Restored",
+  export_requested: "Export requested",
+  export_approved: "Export approved",
+  export_denied: "Export not approved",
+  export_built: "Export ready",
+  export_failed: "Export failed",
+  export_downloaded: "Export downloaded",
   extended: "Timer extended",
-  export_approved: "Final export approved",
-  export_sent: "Export sent",
   deleted: "Deleted",
 };
 
@@ -158,6 +164,45 @@ export default function OperatorCompanyPage({ params }) {
               )}
             </SectionCard>
           </div>
+
+          <SectionCard
+            title="Exports"
+            description="Their records, never their contents. Only the owner can download an export."
+          >
+            {company.exports.length === 0 ? (
+              <EmptyState title="No exports yet" />
+            ) : (
+              <ol className="space-y-3">
+                {company.exports.map((exp) => (
+                  <li key={exp.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="min-w-0">
+                      <div className="font-medium">
+                        {EXPORT_KIND_LABEL[exp.kind] || "Export"} · {exportStatusLabel(exp.status)}
+                      </div>
+                      <div className="text-xs text-muted">
+                        Asked {formatDateTime(exp.created_at)}
+                        {exp.byte_size != null ? ` · ${formatBytes(exp.byte_size)}` : ""}
+                        {exp.download_count ? ` · downloaded ${exp.download_count}×` : ""}
+                        {exp.deny_reason ? ` · ${exp.deny_reason}` : ""}
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      {exportActions(exp).map((item) => (
+                        <button
+                          key={item.key}
+                          type="button"
+                          className={item.primary ? "btn btn-primary btn-sm" : "btn btn-sm"}
+                          onClick={() => setAction(item)}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </SectionCard>
 
           <SectionCard title="Account history">
             {company.events.length === 0 ? (

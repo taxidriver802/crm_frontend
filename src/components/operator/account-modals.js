@@ -15,7 +15,7 @@ const NEEDS_REASON = new Set(["denied", "suspended", "pending_deletion", "past_d
  * One change to a company's account, sent to /operator/companies/:id/<path>.
  *
  * `action` describes it:
- *   { path, title, description, submitLabel, tone, reason: "required" | "optional",
+ *   { path (or endpoint, a full /operator path), title, description, submitLabel, tone, reason: "required" | "optional",
  *     choices?: [{ value, label }]  (sent as `to`),
  *     days?: true                   (sent as `days`),
  *     warning? }
@@ -51,7 +51,9 @@ function ActionForm({ companyId, action, onClose, onDone }) {
       const body = { reason: reason.trim() || undefined };
       if (action.choices) body.to = to;
       if (action.days) body.days = Number(days);
-      const data = await operatorApi(`/companies/${encodeURIComponent(companyId)}/${action.path}`, {
+      // Most changes are the company's; an export request has its own address.
+      const endpoint = action.endpoint || `/companies/${encodeURIComponent(companyId)}/${action.path}`;
+      const data = await operatorApi(endpoint, {
         method: "POST",
         body: JSON.stringify(body),
       });
@@ -352,4 +354,32 @@ function EditForm({ company, onClose, onDone }) {
       </form>
     </ModalFrame>
   );
+}
+
+/** Approve or deny a closing company's final export. */
+export function exportActions(exp) {
+  if (exp.kind !== "final" || exp.status !== "requested") return [];
+  const endpoint = (verb) => `/exports/${encodeURIComponent(exp.id)}/${verb}`;
+  return [
+    {
+      key: `approve-export-${exp.id}`,
+      label: "Approve",
+      primary: true,
+      endpoint: endpoint("approve"),
+      title: "Approve the final export",
+      description: "The system builds it and only the owner can download it, for 72 hours. You never see what is in it.",
+      submitLabel: "Approve",
+      reason: "optional",
+    },
+    {
+      key: `deny-export-${exp.id}`,
+      label: "Deny",
+      endpoint: endpoint("deny"),
+      title: "Deny the final export",
+      description: "The owner can ask again.",
+      submitLabel: "Deny",
+      tone: "danger",
+      reason: "required",
+    },
+  ];
 }
