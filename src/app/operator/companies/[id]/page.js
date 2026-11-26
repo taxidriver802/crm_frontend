@@ -1,0 +1,167 @@
+"use client";
+
+import { use, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { OperatorFrame } from "@/components/operator/operator-frame";
+import { DetailHeader } from "@/components/ui/detail-header";
+import { SectionCard } from "@/components/ui/section-card";
+import { MetaItem, MetaList } from "@/components/ui/meta";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { Alert } from "@/components/ui/alert";
+import { EmptyState } from "@/components/error-boundary";
+import { DetailSkeleton } from "@/components/loading/loadingSkeletons";
+import { formatBytes, formatDate, formatDateTime } from "@/lib/helper";
+import { companyStatusLabel, isSignedOut, operatorApi, personName } from "@/lib/operator";
+
+const EVENT_LABEL = {
+  approved: "Approved",
+  denied: "Denied",
+  status_changed: "Status changed",
+  held: "Put on hold",
+  released: "Hold lifted",
+  edited: "Edited",
+  export_approved: "Final export approved",
+  export_sent: "Export sent",
+  deleted: "Deleted",
+};
+
+function eventSummary(event) {
+  const label = EVENT_LABEL[event.event] || event.event;
+  if (event.from_status || event.to_status) {
+    const from = event.from_status ? companyStatusLabel(event.from_status) : "—";
+    const to = event.to_status ? companyStatusLabel(event.to_status) : "—";
+    return `${label}: ${from} → ${to}`;
+  }
+  return label;
+}
+
+export default function OperatorCompanyPage({ params }) {
+  const { id } = use(params);
+  const router = useRouter();
+  const [company, setCompany] = useState(null);
+  const [error, setError] = useState("");
+
+  async function load() {
+    try {
+      const data = await operatorApi(`/companies/${encodeURIComponent(id)}`);
+      setError("");
+      setCompany(data.company);
+    } catch (err) {
+      if (isSignedOut(err)) return router.replace("/operator/login");
+      setError(err?.status === 404 ? "No company with this id." : "Failed to load this company.");
+    }
+  }
+
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  return (
+    <OperatorFrame
+      title={company?.name || "Company"}
+      description={company ? company.slug : error ? null : "Loading…"}
+    >
+      {error ? <Alert variant="inline">{error}</Alert> : null}
+      {!company && !error ? <DetailSkeleton /> : null}
+
+      {company ? (
+        <>
+          <DetailHeader
+            subtitle={company.slug}
+            badges={
+              <>
+                <StatusBadge kind="company" size="md" status={companyStatusLabel(company.status)} />
+                {company.plan ? <StatusBadge size="md">{company.plan}</StatusBadge> : null}
+              </>
+            }
+          >
+            {company.status_reason ? (
+              <p className="text-sm text-muted">{company.status_reason}</p>
+            ) : null}
+          </DetailHeader>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <SectionCard title="Account">
+              <MetaList>
+                <MetaItem label="Status">
+                  {companyStatusLabel(company.status)} since {formatDate(company.status_changed_at)}
+                </MetaItem>
+                <MetaItem label="Moves on">
+                  {company.next_status_at ? formatDateTime(company.next_status_at) : null}
+                </MetaItem>
+                <MetaItem label="Trial ends">
+                  {company.trial_ends_at ? formatDate(company.trial_ends_at) : null}
+                </MetaItem>
+                <MetaItem label="Billing email">{company.billing_email}</MetaItem>
+                <MetaItem label="Approved">
+                  {company.approved_at ? formatDate(company.approved_at) : null}
+                </MetaItem>
+                <MetaItem label="Created">{formatDate(company.created_at)}</MetaItem>
+              </MetaList>
+            </SectionCard>
+
+            <SectionCard title="Owner and seats">
+              <MetaList>
+                <MetaItem label="Owner">
+                  {company.owner ? (
+                    <>
+                      {personName(company.owner)}
+                      <div className="text-xs text-muted">
+                        {company.owner.email} ·{" "}
+                        {company.owner.email_verified ? "email confirmed" : "email not confirmed"}
+                      </div>
+                    </>
+                  ) : null}
+                </MetaItem>
+                <MetaItem label="Seats">
+                  {company.seats.active} active · {company.seats.invited} invited ·{" "}
+                  {company.seats.disabled} disabled
+                </MetaItem>
+                <MetaItem label="Last sign-in">{formatDateTime(company.last_sign_in_at)}</MetaItem>
+                <MetaItem label="Storage">{formatBytes(company.storage_bytes)}</MetaItem>
+              </MetaList>
+            </SectionCard>
+
+            <SectionCard title="Records" description="Counts only. Their contents stay with the company.">
+              <MetaList className="grid grid-cols-2 gap-3 space-y-0 sm:grid-cols-3">
+                <MetaItem label="Leads">{company.counts.leads}</MetaItem>
+                <MetaItem label="Jobs">{company.counts.jobs}</MetaItem>
+                <MetaItem label="Estimates">{company.counts.estimates}</MetaItem>
+                <MetaItem label="Invoices">{company.counts.invoices}</MetaItem>
+                <MetaItem label="Files">{company.counts.files}</MetaItem>
+              </MetaList>
+            </SectionCard>
+
+            <SectionCard title="Notes" description="Yours only. The company never sees them.">
+              {company.operator_notes ? (
+                <p className="whitespace-pre-wrap text-sm">{company.operator_notes}</p>
+              ) : (
+                <EmptyState title="No notes yet" />
+              )}
+            </SectionCard>
+          </div>
+
+          <SectionCard title="Account history">
+            {company.events.length === 0 ? (
+              <EmptyState title="Nothing has happened to this account yet" />
+            ) : (
+              <ol className="space-y-3">
+                {company.events.map((event) => (
+                  <li key={event.id} className="text-sm">
+                    <div className="font-medium">{eventSummary(event)}</div>
+                    <div className="text-xs text-muted">
+                      {formatDateTime(event.created_at)} ·{" "}
+                      {event.operator_email || "the lifecycle timer"}
+                      {event.detail?.reason ? ` · ${event.detail.reason}` : ""}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </SectionCard>
+        </>
+      ) : null}
+    </OperatorFrame>
+  );
+}

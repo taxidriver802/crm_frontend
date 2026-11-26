@@ -36,6 +36,17 @@ const STATUS_TONE = {
     Closed: "success",
     Lost: "danger",
   },
+  // A company's account with Joist (operator pages).
+  company: {
+    Pending: "warning",
+    Denied: "neutral",
+    Trial: "info",
+    Active: "success",
+    "Past due": "warning",
+    Suspended: "danger",
+    "Pending deletion": "danger",
+    "On hold": "danger",
+  },
   lead: {
     New: "info",
     Contacted: "warning",

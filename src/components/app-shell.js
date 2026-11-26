@@ -98,7 +98,10 @@ function isBarePath(pathname) {
     pathname === "/forgot-password" ||
     pathname === "/reset-password" ||
     pathname === "/public" ||
-    pathname.startsWith("/public/")
+    pathname.startsWith("/public/") ||
+    // The operator's pages have their own holder (components/operator).
+    pathname === "/operator" ||
+    pathname.startsWith("/operator/")
   );
 }
 
