@@ -103,6 +103,7 @@ export default function OperatorOverviewPage() {
                   <div className="truncate text-xs text-muted">
                     {personName(company.owner)} · {company.owner?.email || "no owner"} · asked{" "}
                     {formatDate(company.created_at)}
+                    {company.clears_at ? ` · clears ${formatDate(company.clears_at)}` : ""}
                   </div>
                 </div>
                 <StatusBadge kind="user" status={company.owner?.email_verified ? "Active" : "Pending"}>
@@ -193,7 +194,8 @@ export default function OperatorOverviewPage() {
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{company.name}</div>
                   <div className="truncate text-xs text-muted">
-                    Moves on {formatDateTime(company.next_status_at)}
+                    {company.status === "denied" ? "Clears on" : "Moves on"}{" "}
+                    {formatDateTime(company.next_status_at)}
                   </div>
                 </div>
                 <StatusBadge kind="company" status={companyStatusLabel(company.status)} />
@@ -205,7 +207,7 @@ export default function OperatorOverviewPage() {
 
       <SectionCard
         title="Deleted in the last 30 days"
-        description="Kept as a tombstone. Each slug stays reserved until the date shown."
+        description="Kept as a tombstone. A deleted company’s slug stays reserved until the date shown; a cleared sign-up’s is free at once."
       >
         {!data ? (
           error ? null : <SectionSkeleton rows={1} />
@@ -218,8 +220,9 @@ export default function OperatorOverviewPage() {
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{stone.name}</div>
                   <div className="truncate text-xs text-muted">
-                    {stone.slug} · deleted {formatDate(stone.deleted_at)} · slug reserved until{" "}
-                    {formatDate(stone.slug_reserved_until)}
+                    {stone.cleared
+                      ? `${stone.slug} · cleared ${formatDate(stone.deleted_at)} · slug free`
+                      : `${stone.slug} · deleted ${formatDate(stone.deleted_at)} · slug reserved until ${formatDate(stone.slug_reserved_until)}`}
                   </div>
                 </div>
               </ListRow>

@@ -207,7 +207,7 @@ export function accountActions(company) {
       label: "Deny",
       path: "deny",
       title: "Deny this company",
-      description: "Its staff can’t sign in. You can approve it later.",
+      description: "Its staff can’t sign in. It’s cleared after 45 days unless you approve it.",
       submitLabel: "Deny",
       tone: "danger",
       reason: "required",
@@ -217,6 +217,21 @@ export function accountActions(company) {
       },
     });
     return actions;
+  }
+
+  if (company.status === "denied") {
+    actions.primary.push({
+      key: "remove",
+      label: "Remove now",
+      path: "remove",
+      title: "Remove this company now",
+      description:
+        "For a test sign-up or spam. Its records and people are removed for good, without an email, and its slug is free again. A tombstone keeps its name and dates.",
+      submitLabel: "Remove company",
+      tone: "danger",
+      reason: "optional",
+      confirmSlug: company.slug,
+    });
   }
 
   if (company.status === "pending_deletion") {
@@ -289,7 +304,10 @@ export function accountActions(company) {
       label: "Extend timer",
       path: "extend",
       title: "Extend the timer",
-      description: `${companyStatusLabel(company.status)} is due to move on. Push that date out.`,
+      description:
+        company.status === "denied"
+          ? "Denied is due to be cleared. Push that date out."
+          : `${companyStatusLabel(company.status)} is due to move on. Push that date out.`,
       submitLabel: "Extend",
       reason: "optional",
       days: true,

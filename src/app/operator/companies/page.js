@@ -173,7 +173,9 @@ function CompaniesContent() {
                 </Td>
                 <Td label="Status" className="align-top">
                   <StatusBadge kind="company" status={companyStatusLabel(company.status)} />
-                  {company.next_status_at ? (
+                  {company.clears_at ? (
+                    <div className="mt-1 text-xs text-muted">Clears on {formatDate(company.clears_at)}</div>
+                  ) : company.next_status_at ? (
                     <div className="mt-1 text-xs text-muted">
                       Moves on {formatDate(company.next_status_at)}
                     </div>

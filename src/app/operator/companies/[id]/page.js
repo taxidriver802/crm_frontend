@@ -42,6 +42,7 @@ const EVENT_LABEL = {
   reminder_sent: "Reminder emailed",
   ready_to_delete: "Ready to delete",
   deleted: "Deleted",
+  cleared: "Cleared",
 };
 
 // Who did it, when no operator did: the owner, the timer or Joist itself.
@@ -53,6 +54,7 @@ const NO_OPERATOR_ACTOR = {
   timer_moved: "the lifecycle timer",
   reminder_sent: "the lifecycle timer",
   ready_to_delete: "the lifecycle timer",
+  cleared: "the lifecycle timer",
 };
 
 function eventActor(event) {
@@ -140,9 +142,13 @@ export default function OperatorCompanyPage({ params }) {
                 <MetaItem label="Status">
                   {companyStatusLabel(company.status)} since {formatDate(company.status_changed_at)}
                 </MetaItem>
-                <MetaItem label="Moves on">
-                  {company.next_status_at ? formatDateTime(company.next_status_at) : null}
-                </MetaItem>
+                {company.clears_at ? (
+                  <MetaItem label="Clears on">{formatDateTime(company.clears_at)}</MetaItem>
+                ) : (
+                  <MetaItem label="Moves on">
+                    {company.next_status_at ? formatDateTime(company.next_status_at) : null}
+                  </MetaItem>
+                )}
                 <MetaItem label="Trial ends">
                   {company.trial_ends_at ? formatDate(company.trial_ends_at) : null}
                 </MetaItem>
