@@ -45,7 +45,9 @@ export default function OperatorLoginPage() {
         return;
       }
       setError(
-        err?.status === 429 || errorCode === "totp_invalid" || errorCode === "totp_unreadable"
+        err?.status === 429 ||
+          errorCode === "totp_invalid" ||
+          errorCode === "totp_unreadable"
           ? err.message
           : "Invalid credentials",
       );
@@ -56,9 +58,17 @@ export default function OperatorLoginPage() {
 
   if (needsCode) {
     return (
-      <AuthFrame title="Operator sign-in" description="Enter the code from your authenticator app.">
+      <AuthFrame
+        title="Operator sign-in"
+        description="Enter the code from your authenticator app."
+      >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Field label="Code" htmlFor="operator-code" required help="The 6-digit code for Joist operator.">
+          <Field
+            label="Code"
+            htmlFor="operator-code"
+            required
+            help="The 6-digit code for Joist operator."
+          >
             <input
               id="operator-code"
               type="text"
@@ -77,7 +87,11 @@ export default function OperatorLoginPage() {
           {error ? <Alert variant="inline">{error}</Alert> : null}
 
           <FormActions>
-            <button type="submit" className="btn btn-primary w-full" disabled={submitting}>
+            <button
+              type="submit"
+              className="btn btn-primary w-full"
+              disabled={submitting}
+            >
               {submitting ? "Signing in…" : "Sign in"}
             </button>
           </FormActions>

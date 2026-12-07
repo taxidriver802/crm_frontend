@@ -19,7 +19,12 @@ const OPEN_STATUSES = new Set(["Sent", "Partially Paid", "Overdue"]);
 const INVOICE_FILTERS = [
   { value: "Draft", label: "Draft", match: (inv) => inv.status === "Draft" },
   { value: "Open", label: "Open", match: (inv) => OPEN_STATUSES.has(inv.status) },
-  { value: "Overdue", label: "Overdue", short: "Late", match: (inv) => inv.status === "Overdue" },
+  {
+    value: "Overdue",
+    label: "Overdue",
+    short: "Late",
+    match: (inv) => inv.status === "Overdue",
+  },
   { value: "Paid", label: "Paid", match: (inv) => inv.status === "Paid" },
   { value: "Void", label: "Void", match: (inv) => inv.status === "Void" },
 ];

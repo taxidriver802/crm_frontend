@@ -65,7 +65,8 @@ function VerifyEmailInner() {
           const brandData = await brandRes.json().catch(() => ({}));
           if (!cancelled && brandRes.ok && brandData.company) {
             setCompanyBrand(brandData.company);
-            if (brandData.company.palette_id) setCompanyPaletteId(brandData.company.palette_id);
+            if (brandData.company.palette_id)
+              setCompanyPaletteId(brandData.company.palette_id);
           }
         }
         if (cancelled) return;

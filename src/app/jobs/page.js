@@ -38,7 +38,9 @@ function JobsPageInner() {
 
   const [currentUser, setCurrentUser] = useState(null);
   const [teamUsers, setTeamUsers] = useState([]);
-  const [viewScope, setViewScope] = useState(() => readParam(searchParams, "scope", "mine", ["mine", "all"]));
+  const [viewScope, setViewScope] = useState(() =>
+    readParam(searchParams, "scope", "mine", ["mine", "all"]),
+  );
   const [assignedFilter, setAssignedFilter] = useState(
     () => searchParams.get("assignedTo") || "",
   );
@@ -127,7 +129,10 @@ function JobsPageInner() {
 
   async function bulkAssign(rows, assignedTo, clear) {
     const result = await runBulk(rows, (row) =>
-      api(`/jobs/${row.id}`, { method: "PATCH", body: JSON.stringify({ assigned_to: assignedTo || null }) }),
+      api(`/jobs/${row.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ assigned_to: assignedTo || null }),
+      }),
     );
     clear();
     await refreshAll();
@@ -141,7 +146,10 @@ function JobsPageInner() {
 
   async function bulkStatus(rows, nextStatus, clear) {
     const result = await runBulk(rows, (row) =>
-      api(`/jobs/${row.id}`, { method: "PATCH", body: JSON.stringify({ status: nextStatus }) }),
+      api(`/jobs/${row.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: nextStatus }),
+      }),
     );
     clear();
     await refreshAll();
@@ -346,7 +354,11 @@ function JobsPageInner() {
                   defaultValue=""
                   onChange={(e) => {
                     if (e.target.value === "") return;
-                    bulkAssign(rows, e.target.value === "unassigned" ? null : e.target.value, clear);
+                    bulkAssign(
+                      rows,
+                      e.target.value === "unassigned" ? null : e.target.value,
+                      clear,
+                    );
                   }}
                 >
                   <option value="">Assign to…</option>

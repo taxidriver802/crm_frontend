@@ -62,7 +62,10 @@ export function writeHelpParam(id) {
 
 /** Lowercased haystack for matching a typed task against an article. */
 export function helpHaystack(article) {
-  return [article.title, article.group, ...(article.keywords || [])].filter(Boolean).join(" ").toLowerCase();
+  return [article.title, article.group, ...(article.keywords || [])]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 }
 
 /** Articles that answer what was typed: every word must appear. */

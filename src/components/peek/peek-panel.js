@@ -5,10 +5,23 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { formatDate, formatTaskSchedule } from "@/lib/helper";
-import { INVOICE_KIND_LABEL, formatMoney, phaseLabel, phaseOf } from "@/lib/job-lifecycle";
+import {
+  INVOICE_KIND_LABEL,
+  formatMoney,
+  phaseLabel,
+  phaseOf,
+} from "@/lib/job-lifecycle";
 import { touchesJob, useRecordChanges } from "@/lib/record-events";
-import { InvoiceNextStep, InvoiceTotals, PaymentLines, useInvoiceActions } from "@/components/documents/invoice-parts";
-import { EstimateNextStep, useEstimateActions } from "@/components/documents/estimate-parts";
+import {
+  InvoiceNextStep,
+  InvoiceTotals,
+  PaymentLines,
+  useInvoiceActions,
+} from "@/components/documents/invoice-parts";
+import {
+  EstimateNextStep,
+  useEstimateActions,
+} from "@/components/documents/estimate-parts";
 import { JobNextStep, useJobDocuments } from "@/components/jobs/job-next-step";
 import { Icon } from "@/components/icons";
 import { useToast } from "@/components/toast/toast-provider";
@@ -46,7 +59,11 @@ const LOADERS = {
 
 function titleFor(kind, record) {
   if (!record) return KIND_LABEL[kind];
-  if (kind === "lead") return `${record.first_name || ""} ${record.last_name || ""}`.trim() || `Lead #${record.id}`;
+  if (kind === "lead")
+    return (
+      `${record.first_name || ""} ${record.last_name || ""}`.trim() ||
+      `Lead #${record.id}`
+    );
   if (kind === "invoice") return record.invoice_number;
   return record.title || `${KIND_LABEL[kind]} #${record.id}`;
 }
@@ -86,7 +103,12 @@ function JobPeek({ job, reload }) {
         ) : null}
       </div>
 
-      <JobNextStep job={job} estimates={docs.estimates} invoices={docs.invoices} compact />
+      <JobNextStep
+        job={job}
+        estimates={docs.estimates}
+        invoices={docs.invoices}
+        compact
+      />
 
       <Section title="Money">
         <MoneyStrip money={job.money} />
@@ -139,7 +161,9 @@ function LeadPeek({ lead }) {
             },
           ]}
         />
-        {lead.notes ? <p className="text-sm text-muted whitespace-pre-wrap">{lead.notes}</p> : null}
+        {lead.notes ? (
+          <p className="whitespace-pre-wrap text-sm text-muted">{lead.notes}</p>
+        ) : null}
       </div>
 
       <Section
@@ -153,7 +177,9 @@ function LeadPeek({ lead }) {
         {jobs === null ? (
           <div className="skeleton h-8 w-full" />
         ) : jobs.length === 0 ? (
-          <p className="px-1 text-sm text-muted">No jobs yet. A lead can wait here until there is work to quote.</p>
+          <p className="px-1 text-sm text-muted">
+            No jobs yet. A lead can wait here until there is work to quote.
+          </p>
         ) : (
           <ul className="related-lines">
             {jobs.map((job) => (
@@ -193,7 +219,9 @@ function TaskPeek({ task, setRecord }) {
         body: JSON.stringify({ status: next }),
       });
       setRecord(res.task);
-      showToast(next === "Completed" ? "Task completed" : "Task reopened", { tone: "success" });
+      showToast(next === "Completed" ? "Task completed" : "Task reopened", {
+        tone: "success",
+      });
     } catch (e) {
       showToast(e?.message || "Could not update the task", { tone: "danger" });
     } finally {
@@ -207,11 +235,16 @@ function TaskPeek({ task, setRecord }) {
       <div className="peek-summary">
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill kind="task" status={task.status} />
-          <span className="tag">{task.kind === "appointment" ? "Appointment" : "Task"}</span>
+          <span className="tag">
+            {task.kind === "appointment" ? "Appointment" : "Task"}
+          </span>
         </div>
         <DetailList
           items={[
-            { label: task.kind === "appointment" ? "When" : "Due", value: formatTaskSchedule(task) },
+            {
+              label: task.kind === "appointment" ? "When" : "Due",
+              value: formatTaskSchedule(task),
+            },
             { label: "Where", value: task.location },
             {
               label: "Owner",
@@ -221,9 +254,16 @@ function TaskPeek({ task, setRecord }) {
             },
           ]}
         />
-        {task.description ? <p className="text-sm whitespace-pre-wrap">{task.description}</p> : null}
+        {task.description ? (
+          <p className="whitespace-pre-wrap text-sm">{task.description}</p>
+        ) : null}
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={cx("btn btn-sm", !done && "btn-primary")} disabled={busy} onClick={toggle}>
+          <button
+            type="button"
+            className={cx("btn btn-sm", !done && "btn-primary")}
+            disabled={busy}
+            onClick={toggle}
+          >
             <Icon name={done ? "undo" : "check"} className="h-3.5 w-3.5" />
             {done ? "Reopen" : "Mark complete"}
           </button>
@@ -237,14 +277,22 @@ function TaskPeek({ task, setRecord }) {
           {task.job_id ? (
             <li>
               <PeekLink kind="job" id={task.job_id} className="related-line">
-                <span className="truncate font-medium">{task.job_title || `Job #${task.job_id}`}</span>
-                {task.job_status ? <StatusPill kind="job" status={task.job_status} /> : null}
+                <span className="truncate font-medium">
+                  {task.job_title || `Job #${task.job_id}`}
+                </span>
+                {task.job_status ? (
+                  <StatusPill kind="job" status={task.job_status} />
+                ) : null}
               </PeekLink>
             </li>
           ) : null}
           {task.lead_id || task.job_lead?.id ? (
             <li>
-              <PeekLink kind="lead" id={task.lead_id || task.job_lead.id} className="related-line">
+              <PeekLink
+                kind="lead"
+                id={task.lead_id || task.job_lead.id}
+                className="related-line"
+              >
                 <span className="truncate font-medium">{leadName || "Lead"}</span>
                 <span className="text-xs text-muted">Lead</span>
               </PeekLink>
@@ -286,7 +334,9 @@ function InvoicePeek({ invoice, setRecord, intent, intentToken }) {
       <Section title="Job">
         <PeekLink kind="job" id={invoice.job_id} className="related-line">
           <span className="truncate font-medium">{invoice.job?.title}</span>
-          {invoice.job?.status ? <StatusPill kind="job" status={invoice.job.status} /> : null}
+          {invoice.job?.status ? (
+            <StatusPill kind="job" status={invoice.job.status} />
+          ) : null}
         </PeekLink>
       </Section>
     </>
@@ -330,7 +380,9 @@ function EstimatePeek({ estimate, setRecord, intent, intentToken }) {
       <Section title="Job">
         <PeekLink kind="job" id={estimate.job_id} className="related-line">
           <span className="truncate font-medium">{estimate.job?.title}</span>
-          {estimate.job?.status ? <StatusPill kind="job" status={estimate.job.status} /> : null}
+          {estimate.job?.status ? (
+            <StatusPill kind="job" status={estimate.job.status} />
+          ) : null}
         </PeekLink>
       </Section>
     </>
@@ -424,7 +476,9 @@ export function recordPaneHeading(kind, state) {
   const { record, loading, error } = state;
   return {
     eyebrow:
-      kind === "job" && record ? `Job · ${phaseLabel(phaseOf(record.status))}` : KIND_LABEL[kind],
+      kind === "job" && record
+        ? `Job · ${phaseLabel(phaseOf(record.status))}`
+        : KIND_LABEL[kind],
     title: loading ? "Loading…" : error ? KIND_LABEL[kind] : titleFor(kind, record),
     label: titleFor(kind, record),
   };
@@ -434,7 +488,14 @@ export function recordPaneHeading(kind, state) {
 export function RecordPaneBody({ kind, state, intent = null, intentToken = null }) {
   const { record, setRecord, error, loading, load } = state;
   if (error) {
-    return <RecordUnavailable noun={KIND_LABEL[kind].toLowerCase()} error={error} onRetry={load} compact />;
+    return (
+      <RecordUnavailable
+        noun={KIND_LABEL[kind].toLowerCase()}
+        error={error}
+        onRetry={load}
+        compact
+      />
+    );
   }
   if (loading || !record) {
     return (
@@ -511,16 +572,31 @@ export function PeekPanel() {
                 onDocked={closePeek}
               />
             ) : null}
-            <Link href={href} className="icon-btn icon-btn-quiet" aria-label="Open full page" title="Open full page">
+            <Link
+              href={href}
+              className="icon-btn icon-btn-quiet"
+              aria-label="Open full page"
+              title="Open full page"
+            >
               <Icon name="arrowUpRight" className="h-4 w-4" />
             </Link>
-            <button type="button" className="icon-btn icon-btn-quiet" aria-label="Close preview" onClick={closePeek}>
+            <button
+              type="button"
+              className="icon-btn icon-btn-quiet"
+              aria-label="Close preview"
+              onClick={closePeek}
+            >
               <Icon name="close" className="h-4 w-4" />
             </button>
           </div>
         </header>
         <div className="peek-body">
-          <RecordPaneBody kind={peek.kind} state={state} intent={intent} intentToken={intentToken} />
+          <RecordPaneBody
+            kind={peek.kind}
+            state={state}
+            intent={intent}
+            intentToken={intentToken}
+          />
         </div>
       </aside>
     </>

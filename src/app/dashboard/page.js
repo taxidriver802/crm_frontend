@@ -116,7 +116,9 @@ export default function TodayPage() {
     ? [
         todayLabel(),
         loading ? null : lateCount ? `${lateCount} late` : "nothing late",
-        !loading && data?.money?.outstanding_total ? `${formatMoney(data.money.outstanding_total)} owed` : null,
+        !loading && data?.money?.outstanding_total
+          ? `${formatMoney(data.money.outstanding_total)} owed`
+          : null,
       ]
         .filter(Boolean)
         .join(" · ")
@@ -125,7 +127,14 @@ export default function TodayPage() {
   function renderWidget(widget) {
     switch (widget.id) {
       case "needs-you":
-        return <NeedsYouWidget key={widget.id} items={needsYou} loading={loading} onTaskDone={load} />;
+        return (
+          <NeedsYouWidget
+            key={widget.id}
+            items={needsYou}
+            loading={loading}
+            onTaskDone={load}
+          />
+        );
       case "agenda":
         return (
           <AgendaWidget
@@ -148,7 +157,13 @@ export default function TodayPage() {
       case "money":
         return <MoneyWidget key={widget.id} money={data?.money} loading={loading} />;
       case "pipeline":
-        return <PipelineWidget key={widget.id} byStatus={data?.jobs?.byStatus || EMPTY} loading={loading} />;
+        return (
+          <PipelineWidget
+            key={widget.id}
+            byStatus={data?.jobs?.byStatus || EMPTY}
+            loading={loading}
+          />
+        );
       case "pinned":
         return <PinnedWidget key={widget.id} pins={prefs.nav?.pins || EMPTY} />;
       case "team":

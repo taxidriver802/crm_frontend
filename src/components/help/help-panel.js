@@ -39,7 +39,12 @@ function Inline({ text, onArticle }) {
       const label = match[3];
       if (href.startsWith("#")) {
         parts.push(
-          <button key={key} type="button" className="link" onClick={() => onArticle(href.slice(1))}>
+          <button
+            key={key}
+            type="button"
+            className="link"
+            onClick={() => onArticle(href.slice(1))}
+          >
             {label}
           </button>,
         );
@@ -114,13 +119,23 @@ function Contents({ articles, onArticle }) {
       {start || about ? (
         <div className="help-start">
           {start ? (
-            <button type="button" className="help-card help-card-strong" onClick={() => onArticle(start.id)}>
+            <button
+              type="button"
+              className="help-card help-card-strong"
+              onClick={() => onArticle(start.id)}
+            >
               <span className="eyebrow">Start here</span>
-              <span className="font-medium">Your first job, from the first call to paid and closed</span>
+              <span className="font-medium">
+                Your first job, from the first call to paid and closed
+              </span>
             </button>
           ) : null}
           {about ? (
-            <button type="button" className="help-card" onClick={() => onArticle(about.id)}>
+            <button
+              type="button"
+              className="help-card"
+              onClick={() => onArticle(about.id)}
+            >
               <span className="eyebrow">The basics</span>
               <span className="font-medium">{about.title}</span>
             </button>
@@ -150,7 +165,11 @@ function Contents({ articles, onArticle }) {
               <ul className="help-list">
                 {group.items.map((article) => (
                   <li key={article.id}>
-                    <button type="button" className="help-row" onClick={() => onArticle(article.id)}>
+                    <button
+                      type="button"
+                      className="help-row"
+                      onClick={() => onArticle(article.id)}
+                    >
                       <span>{article.title}</span>
                       <Icon name="chevronRight" className="h-3.5 w-3.5 text-muted" />
                     </button>
@@ -186,7 +205,9 @@ export function HelpPanel() {
     if (!articleId) return undefined;
     let alive = true;
     api(`/help/${articleId}`)
-      .then((res) => alive && setState({ id: articleId, article: res.article, error: null }))
+      .then(
+        (res) => alive && setState({ id: articleId, article: res.article, error: null }),
+      )
       .catch((e) => alive && setState({ id: articleId, article: null, error: e }));
     return () => {
       alive = false;
@@ -234,7 +255,13 @@ export function HelpPanel() {
 
   if (!helpId) return null;
 
-  const title = isContents ? "Help" : loading ? "Loading…" : error ? "Help" : article?.title;
+  const title = isContents
+    ? "Help"
+    : loading
+      ? "Loading…"
+      : error
+        ? "Help"
+        : article?.title;
   const eyebrow = isContents
     ? "User guide"
     : article?.kind === "start"
@@ -271,7 +298,12 @@ export function HelpPanel() {
               <Icon name="list" className="h-4 w-4" />
             </button>
           ) : null}
-          <button type="button" className="icon-btn icon-btn-quiet" aria-label="Close help" onClick={closeHelp}>
+          <button
+            type="button"
+            className="icon-btn icon-btn-quiet"
+            aria-label="Close help"
+            onClick={closeHelp}
+          >
             <Icon name="close" className="h-4 w-4" />
           </button>
         </div>
@@ -290,7 +322,11 @@ export function HelpPanel() {
                 ? "There is no help article by that name for your role."
                 : "Help could not be loaded. Check your connection and try again."}
             </p>
-            <button type="button" className="btn btn-sm self-start" onClick={() => openHelp(HELP_CONTENTS)}>
+            <button
+              type="button"
+              className="btn btn-sm self-start"
+              onClick={() => openHelp(HELP_CONTENTS)}
+            >
               See all help
             </button>
           </div>
@@ -306,7 +342,11 @@ export function HelpPanel() {
                 {onScreen ? (
                   <span className="text-sm text-muted">You are on {screen.label}.</span>
                 ) : (
-                  <Link href={screenHref} className="btn btn-primary btn-sm" data-testid="help-go">
+                  <Link
+                    href={screenHref}
+                    className="btn btn-primary btn-sm"
+                    data-testid="help-go"
+                  >
                     Go to {screen.label}
                     <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
                   </Link>
@@ -320,4 +360,3 @@ export function HelpPanel() {
     </aside>
   );
 }
-

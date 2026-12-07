@@ -1,4 +1,5 @@
 # CRM UX checklist — source: docs/research/crm-ux-expectations.md (2026-11-13). Tags: Universal / Common / Split (our pick) / Disliked (avoid) / Owner (owner's decision, 2026-11-13; outranks the research).
+
 - Shell: at ≥lg, a fixed left sidebar 248px (`--rail-w`) holds primary nav; no top-bar primary menu; the sidebar keeps the charcoal `--chrome` rail. [Common; width and colour Owner]
 - Shell: collapsed sidebar is a 60px (`--rail-w-collapsed`) icon rail, not 0px; label tooltip on hover and focus; state persists per user. [Owner]
 - Shell: nav order Home, Jobs, Leads, Calendar, Tasks, Estimates, Invoices, Reports ("Leads" stays the customer list; Contacts is planned separately in contacts-plan.md); Settings and account menu pinned bottom-left; notifications bell at top-right of the header, with no second entry in the sidebar. [Common; bell Split]

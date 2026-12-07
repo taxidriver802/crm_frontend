@@ -7,7 +7,11 @@ import { useMediaQuery } from "@/lib/use-media-query";
 import { Icon } from "@/components/icons";
 import { Eyebrow } from "@/components/records/record-bits";
 import { usePeek } from "@/components/peek/peek-provider";
-import { RecordPaneBody, recordPaneHeading, useRecordLoader } from "@/components/peek/peek-panel";
+import {
+  RecordPaneBody,
+  recordPaneHeading,
+  useRecordLoader,
+} from "@/components/peek/peek-panel";
 import { useWorkspace } from "@/components/workspace/workspace-provider";
 
 /**
@@ -229,7 +233,12 @@ export function DockPanel() {
           <h2 className="peek-title">{title}</h2>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <Link href={dock.href} className="icon-btn icon-btn-quiet" aria-label="Open full page" title="Open full page">
+          <Link
+            href={dock.href}
+            className="icon-btn icon-btn-quiet"
+            aria-label="Open full page"
+            title="Open full page"
+          >
             <Icon name="arrowUpRight" className="h-4 w-4" />
           </Link>
           <button
@@ -269,7 +278,11 @@ export function DockPanel() {
     <>
       {overlayOpen ? (
         <>
-          <div className="peek-scrim dock-scrim" aria-hidden onClick={() => setOverlayOpen(false)} />
+          <div
+            className="peek-scrim dock-scrim"
+            aria-hidden
+            onClick={() => setOverlayOpen(false)}
+          />
           {panel}
         </>
       ) : (

@@ -154,7 +154,9 @@ export function InviteUserModal({ open, onClose }) {
                   setForm((prev) => ({ ...prev, email: value }));
                   if (emailFieldError) setEmailFieldError("");
                 }}
-                onBlur={() => setEmailFieldError(emailError(form.email, { required: true }))}
+                onBlur={() =>
+                  setEmailFieldError(emailError(form.email, { required: true }))
+                }
                 required
               />
             </Field>

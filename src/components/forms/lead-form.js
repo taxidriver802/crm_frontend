@@ -81,7 +81,10 @@ export function LeadForm({
   function setField(key, value) {
     onChange((prev) => ({ ...prev, [key]: value }));
     setErrors((prev) => {
-      if (!prev[key] && !((key === "budget_min" || key === "budget_max") && prev.budget_max)) {
+      if (
+        !prev[key] &&
+        !((key === "budget_min" || key === "budget_max") && prev.budget_max)
+      ) {
         return prev;
       }
       const next = { ...prev };
@@ -98,7 +101,8 @@ export function LeadForm({
       if (next[key]) updated[key] = next[key];
       else delete updated[key];
       if (key === "budget_min" || key === "budget_max") {
-        if (next.budget_max === BUDGET_RANGE_ERROR) updated.budget_max = BUDGET_RANGE_ERROR;
+        if (next.budget_max === BUDGET_RANGE_ERROR)
+          updated.budget_max = BUDGET_RANGE_ERROR;
         else if (updated.budget_max === BUDGET_RANGE_ERROR) delete updated.budget_max;
       }
       return updated;

@@ -66,19 +66,32 @@ function rememberPalette(key, id) {
 const readPersonalPalette = () =>
   paletteMemory.has("personal") ? paletteMemory.get("personal") : readStoredPaletteId();
 const readCompanyPalette = () =>
-  paletteMemory.has("company") ? paletteMemory.get("company") : readStoredCompanyPaletteId();
+  paletteMemory.has("company")
+    ? paletteMemory.get("company")
+    : readStoredCompanyPaletteId();
 const readNothingOnServer = () => null;
 const subscribeNever = () => () => {};
 
 export function ThemeController({ children }) {
   const pathname = usePathname();
   const { resolvedTheme } = useTheme();
-  const personalPaletteId = useSyncExternalStore(subscribePalette, readPersonalPalette, readNothingOnServer);
-  const companyPaletteId = useSyncExternalStore(subscribePalette, readCompanyPalette, readNothingOnServer);
+  const personalPaletteId = useSyncExternalStore(
+    subscribePalette,
+    readPersonalPalette,
+    readNothingOnServer,
+  );
+  const companyPaletteId = useSyncExternalStore(
+    subscribePalette,
+    readCompanyPalette,
+    readNothingOnServer,
+  );
   // False for the server render and hydration, true once the browser owns the page.
-  const ready = useSyncExternalStore(subscribeNever, () => true, () => false);
-  const brandedSurface =
-    isPublicCustomerPath(pathname) || isAuthEntryPath(pathname);
+  const ready = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
+  const brandedSurface = isPublicCustomerPath(pathname) || isAuthEntryPath(pathname);
 
   // Register makes a new company, so no remembered company's palette
   // belongs there: it wears Joist's default (Ember) like the rest of its brand.

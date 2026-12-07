@@ -83,7 +83,8 @@ export function estimateNextStep(estimate) {
         return {
           action: "resend",
           label: "Revise and resend",
-          detail: "The client asked for changes. Update the scope, then send a fresh link — the old one stops working.",
+          detail:
+            "The client asked for changes. Update the scope, then send a fresh link — the old one stops working.",
         };
       }
       return {
@@ -103,7 +104,8 @@ export function estimateNextStep(estimate) {
       return {
         action: "resend",
         label: "Declined — revise and resend",
-        detail: "Adjust the scope or the price, then send a fresh link. The old link stops working.",
+        detail:
+          "Adjust the scope or the price, then send a fresh link. The old link stops working.",
       };
     case "Approved": {
       const { deposit, final } = estimateBilling(estimate);
@@ -111,7 +113,9 @@ export function estimateNextStep(estimate) {
         return {
           action: "open_invoice",
           label: `Billed on ${final.invoice_number}`,
-          detail: deposit ? `Deposit ${deposit.invoice_number} is subtracted on the final invoice.` : null,
+          detail: deposit
+            ? `Deposit ${deposit.invoice_number} is subtracted on the final invoice.`
+            : null,
           invoiceId: final.id,
         };
       }
@@ -119,7 +123,9 @@ export function estimateNextStep(estimate) {
       if (deposit || inBilling) {
         return {
           action: "final_invoice",
-          label: inBilling ? "Send the final invoice" : "Bill the rest when the work is done",
+          label: inBilling
+            ? "Send the final invoice"
+            : "Bill the rest when the work is done",
           detail: deposit
             ? `Deposit ${deposit.invoice_number} is already billed; the final invoice subtracts it.`
             : `${total} approved and not invoiced.`,

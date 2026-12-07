@@ -54,7 +54,9 @@ export function PublicFrame({
               {companyName ? (
                 <div className="text-xs font-medium text-muted">{companyName}</div>
               ) : brand === "joist" ? (
-                <div className="text-xs font-semibold tracking-tight text-main">{PRODUCT_NAME}</div>
+                <div className="text-xs font-semibold tracking-tight text-main">
+                  {PRODUCT_NAME}
+                </div>
               ) : null}
               {eyebrow ? <div className="text-xs text-muted">{eyebrow}</div> : null}
               <h1 className="truncate text-base font-semibold tracking-tight">{title}</h1>

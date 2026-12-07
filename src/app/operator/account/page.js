@@ -42,16 +42,23 @@ export default function OperatorAccountPage() {
   }, []);
 
   return (
-    <OperatorFrame title="Account" description={operator?.email || (error ? null : "Loading…")}>
+    <OperatorFrame
+      title="Account"
+      description={operator?.email || (error ? null : "Loading…")}
+    >
       {error ? <Alert variant="inline">{error}</Alert> : null}
 
       <SectionCard title="Sign-in">
         {!operator ? (
-          error ? null : <SectionSkeleton rows={2} />
+          error ? null : (
+            <SectionSkeleton rows={2} />
+          )
         ) : (
           <MetaList>
             <MetaItem label="Email">{operator.email}</MetaItem>
-            <MetaItem label="Last sign-in">{formatDateTime(operator.last_login_at)}</MetaItem>
+            <MetaItem label="Last sign-in">
+              {formatDateTime(operator.last_login_at)}
+            </MetaItem>
           </MetaList>
         )}
       </SectionCard>
@@ -98,7 +105,10 @@ function TwoStep({ operator, onChange }) {
     setError("");
     try {
       if (mode === "setup") {
-        await operatorApi("/auth/totp/enable", { method: "POST", body: JSON.stringify({ code }) });
+        await operatorApi("/auth/totp/enable", {
+          method: "POST",
+          body: JSON.stringify({ code }),
+        });
       } else {
         await operatorApi("/auth/totp/disable", {
           method: "POST",
@@ -126,7 +136,12 @@ function TwoStep({ operator, onChange }) {
             Turn off
           </button>
         ) : (
-          <button type="button" className="btn btn-primary btn-sm" onClick={start} disabled={working}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={start}
+            disabled={working}
+          >
             {working ? "Starting…" : "Turn on"}
           </button>
         )
@@ -135,7 +150,8 @@ function TwoStep({ operator, onChange }) {
       {mode === "setup" && setup ? (
         <form onSubmit={submit} className="space-y-4">
           <p className="text-sm">
-            Add this key to your authenticator app, then enter the code it shows. On a phone, you can{" "}
+            Add this key to your authenticator app, then enter the code it shows. On a
+            phone, you can{" "}
             <a href={setup.uri} className="font-medium text-accent">
               open it in the app
             </a>{" "}
@@ -152,7 +168,12 @@ function TwoStep({ operator, onChange }) {
           <CodeField value={code} onChange={setCode} />
           {error ? <Alert variant="inline">{error}</Alert> : null}
           <FormActions className="justify-end">
-            <button type="button" className="btn btn-sm" onClick={reset} disabled={working}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={reset}
+              disabled={working}
+            >
               Cancel
             </button>
             <button type="submit" className="btn btn-primary btn-sm" disabled={working}>
@@ -176,7 +197,12 @@ function TwoStep({ operator, onChange }) {
           <CodeField value={code} onChange={setCode} />
           {error ? <Alert variant="inline">{error}</Alert> : null}
           <FormActions className="justify-end">
-            <button type="button" className="btn btn-sm" onClick={reset} disabled={working}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={reset}
+              disabled={working}
+            >
               Cancel
             </button>
             <button type="submit" className="btn btn-danger btn-sm" disabled={working}>
@@ -192,7 +218,8 @@ function TwoStep({ operator, onChange }) {
               : "Off. Signing in needs only your password."}
           </p>
           <p className="text-xs text-muted">
-            Lost the app? On the host, run operator:create with --reset --clear-totp to turn it off.
+            Lost the app? On the host, run operator:create with --reset --clear-totp to
+            turn it off.
           </p>
           {error ? <Alert variant="inline">{error}</Alert> : null}
         </div>
@@ -203,7 +230,12 @@ function TwoStep({ operator, onChange }) {
 
 function CodeField({ value, onChange }) {
   return (
-    <Field label="Code" htmlFor="totp-code" required help="The 6-digit code for Joist operator.">
+    <Field
+      label="Code"
+      htmlFor="totp-code"
+      required
+      help="The 6-digit code for Joist operator."
+    >
       <input
         id="totp-code"
         type="text"

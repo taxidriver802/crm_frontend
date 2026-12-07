@@ -48,7 +48,8 @@ export default function PublicInvoicePage() {
           { credentials: "omit" },
         );
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.error || "This link is invalid or has expired.");
+        if (!res.ok)
+          throw new Error(data?.error || "This link is invalid or has expired.");
         if (!alive) return;
         setInvoice(data.invoice);
         setCompany(data.company || null);
@@ -124,12 +125,15 @@ export default function PublicInvoicePage() {
             </div>
             <div className="mt-3 grid gap-4 sm:grid-cols-3">
               <MetaItem label="Due">{formatDay(invoice.due_date)}</MetaItem>
-              <MetaItem label="Invoice total">{formatMoney(invoice.grand_total)}</MetaItem>
+              <MetaItem label="Invoice total">
+                {formatMoney(invoice.grand_total)}
+              </MetaItem>
               <MetaItem label="Paid so far">{formatMoney(invoice.amount_paid)}</MetaItem>
             </div>
             {invoice.status === "Overdue" ? (
               <Alert tone="warning" className="mt-4">
-                This invoice is past due. Please contact us if you have already sent payment.
+                This invoice is past due. Please contact us if you have already sent
+                payment.
               </Alert>
             ) : null}
             {invoice.job?.lead_name ? (
@@ -153,7 +157,9 @@ export default function PublicInvoicePage() {
                       <div className="mt-1 text-sm text-muted">{item.description}</div>
                     ) : null}
                   </div>
-                  <div className="shrink-0 font-semibold">{formatMoney(item.line_total)}</div>
+                  <div className="shrink-0 font-semibold">
+                    {formatMoney(item.line_total)}
+                  </div>
                 </ListRow>
               ))}
             </div>
@@ -192,7 +198,8 @@ export default function PublicInvoicePage() {
                     className="flex items-center justify-between gap-3"
                   >
                     <div className="text-sm">
-                      {formatDay(payment.received_at)} · {paymentMethodLabel(payment.method)}
+                      {formatDay(payment.received_at)} ·{" "}
+                      {paymentMethodLabel(payment.method)}
                     </div>
                     <div className="font-semibold">{formatMoney(payment.amount)}</div>
                   </ListRow>

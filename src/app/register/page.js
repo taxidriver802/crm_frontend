@@ -91,11 +91,7 @@ export default function RegisterPage() {
       }
       router.replace("/dashboard");
     } catch (err) {
-      setError(
-        err instanceof ApiError
-          ? err.message
-          : "Could not create the company."
-      );
+      setError(err instanceof ApiError ? err.message : "Could not create the company.");
     } finally {
       setSubmitting(false);
     }
@@ -105,7 +101,10 @@ export default function RegisterPage() {
 
   if (registration?.mode === "closed") {
     return (
-      <AuthFrame title="Create a company" description="Set up your workspace. You will be the owner.">
+      <AuthFrame
+        title="Create a company"
+        description="Set up your workspace. You will be the owner."
+      >
         <div className="space-y-4" data-testid="register-closed">
           <Alert tone="info">Joist isn’t taking new sign-ups right now.</Alert>
           <Link href="/login" className="btn w-full">
@@ -300,26 +299,37 @@ function CheckEmail({ sent }) {
     <AuthFrame
       title="Check your email"
       company={sent.company}
-      description={sent.name ? `Confirm your email to finish signing up ${sent.name}.` : "Confirm your email to finish signing up."}
+      description={
+        sent.name
+          ? `Confirm your email to finish signing up ${sent.name}.`
+          : "Confirm your email to finish signing up."
+      }
     >
       <div className="space-y-4" data-testid="register-sent">
         {sent.mail ? (
           <Alert tone="success">
-            We’ve emailed a link to {sent.email}. Open it to confirm your email, and
-            we’ll review the company. The link lasts 24 hours.
+            We’ve emailed a link to {sent.email}. Open it to confirm your email, and we’ll
+            review the company. The link lasts 24 hours.
           </Alert>
         ) : (
           <Alert tone="info">
-            This Joist can’t send email yet, so the link can’t reach you. Contact
-            whoever runs this Joist to finish signing up.
+            This Joist can’t send email yet, so the link can’t reach you. Contact whoever
+            runs this Joist to finish signing up.
           </Alert>
         )}
         {resent ? (
-          <Alert tone="success">Sent again. Use the newest link; the older one no longer works.</Alert>
+          <Alert tone="success">
+            Sent again. Use the newest link; the older one no longer works.
+          </Alert>
         ) : null}
         {error ? <Alert variant="inline">{error}</Alert> : null}
         {sent.mail ? (
-          <button type="button" className="btn w-full" onClick={resend} disabled={resending}>
+          <button
+            type="button"
+            className="btn w-full"
+            onClick={resend}
+            disabled={resending}
+          >
             {resending ? "Sending…" : "Send the link again"}
           </button>
         ) : null}

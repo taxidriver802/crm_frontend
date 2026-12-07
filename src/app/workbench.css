@@ -113,7 +113,12 @@ body {
 
 .skeleton {
   border-radius: var(--radius-md);
-  background: linear-gradient(90deg, var(--surface) 25%, var(--hover-strong) 50%, var(--surface) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--hover-strong) 50%,
+    var(--surface) 75%
+  );
   background-size: 200% 100%;
   animation: wb-shimmer 1.2s linear infinite;
 }
@@ -422,7 +427,9 @@ html[data-sidebar="closed"] .rail,
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
-  transition: background 100ms, color 100ms;
+  transition:
+    background 100ms,
+    color 100ms;
 }
 .rail-link:hover {
   background: var(--hover);
@@ -432,7 +439,9 @@ html[data-sidebar="closed"] .rail,
   background: var(--surface-elevated);
   color: var(--text);
   font-weight: 600;
-  box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 1px 2px rgb(0 0 0 / 0.05);
 }
 .rail-link-active::before {
   content: "";

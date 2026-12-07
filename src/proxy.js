@@ -30,7 +30,8 @@ const PROTECTED_ROUTES = [
 ];
 
 function hostOf(request) {
-  const raw = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
+  const raw =
+    request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
   return raw.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
 }
 
@@ -53,7 +54,8 @@ function operatorHostRule(request) {
   const operatorHost = (process.env.OPERATOR_HOST || "").trim().toLowerCase();
 
   if (!operatorHost) {
-    if (process.env.NODE_ENV === "production" && isOperatorPath(pathname)) return notFound();
+    if (process.env.NODE_ENV === "production" && isOperatorPath(pathname))
+      return notFound();
     return isOperatorPath(pathname) ? NextResponse.next() : null;
   }
 
@@ -68,10 +70,15 @@ function operatorHostRule(request) {
   if (/\.[a-z0-9]+$/i.test(pathname)) return NextResponse.next();
   // Built from the host the request came in on: behind the tunnel,
   // request.url can name the internal address instead.
-  const proto = (request.headers.get("x-forwarded-proto") || request.nextUrl.protocol.replace(":", ""))
+  const proto = (
+    request.headers.get("x-forwarded-proto") || request.nextUrl.protocol.replace(":", "")
+  )
     .split(",")[0]
     .trim();
-  const port = request.nextUrl.port && !request.headers.get("x-forwarded-host") ? `:${request.nextUrl.port}` : "";
+  const port =
+    request.nextUrl.port && !request.headers.get("x-forwarded-host")
+      ? `:${request.nextUrl.port}`
+      : "";
   return NextResponse.redirect(new URL("/operator", `${proto}://${operatorHost}${port}`));
 }
 

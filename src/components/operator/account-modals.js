@@ -28,7 +28,15 @@ const NEEDS_REASON = new Set(["denied", "suspended", "pending_deletion", "past_d
 export function AccountActionModal({ companyId, action, onClose, onDone }) {
   if (!action) return null;
   // Mounted fresh for each action, so nothing carries over from the last one.
-  return <ActionForm key={action.key} companyId={companyId} action={action} onClose={onClose} onDone={onDone} />;
+  return (
+    <ActionForm
+      key={action.key}
+      companyId={companyId}
+      action={action}
+      onClose={onClose}
+      onDone={onDone}
+    />
+  );
 }
 
 function ActionForm({ companyId, action, onClose, onDone }) {
@@ -63,7 +71,8 @@ function ActionForm({ companyId, action, onClose, onDone }) {
       if (action.confirmSlug) body.confirm_slug = typedSlug.trim().toLowerCase();
       if (action.days) body.days = Number(days);
       // Most changes are the company's; an export request has its own address.
-      const endpoint = action.endpoint || `/companies/${encodeURIComponent(companyId)}/${action.path}`;
+      const endpoint =
+        action.endpoint || `/companies/${encodeURIComponent(companyId)}/${action.path}`;
       const data = await operatorApi(endpoint, {
         method: "POST",
         body: JSON.stringify(body),
@@ -81,7 +90,9 @@ function ActionForm({ companyId, action, onClose, onDone }) {
         <h2 id={titleId} className="section-heading">
           {action.title}
         </h2>
-        {action.description ? <p className="mt-1 text-sm text-muted">{action.description}</p> : null}
+        {action.description ? (
+          <p className="mt-1 text-sm text-muted">{action.description}</p>
+        ) : null}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 p-4">
@@ -207,7 +218,8 @@ export function accountActions(company) {
       label: "Deny",
       path: "deny",
       title: "Deny this company",
-      description: "Its staff can’t sign in. It’s cleared after 45 days unless you approve it.",
+      description:
+        "Its staff can’t sign in. It’s cleared after 45 days unless you approve it.",
       submitLabel: "Deny",
       tone: "danger",
       reason: "required",
@@ -319,7 +331,8 @@ export function accountActions(company) {
       label: "Put on hold",
       path: "hold",
       title: "Put this company on hold",
-      description: "Nobody can sign in and client links stop working. Its timer stops until you lift the hold.",
+      description:
+        "Nobody can sign in and client links stop working. Its timer stops until you lift the hold.",
       submitLabel: "Put on hold",
       tone: "danger",
       reason: "required",
@@ -380,16 +393,30 @@ function EditForm({ company, onClose, onDone }) {
         <h2 id={titleId} className="section-heading">
           Edit account
         </h2>
-        <p className="mt-1 text-sm text-muted">The company’s name, slug, plan and billing contact, and your notes.</p>
+        <p className="mt-1 text-sm text-muted">
+          The company’s name, slug, plan and billing contact, and your notes.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 p-4">
         <Field label="Name" required>
-          <input value={form.name} onChange={set("name")} className="input" required maxLength={200} />
+          <input
+            value={form.name}
+            onChange={set("name")}
+            className="input"
+            required
+            maxLength={200}
+          />
         </Field>
 
         <Field label="Slug" required help="What its staff type to sign in.">
-          <input value={form.slug} onChange={set("slug")} className="input" required maxLength={100} />
+          <input
+            value={form.slug}
+            onChange={set("slug")}
+            className="input"
+            required
+            maxLength={100}
+          />
         </Field>
 
         {slugChanged ? (
@@ -409,7 +436,12 @@ function EditForm({ company, onClose, onDone }) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Plan">
-            <input value={form.plan} onChange={set("plan")} className="input" maxLength={60} />
+            <input
+              value={form.plan}
+              onChange={set("plan")}
+              className="input"
+              maxLength={60}
+            />
           </Field>
           <Field label="Billing email" error={emailFieldError}>
             <EmailInput
@@ -458,7 +490,8 @@ export function exportActions(exp) {
       primary: true,
       endpoint: endpoint("approve"),
       title: "Approve the final export",
-      description: "The system builds it and only the owner can download it, for 72 hours. You never see what is in it.",
+      description:
+        "The system builds it and only the owner can download it, for 72 hours. You never see what is in it.",
       submitLabel: "Approve",
       reason: "optional",
     },

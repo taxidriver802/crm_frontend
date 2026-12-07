@@ -46,14 +46,15 @@ export default function LoginPage() {
     const fromLink = normalizeCompanySlug(
       new URLSearchParams(window.location.search).get("company") || "",
     );
-    const remembered = COMPANY_SLUG_RE.test(fromLink) ? fromLink : readStoredCompanySlug();
+    const remembered = COMPANY_SLUG_RE.test(fromLink)
+      ? fromLink
+      : readStoredCompanySlug();
     setRememberedSlug(normalizeCompanySlug(remembered));
     setSlug(remembered);
   }, []);
 
   const normalizedSlug = useMemo(() => normalizeCompanySlug(slug), [slug]);
-  const slugIsUnknown =
-    Boolean(normalizedSlug) && unknownSlug === normalizedSlug;
+  const slugIsUnknown = Boolean(normalizedSlug) && unknownSlug === normalizedSlug;
   // Only the company the slug names right now. A company found for an
   // earlier slug never stays on screen while the next one is looked up.
   const company =
@@ -66,8 +67,7 @@ export default function LoginPage() {
       normalizedSlug === rememberedSlug &&
       checkedSlug !== normalizedSlug &&
       COMPANY_SLUG_RE.test(normalizedSlug));
-  const canSubmit =
-    !submitting && COMPANY_SLUG_RE.test(normalizedSlug) && !slugIsUnknown;
+  const canSubmit = !submitting && COMPANY_SLUG_RE.test(normalizedSlug) && !slugIsUnknown;
 
   useEffect(() => {
     if (!normalizedSlug || !COMPANY_SLUG_RE.test(normalizedSlug)) {
@@ -82,7 +82,7 @@ export default function LoginPage() {
       try {
         const res = await fetch(
           `/api/public/companies/${encodeURIComponent(normalizedSlug)}`,
-          { signal: controller.signal, credentials: "omit" }
+          { signal: controller.signal, credentials: "omit" },
         );
         if (controller.signal.aborted) return;
         if (res.status === 404) {
@@ -104,9 +104,7 @@ export default function LoginPage() {
         if (controller.signal.aborted) return;
         setResolvedCompany(data.company || null);
         setCheckedSlug(normalizedSlug);
-        setUnknownSlug((current) =>
-          current === normalizedSlug ? "" : current
-        );
+        setUnknownSlug((current) => (current === normalizedSlug ? "" : current));
         if (data.company?.palette_id) {
           setCompanyPaletteId(data.company.palette_id);
         }
@@ -155,7 +153,8 @@ export default function LoginPage() {
       // says why (email not confirmed, waiting for approval, closed, on hold).
       const code = String(err?.data?.code || "");
       setError(
-        err?.status === 403 && (code.startsWith("company_") || code === "email_unverified")
+        err?.status === 403 &&
+          (code.startsWith("company_") || code === "email_unverified")
           ? err.message
           : "Invalid credentials",
       );
@@ -200,9 +199,7 @@ export default function LoginPage() {
       company={company}
       pending={brandPending}
       description={
-        company?.name
-          ? `Sign in to ${company.name}.`
-          : "Access your CRM workspace."
+        company?.name ? `Sign in to ${company.name}.` : "Access your CRM workspace."
       }
     >
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -276,16 +273,17 @@ export default function LoginPage() {
         ) : null}
 
         <FormActions>
-          <button
-            type="submit"
-            className="btn btn-primary w-full"
-            disabled={!canSubmit}
-          >
+          <button type="submit" className="btn btn-primary w-full" disabled={!canSubmit}>
             {submitting ? "Signing in…" : "Sign in"}
           </button>
         </FormActions>
         {unverified && !unverified.sent ? (
-          <button type="button" className="btn w-full" onClick={resendLink} disabled={resending}>
+          <button
+            type="button"
+            className="btn w-full"
+            onClick={resendLink}
+            disabled={resending}
+          >
             {resending ? "Sending…" : "Send the link again"}
           </button>
         ) : null}

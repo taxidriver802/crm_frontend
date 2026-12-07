@@ -59,7 +59,11 @@ export default function TeamPerformancePage() {
     setWindowDays(next);
     const params = new URLSearchParams(window.location.search);
     params.set("window", String(next));
-    window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}?${params.toString()}`,
+    );
   }
 
   const medians = data?.medians || {};
@@ -194,7 +198,9 @@ export default function TeamPerformancePage() {
                     </div>
                   </Td>
                   <Td label="Won">
-                    <div className="tabular-nums">{formatMoney(row.wonRevenue?.amount)}</div>
+                    <div className="tabular-nums">
+                      {formatMoney(row.wonRevenue?.amount)}
+                    </div>
                     <div className="text-xs text-muted">
                       Previous {formatMoney(row.wonRevenue?.priorAmount)}
                     </div>

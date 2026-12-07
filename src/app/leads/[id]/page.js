@@ -25,7 +25,13 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { SectionCard } from "@/components/ui/section-card";
 import { formatWholeDollarDisplay } from "@/lib/input-format";
 import { PeekLink } from "@/components/peek/peek-provider";
-import { ContactLinks, DetailList, HealthDot, RecordUnavailable, StatusPill } from "@/components/records/record-bits";
+import {
+  ContactLinks,
+  DetailList,
+  HealthDot,
+  RecordUnavailable,
+  StatusPill,
+} from "@/components/records/record-bits";
 import {
   RailPanel,
   SectionArranger,
@@ -314,7 +320,9 @@ export default function LeadDetailPage() {
                       <span>{formatDaysInStatus(lead.status_changed_at)}</span>
                     ) : null}
                     {lead.source ? <span className="tag">{lead.source}</span> : null}
-                    {lead.urgency ? <span className="tag">Urgency: {lead.urgency}</span> : null}
+                    {lead.urgency ? (
+                      <span className="tag">Urgency: {lead.urgency}</span>
+                    ) : null}
                     <span>
                       Owner{" "}
                       <span className="text-main">
@@ -327,16 +335,28 @@ export default function LeadDetailPage() {
                   <ContactLinks phone={lead.phone} email={lead.email} />
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Link href={`/jobs/new?lead_id=${id}`} className="btn btn-primary btn-sm">
+                  <Link
+                    href={`/jobs/new?lead_id=${id}`}
+                    className="btn btn-primary btn-sm"
+                  >
                     <Icon name="briefcase" className="h-3.5 w-3.5" />
                     New job
                   </Link>
-                  <PinMenu kind="lead" id={lead.id} label={leadName} href={`/leads/${lead.id}`} />
+                  <PinMenu
+                    kind="lead"
+                    id={lead.id}
+                    label={leadName}
+                    href={`/leads/${lead.id}`}
+                  />
                   <Link href={`/leads/${id}/edit`} className="btn btn-sm">
                     Edit
                   </Link>
                   <DetailMoreMenu label="More">
-                    <DetailMoreMenuItem as={Link} href={`/tasks/new?lead_id=${id}`} className="text-main">
+                    <DetailMoreMenuItem
+                      as={Link}
+                      href={`/tasks/new?lead_id=${id}`}
+                      className="text-main"
+                    >
                       New task
                     </DetailMoreMenuItem>
                     <DetailMoreMenuItem
@@ -346,7 +366,11 @@ export default function LeadDetailPage() {
                     >
                       Schedule a visit
                     </DetailMoreMenuItem>
-                    <DetailMoreMenuItem type="button" className="text-danger" onClick={handleDeleteLead}>
+                    <DetailMoreMenuItem
+                      type="button"
+                      className="text-danger"
+                      onClick={handleDeleteLead}
+                    >
                       Delete lead
                     </DetailMoreMenuItem>
                   </DetailMoreMenu>
@@ -354,7 +378,11 @@ export default function LeadDetailPage() {
               </div>
             </section>
 
-            <div className={layout.railVisible ? "record-grid" : "record-grid record-grid-norail"}>
+            <div
+              className={
+                layout.railVisible ? "record-grid" : "record-grid record-grid-norail"
+              }
+            >
               <div className="record-main">
                 <Tabs
                   label="Lead sections"
@@ -387,7 +415,11 @@ export default function LeadDetailPage() {
                               title="Communication"
                               description="Call notes, decisions, and context for this lead."
                             >
-                              <NotesSection entityType="lead" entityId={id} onLoadState={setNotesLoadState} />
+                              <NotesSection
+                                entityType="lead"
+                                entityId={id}
+                                onLoadState={setNotesLoadState}
+                              />
                             </SectionCard>
                           </div>
                         );
@@ -435,7 +467,9 @@ export default function LeadDetailPage() {
                                       <div className="flex items-center justify-between gap-3">
                                         <div className="min-w-0">
                                           <div className="font-medium">{job.title}</div>
-                                          <div className="text-sm text-muted">{job.address ?? "—"}</div>
+                                          <div className="text-sm text-muted">
+                                            {job.address ?? "—"}
+                                          </div>
                                         </div>
                                         <div className="flex shrink-0 items-center gap-2">
                                           <HealthDot health={job.health} />
@@ -456,7 +490,9 @@ export default function LeadDetailPage() {
                             <div className="panel-head">
                               <h2 className="panel-title">Intake notes</h2>
                             </div>
-                            <p className="panel-body whitespace-pre-wrap text-sm">{lead.notes}</p>
+                            <p className="panel-body whitespace-pre-wrap text-sm">
+                              {lead.notes}
+                            </p>
                           </section>
                         ) : null;
                       }
@@ -464,205 +500,213 @@ export default function LeadDetailPage() {
                     })}
                 </TabPanel>
                 <TabPanel id="jobs" active={tab === "jobs"}>
-                <SectionCard
-                  size="lg"
-                  title="Jobs"
-                  description="Workspaces tied to this lead"
-                  right={
-                    <Link
-                      href={`/jobs/new?lead_id=${id}`}
-                      className="btn btn-primary btn-sm"
-                    >
-                      New job
-                    </Link>
-                  }
-                >
-                  {jobsError ? (
-                    <Alert variant="inline">{jobsError}</Alert>
-                  ) : loadingJobs ? (
-                    <div className="space-y-3">
-                      {Array.from({ length: 3 }).map((_, i) => (
-                        <div key={i} className="list-row space-y-2">
-                          <Skeleton className="h-4 w-40" />
-                          <Skeleton className="h-3 w-60" />
-                        </div>
-                      ))}
-                    </div>
-                  ) : jobs.length === 0 ? (
-                    <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
-                      No jobs for this lead yet.
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {jobs.map((job) => (
-                        <PeekLink
-                          key={job.id}
-                          kind="job"
-                          id={job.id}
-                          className="list-row list-row-interactive block"
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <div className="font-medium">{job.title}</div>
-                              <div className="text-sm text-muted">{job.address ?? "—"}</div>
-                            </div>
-                            <div className="flex shrink-0 items-center gap-2">
-                              <HealthDot health={job.health} />
-                              <StatusPill kind="job" status={job.status} />
-                            </div>
+                  <SectionCard
+                    size="lg"
+                    title="Jobs"
+                    description="Workspaces tied to this lead"
+                    right={
+                      <Link
+                        href={`/jobs/new?lead_id=${id}`}
+                        className="btn btn-primary btn-sm"
+                      >
+                        New job
+                      </Link>
+                    }
+                  >
+                    {jobsError ? (
+                      <Alert variant="inline">{jobsError}</Alert>
+                    ) : loadingJobs ? (
+                      <div className="space-y-3">
+                        {Array.from({ length: 3 }).map((_, i) => (
+                          <div key={i} className="list-row space-y-2">
+                            <Skeleton className="h-4 w-40" />
+                            <Skeleton className="h-3 w-60" />
                           </div>
-                        </PeekLink>
-                      ))}
-                    </div>
-                  )}
-                </SectionCard>
-                </TabPanel>
-                <TabPanel id="work" active={tab === "work"}>
-                <SectionCard
-                  size="lg"
-                  title="Tasks"
-                  description="Follow-ups and appointments for this lead"
-                  right={
-                    <Link href={`/tasks/new?lead_id=${id}`} className="btn btn-primary btn-sm">
-                      New task
-                    </Link>
-                  }
-                >
-                  {tasksError ? (
-                    <Alert variant="inline">{tasksError}</Alert>
-                  ) : loadingTasks ? (
-                    <div className="space-y-3">
-                      {Array.from({ length: 4 }).map((_, i) => (
-                        <div key={i} className="list-row space-y-2">
-                          <Skeleton className="h-4 w-48" />
-                          <Skeleton className="h-3 w-32" />
-                        </div>
-                      ))}
-                    </div>
-                  ) : tasks.length === 0 ? (
-                    <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
-                      No tasks for this lead yet.
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {[...openTasks, ...completedTasks].map((task) => (
-                        <PeekLink
-                          key={task.id}
-                          kind="task"
-                          id={task.id}
-                          className={`list-row list-row-interactive block ${
-                            isCompletedTask(task) ? "opacity-85" : ""
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <div className="font-medium">{task.title}</div>
-                              <div className="mt-1 text-sm text-muted">
-                                Due: {formatDateTime(task.due_date)}
+                        ))}
+                      </div>
+                    ) : jobs.length === 0 ? (
+                      <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
+                        No jobs for this lead yet.
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {jobs.map((job) => (
+                          <PeekLink
+                            key={job.id}
+                            kind="job"
+                            id={job.id}
+                            className="list-row list-row-interactive block"
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="min-w-0">
+                                <div className="font-medium">{job.title}</div>
+                                <div className="text-sm text-muted">
+                                  {job.address ?? "—"}
+                                </div>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-2">
+                                <HealthDot health={job.health} />
+                                <StatusPill kind="job" status={job.status} />
                               </div>
                             </div>
-                            <div className="flex shrink-0 flex-col items-end gap-2">
-                              <StatusBadge kind="task" status={task.status} />
-                              {isOverdueTask(task) ? (
-                                <span className="text-xs text-danger">Overdue</span>
+                          </PeekLink>
+                        ))}
+                      </div>
+                    )}
+                  </SectionCard>
+                </TabPanel>
+                <TabPanel id="work" active={tab === "work"}>
+                  <SectionCard
+                    size="lg"
+                    title="Tasks"
+                    description="Follow-ups and appointments for this lead"
+                    right={
+                      <Link
+                        href={`/tasks/new?lead_id=${id}`}
+                        className="btn btn-primary btn-sm"
+                      >
+                        New task
+                      </Link>
+                    }
+                  >
+                    {tasksError ? (
+                      <Alert variant="inline">{tasksError}</Alert>
+                    ) : loadingTasks ? (
+                      <div className="space-y-3">
+                        {Array.from({ length: 4 }).map((_, i) => (
+                          <div key={i} className="list-row space-y-2">
+                            <Skeleton className="h-4 w-48" />
+                            <Skeleton className="h-3 w-32" />
+                          </div>
+                        ))}
+                      </div>
+                    ) : tasks.length === 0 ? (
+                      <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
+                        No tasks for this lead yet.
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {[...openTasks, ...completedTasks].map((task) => (
+                          <PeekLink
+                            key={task.id}
+                            kind="task"
+                            id={task.id}
+                            className={`list-row list-row-interactive block ${
+                              isCompletedTask(task) ? "opacity-85" : ""
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <div className="font-medium">{task.title}</div>
+                                <div className="mt-1 text-sm text-muted">
+                                  Due: {formatDateTime(task.due_date)}
+                                </div>
+                              </div>
+                              <div className="flex shrink-0 flex-col items-end gap-2">
+                                <StatusBadge kind="task" status={task.status} />
+                                {isOverdueTask(task) ? (
+                                  <span className="text-xs text-danger">Overdue</span>
+                                ) : null}
+                              </div>
+                            </div>
+                          </PeekLink>
+                        ))}
+                      </div>
+                    )}
+                  </SectionCard>
+                </TabPanel>
+                <TabPanel id="files" active={tab === "files"}>
+                  <SectionCard
+                    id="section-files"
+                    size="lg"
+                    title="Attached Files"
+                    description="Files uploaded directly to this lead"
+                    right={
+                      canManageFiles ? (
+                        <label className="btn cursor-pointer px-3 py-2 text-xs">
+                          {uploading ? "Uploading…" : "Upload files"}
+                          <input
+                            type="file"
+                            className="hidden"
+                            capture="environment"
+                            onChange={handleFileUpload}
+                            disabled={uploading}
+                          />
+                        </label>
+                      ) : null
+                    }
+                  >
+                    {filesError ? (
+                      <Alert variant="inline" className="mb-3">
+                        {filesError}
+                      </Alert>
+                    ) : null}
+
+                    {loadingFiles ? (
+                      <div className="space-y-3">
+                        {Array.from({ length: 3 }).map((_, i) => (
+                          <div key={i} className="list-row space-y-2">
+                            <Skeleton className="h-4 w-52" />
+                            <Skeleton className="h-3 w-40" />
+                          </div>
+                        ))}
+                      </div>
+                    ) : files.length === 0 ? (
+                      <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
+                        No files attached to this lead yet.
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {files.map((file) => (
+                          <div key={file.id} className="list-row list-row-split">
+                            <div className="min-w-0">
+                              <div className="truncate font-medium">
+                                {file.original_name}
+                              </div>
+                              <div className="mt-1 text-xs text-muted">
+                                {file.mime_type || "Unknown type"} •{" "}
+                                {formatBytes(file.size_bytes)}
+                              </div>
+                              <div className="mt-1 text-xs text-muted">
+                                Uploaded: {formatDate(file.created_at)}
+                              </div>
+                            </div>
+
+                            <div className="flex shrink-0 flex-wrap items-center gap-2">
+                              {isPreviewableFile(file) ? (
+                                <button
+                                  type="button"
+                                  onClick={() => setPreviewFile(file)}
+                                  className="btn px-3 py-1.5 text-xs"
+                                >
+                                  Preview
+                                </button>
+                              ) : (
+                                <a
+                                  href={buildFileUrl(file)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="btn px-3 py-1.5 text-xs"
+                                >
+                                  Open
+                                </a>
+                              )}
+
+                              {canManageFiles ? (
+                                <button
+                                  onClick={() => handleDeleteFile(file.id)}
+                                  disabled={busyFileId === file.id}
+                                  className="btn btn-danger px-3 py-1.5 text-xs"
+                                >
+                                  {busyFileId === file.id ? "Deleting..." : "Delete"}
+                                </button>
                               ) : null}
                             </div>
                           </div>
-                        </PeekLink>
-                      ))}
-                    </div>
-                  )}
-                </SectionCard>
-                </TabPanel>
-                <TabPanel id="files" active={tab === "files"}>
-                <SectionCard
-                  id="section-files"
-                  size="lg"
-                  title="Attached Files"
-                  description="Files uploaded directly to this lead"
-                  right={
-                    canManageFiles ? (
-                      <label className="btn cursor-pointer px-3 py-2 text-xs">
-                        {uploading ? "Uploading…" : "Upload files"}
-                        <input
-                          type="file"
-                          className="hidden"
-                          capture="environment"
-                          onChange={handleFileUpload}
-                          disabled={uploading}
-                        />
-                      </label>
-                    ) : null
-                  }
-                >
-                  {filesError ? (
-                    <Alert variant="inline" className="mb-3">
-                      {filesError}
-                    </Alert>
-                  ) : null}
-
-                  {loadingFiles ? (
-                    <div className="space-y-3">
-                      {Array.from({ length: 3 }).map((_, i) => (
-                        <div key={i} className="list-row space-y-2">
-                          <Skeleton className="h-4 w-52" />
-                          <Skeleton className="h-3 w-40" />
-                        </div>
-                      ))}
-                    </div>
-                  ) : files.length === 0 ? (
-                    <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
-                      No files attached to this lead yet.
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {files.map((file) => (
-                        <div key={file.id} className="list-row list-row-split">
-                          <div className="min-w-0">
-                            <div className="truncate font-medium">{file.original_name}</div>
-                            <div className="mt-1 text-xs text-muted">
-                              {file.mime_type || "Unknown type"} • {formatBytes(file.size_bytes)}
-                            </div>
-                            <div className="mt-1 text-xs text-muted">
-                              Uploaded: {formatDate(file.created_at)}
-                            </div>
-                          </div>
-
-                          <div className="flex shrink-0 flex-wrap items-center gap-2">
-                            {isPreviewableFile(file) ? (
-                              <button
-                                type="button"
-                                onClick={() => setPreviewFile(file)}
-                                className="btn px-3 py-1.5 text-xs"
-                              >
-                                Preview
-                              </button>
-                            ) : (
-                              <a
-                                href={buildFileUrl(file)}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="btn px-3 py-1.5 text-xs"
-                              >
-                                Open
-                              </a>
-                            )}
-
-                            {canManageFiles ? (
-                              <button
-                                onClick={() => handleDeleteFile(file.id)}
-                                disabled={busyFileId === file.id}
-                                className="btn btn-danger px-3 py-1.5 text-xs"
-                              >
-                                {busyFileId === file.id ? "Deleting..." : "Delete"}
-                              </button>
-                            ) : null}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </SectionCard>
+                        ))}
+                      </div>
+                    )}
+                  </SectionCard>
                 </TabPanel>
               </div>
 
@@ -672,7 +716,9 @@ export default function LeadDetailPage() {
                     <div className="font-medium">{leadName}</div>
                     <ContactLinks phone={lead.phone} email={lead.email} />
                     {lead.preferred_contact_method ? (
-                      <p className="text-xs text-muted">Prefers {lead.preferred_contact_method}</p>
+                      <p className="text-xs text-muted">
+                        Prefers {lead.preferred_contact_method}
+                      </p>
                     ) : null}
                   </RailPanel>
                   <RailPanel title="Qualification">
@@ -686,7 +732,9 @@ export default function LeadDetailPage() {
                           value:
                             lead.budget_min != null || lead.budget_max != null
                               ? `${lead.budget_min != null ? formatWholeDollarDisplay(lead.budget_min) : "—"} – ${
-                                  lead.budget_max != null ? formatWholeDollarDisplay(lead.budget_max) : "—"
+                                  lead.budget_max != null
+                                    ? formatWholeDollarDisplay(lead.budget_max)
+                                    : "—"
                                 }`
                               : null,
                         },
@@ -699,11 +747,21 @@ export default function LeadDetailPage() {
                         { label: "Jobs", value: String(jobs.length) },
                         {
                           label: "Contract value",
-                          value: formatMoney(jobs.reduce((sum, j) => sum + Number(j.money?.contract_total || 0), 0)),
+                          value: formatMoney(
+                            jobs.reduce(
+                              (sum, j) => sum + Number(j.money?.contract_total || 0),
+                              0,
+                            ),
+                          ),
                         },
                         {
                           label: "Owed",
-                          value: formatMoney(jobs.reduce((sum, j) => sum + Number(j.money?.outstanding_total || 0), 0)),
+                          value: formatMoney(
+                            jobs.reduce(
+                              (sum, j) => sum + Number(j.money?.outstanding_total || 0),
+                              0,
+                            ),
+                          ),
                         },
                         { label: "Open tasks", value: String(openTasks.length) },
                         { label: "Created", value: formatDate(lead.created_at) },
@@ -715,7 +773,6 @@ export default function LeadDetailPage() {
             </div>
           </>
         )}
-
       </div>
 
       <FilePreviewModal

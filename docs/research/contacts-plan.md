@@ -22,15 +22,15 @@ Owner decisions this plan builds on: keep "Leads" in the nav; Leads is the sales
 
 From `crm_backend/sql/schema.sql` and migrations 0001–0003:
 
-| Table | Holds | Links |
-|---|---|---|
-| `leads` | first and last name, email, phone, source, status (free text; the UI uses New, Contacted, Qualified, Closed, Inactive), budget, service type, preferred contact method, urgency, notes, owner (`assigned_to`). **No address.** | none |
-| `jobs` | title, status (New … Proposal Sent → Sold … Work Complete → Closed, or Lost; see `src/lib/jobLifecycle.ts`), **address** (one free-text line), owner | `lead_id` → leads. The column allows nulls, but `createJob` requires it and refuses to change it later. Deleting the lead sets it to null |
-| `estimates`, `invoices`, `invoice_payments`, `job_activity`, `job_measurements`, `portal_tokens` | the money, history and portal for one job | `job_id` (deleted with the job) |
-| `tasks` | tasks and appointments | exactly one of `lead_id` or `job_id` (a check constraint) |
-| `notes` | calls, texts, emails, notes | `entity_type` 'lead' or 'job' plus `entity_id` (no foreign key) |
-| `files` | photos and documents | `lead_id`, `job_id`, `task_id` |
-| `lead_status_events`, `assignment_events`, `notifications`, `saved_views`, `supplier_orders` | history, alerts, views, supplier orders | point to leads by id or by entity type 'lead' |
+| Table                                                                                            | Holds                                                                                                                                                                                                                          | Links                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `leads`                                                                                          | first and last name, email, phone, source, status (free text; the UI uses New, Contacted, Qualified, Closed, Inactive), budget, service type, preferred contact method, urgency, notes, owner (`assigned_to`). **No address.** | none                                                                                                                                      |
+| `jobs`                                                                                           | title, status (New … Proposal Sent → Sold … Work Complete → Closed, or Lost; see `src/lib/jobLifecycle.ts`), **address** (one free-text line), owner                                                                           | `lead_id` → leads. The column allows nulls, but `createJob` requires it and refuses to change it later. Deleting the lead sets it to null |
+| `estimates`, `invoices`, `invoice_payments`, `job_activity`, `job_measurements`, `portal_tokens` | the money, history and portal for one job                                                                                                                                                                                      | `job_id` (deleted with the job)                                                                                                           |
+| `tasks`                                                                                          | tasks and appointments                                                                                                                                                                                                         | exactly one of `lead_id` or `job_id` (a check constraint)                                                                                 |
+| `notes`                                                                                          | calls, texts, emails, notes                                                                                                                                                                                                    | `entity_type` 'lead' or 'job' plus `entity_id` (no foreign key)                                                                           |
+| `files`                                                                                          | photos and documents                                                                                                                                                                                                           | `lead_id`, `job_id`, `task_id`                                                                                                            |
+| `lead_status_events`, `assignment_events`, `notifications`, `saved_views`, `supplier_orders`     | history, alerts, views, supplier orders                                                                                                                                                                                        | point to leads by id or by entity type 'lead'                                                                                             |
 
 ### 2.2 Where "the customer" comes from
 
@@ -60,12 +60,12 @@ From `crm_backend/sql/schema.sql` and migrations 0001–0003:
 
 ### 3.1 The four things
 
-| | What it is | Stored in | Example |
-|---|---|---|---|
-| **Contact** | The person or household you deal with, or a partner such as an adjuster or property manager | new `contacts` table | "Helen & Mark Brooks", 7 Juniper Ct |
-| **Lead** | One inquiry from a contact: the sales opportunity on the Leads board (New → Sold, Lost exit) | `leads` (kept) | "Gutter replacement · Website · Oct 2026" |
-| **Job** | The work at one address: estimates, invoices, schedule, portal | `jobs` (kept) | "Roof replacement · 7 Juniper Ct" |
-| **Address** | Text on the contact (home, plus mailing if different) and on the job (site). Not a record of its own | columns | "7 Juniper Ct, Plymouth, MN 55447" |
+|             | What it is                                                                                           | Stored in            | Example                                   |
+| ----------- | ---------------------------------------------------------------------------------------------------- | -------------------- | ----------------------------------------- |
+| **Contact** | The person or household you deal with, or a partner such as an adjuster or property manager          | new `contacts` table | "Helen & Mark Brooks", 7 Juniper Ct       |
+| **Lead**    | One inquiry from a contact: the sales opportunity on the Leads board (New → Sold, Lost exit)         | `leads` (kept)       | "Gutter replacement · Website · Oct 2026" |
+| **Job**     | The work at one address: estimates, invoices, schedule, portal                                       | `jobs` (kept)        | "Roof replacement · 7 Juniper Ct"         |
+| **Address** | Text on the contact (home, plus mailing if different) and on the job (site). Not a record of its own | columns              | "7 Juniper Ct, Plymouth, MN 55447"        |
 
 ```
              ┌──────────────── contacts ────────────────┐
@@ -87,28 +87,28 @@ From `crm_backend/sql/schema.sql` and migrations 0001–0003:
 
 ### 3.2 What a lead becomes
 
-| Option | How | For | Against |
-|---|---|---|---|
-| A. Contacts is a view of leads | `/contacts` lists leads that have jobs; no new table | No migration; a few days of work | All five problems in 2.4 remain; no spouse or adjuster |
-| **B. A contact table, with each lead an inquiry on a contact (recommended)** | New `contacts`; `leads.contact_id`; `jobs.contact_id` | Matches the research's Contact ≠ Job split and the owner's Leads board, where stages and Lost describe an inquiry. Repeat work is a new lead on the same contact. No id changes | One migration, and about ten backend places that read the client's name switch to the contact |
-| C. Turn the leads table into contacts, with a stage on each person (HubSpot style) | Rename leads to contacts and add a stage | Ids stay identical | A person has one stage at a time, so they can't be a past customer and a new inquiry at once. A Lost lead would mark the person lost. Every lead URL changes meaning |
+| Option                                                                             | How                                                   | For                                                                                                                                                                             | Against                                                                                                                                                              |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A. Contacts is a view of leads                                                     | `/contacts` lists leads that have jobs; no new table  | No migration; a few days of work                                                                                                                                                | All five problems in 2.4 remain; no spouse or adjuster                                                                                                               |
+| **B. A contact table, with each lead an inquiry on a contact (recommended)**       | New `contacts`; `leads.contact_id`; `jobs.contact_id` | Matches the research's Contact ≠ Job split and the owner's Leads board, where stages and Lost describe an inquiry. Repeat work is a new lead on the same contact. No id changes | One migration, and about ten backend places that read the client's name switch to the contact                                                                        |
+| C. Turn the leads table into contacts, with a stage on each person (HubSpot style) | Rename leads to contacts and add a stage              | Ids stay identical                                                                                                                                                              | A person has one stage at a time, so they can't be a past customer and a new inquiry at once. A Lost lead would mark the person lost. Every lead URL changes meaning |
 
 **Recommendation: B.**
 
 ### 3.3 Which fields move
 
-| Field | Contact | Lead |
-|---|---|---|
-| Name: first, last, and a display name ("Helen & Mark Brooks") | ✓ | kept as typed, read-only ("as submitted") |
-| Primary phone and email | ✓ | kept as typed, read-only |
-| More phones and emails, each with a label and a person's name ("Mark · mobile") | ✓ (`contact_methods`) | |
-| Preferred contact method | ✓ (moves) | |
-| Home address, plus mailing address if different | ✓ | |
-| Kind (fixed list, section 3.4) and company name (such as the carrier) | ✓ | |
-| Rep | ✓ who owns the relationship | ✓ who is working this inquiry |
-| Source | first touch, copied from the first lead | ✓ for each inquiry |
-| Status, service type, urgency, budget, notes | | ✓ |
-| Tags | ✓ (later) | |
+| Field                                                                           | Contact                                 | Lead                                      |
+| ------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------- |
+| Name: first, last, and a display name ("Helen & Mark Brooks")                   | ✓                                       | kept as typed, read-only ("as submitted") |
+| Primary phone and email                                                         | ✓                                       | kept as typed, read-only                  |
+| More phones and emails, each with a label and a person's name ("Mark · mobile") | ✓ (`contact_methods`)                   |                                           |
+| Preferred contact method                                                        | ✓ (moves)                               |                                           |
+| Home address, plus mailing address if different                                 | ✓                                       |                                           |
+| Kind (fixed list, section 3.4) and company name (such as the carrier)           | ✓                                       |                                           |
+| Rep                                                                             | ✓ who owns the relationship             | ✓ who is working this inquiry             |
+| Source                                                                          | first touch, copied from the first lead | ✓ for each inquiry                        |
+| Status, service type, urgency, budget, notes                                    |                                         | ✓                                         |
+| Tags                                                                            | ✓ (later)                               |                                           |
 
 The lead's own name, phone and email columns stay as an "as submitted" record of what came in. Nothing is dropped, and any code still reading them keeps working during the switch. Screens show the contact's values.
 
@@ -116,18 +116,18 @@ The lead's own name, phone and email columns stay as an "as submitted" record of
 
 **Spouses and co-owners:**
 
-| Option | How | For | Against |
-|---|---|---|---|
-| **H1. One household contact (decided)** | One contact per household. Display name "Helen & Mark Brooks". Extra phones and emails carry the person's name | One search result per house. The address duplicate warning doesn't fire when the spouse is added. Estimates and the portal address the household, the way a roofer thinks of "the Brooks job" | A couple who separate, or sell separately, needs the contact split by hand (rare) |
-| H2. One contact per person, grouped as a household | Each person is a contact, joined by a household id | Clean data for each person | Two search results per house. The address warning fires for every spouse. More screens |
+| Option                                             | How                                                                                                            | For                                                                                                                                                                                           | Against                                                                                |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **H1. One household contact (decided)**            | One contact per household. Display name "Helen & Mark Brooks". Extra phones and emails carry the person's name | One search result per house. The address duplicate warning doesn't fire when the spouse is added. Estimates and the portal address the household, the way a roofer thinks of "the Brooks job" | A couple who separate, or sell separately, needs the contact split by hand (rare)      |
+| H2. One contact per person, grouped as a household | Each person is a contact, joined by a household id                                                             | Clean data for each person                                                                                                                                                                    | Two search results per house. The address warning fires for every spouse. More screens |
 
 **Decided: H1.** One contact per household, with each member's phones and emails listed inside it.
 
 **Contact kinds (decided: a fixed list for now).** Each kind belongs to one of two groups, and the app's behaviour depends only on the group:
 
-| Group | Kinds | Behaviour |
-|---|---|---|
-| Client | Homeowner, Business, Landlord / Property manager | Can own leads and jobs, is billed, gets the portal link, has a status chip |
+| Group   | Kinds                                                    | Behaviour                                                                                                     |
+| ------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Client  | Homeowner, Business, Landlord / Property manager         | Can own leads and jobs, is billed, gets the portal link, has a status chip                                    |
 | Partner | Adjuster, Realtor, Tenant, Vendor / Subcontractor, Other | Linked to jobs with a role through `job_contacts`; no status chip of their own; listed under the Partners tab |
 
 The list is the same for every company and isn't editable. Anything more specific goes in tags. The list page groups contacts through its tabs (the Partners tab, and the client tabs: Customers, Open leads, Past customers), the Kind filter and the kind tag on each row, not by splitting the table into sections, which would clash with sorting and pagination. Custom kinds per company can come later as a settings list, as long as each custom kind still belongs to one of the two groups.
@@ -145,15 +145,15 @@ The list is the same for every company and isn't editable. Anything more specifi
 
 ### 3.6 Tables (columns, not code)
 
-| Table                           | Columns                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Table                           | Columns                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `contacts` (new)                | id, company_id, user_id (who created it), assigned_to (rep), kind (one of the fixed list in 3.4), first_name, last_name, display_name (blank = "first last"), company_name, phone, phone_key, email, email_key, address, address_key, mailing_address, preferred_contact_method, source, merged_into_id, archived_at, legacy_lead_id (unique; the lead it was copied from), created_at, updated_at |
-| `contact_methods` (new)         | id, company_id, contact_id, kind (phone or email), value, value_key, label (mobile, home, work), person_name, created_at                                                                                                                                                                                                                                            |
-| `job_contacts` (new)            | company_id, job_id, contact_id, role (co-owner, adjuster, property manager, tenant, other), note, created_at                                                                                                                                                                                                                                                        |
-| `leads`                         | add contact_id                                                                                                                                                                                                                                                                                                                                                      |
-| `jobs`                          | add contact_id, address_key                                                                                                                                                                                                                                                                                                                                         |
-| `notes`, `tasks`, `saved_views` | allow 'contact' (decided: question 7). `tasks` gains `contact_id`, and its check becomes "exactly one of lead, job or contact"                                                                                                                                                                                                                                      |
-| `portal_tokens`                 | add the token encrypted with a server key, so Copy can return the same link (section 8). The hash stays for lookups                                                                                                                                                                                                                                                 |
+| `contact_methods` (new)         | id, company_id, contact_id, kind (phone or email), value, value_key, label (mobile, home, work), person_name, created_at                                                                                                                                                                                                                                                                           |
+| `job_contacts` (new)            | company_id, job_id, contact_id, role (co-owner, adjuster, property manager, tenant, other), note, created_at                                                                                                                                                                                                                                                                                       |
+| `leads`                         | add contact_id                                                                                                                                                                                                                                                                                                                                                                                     |
+| `jobs`                          | add contact_id, address_key                                                                                                                                                                                                                                                                                                                                                                        |
+| `notes`, `tasks`, `saved_views` | allow 'contact' (decided: question 7). `tasks` gains `contact_id`, and its check becomes "exactly one of lead, job or contact"                                                                                                                                                                                                                                                                     |
+| `portal_tokens`                 | add the token encrypted with a server key, so Copy can return the same link (section 8). The hash stays for lookups                                                                                                                                                                                                                                                                                |
 
 The `_key` columns (`phone_key`, `email_key`, `address_key`, `value_key`) are worked out by the database from the column next to them (section 7.1), so the app, the backfill and search always agree.
 
@@ -177,16 +177,16 @@ The migration adds the new tables and columns first, switches the app over, and 
 
 ### 4.2 What keeps working
 
-| Thing | After the change |
-|---|---|
-| `/leads/:id` and lead ids | Unchanged. The page becomes the inquiry page, with a link to its contact |
-| `/jobs/:id` and `jobs.lead_id` | Unchanged. Jobs gain `contact_id` |
+| Thing                                                                              | After the change                                                                           |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `/leads/:id` and lead ids                                                          | Unchanged. The page becomes the inquiry page, with a link to its contact                   |
+| `/jobs/:id` and `jobs.lead_id`                                                     | Unchanged. Jobs gain `contact_id`                                                          |
 | Tasks, notes, files, status and assignment history, notifications, supplier orders | Unchanged; still attached to a lead or a job. New notes and tasks can also go on a contact |
-| Pins, saved views, search recents of kind "lead" | Unchanged. A new kind, "contact", is added |
-| Portal, public estimate, public invoice and intake links | Unchanged; their tokens hang off a job, estimate, invoice or company, not a lead |
-| `GET /leads/:id` fields | Same names, with the person's fields read from the contact |
-| Deleting a lead | Its jobs keep their client (`contact_id`) |
-| New: `/contacts` and `/contacts/:id` | A merged contact's URL sends you to the contact it was merged into |
+| Pins, saved views, search recents of kind "lead"                                   | Unchanged. A new kind, "contact", is added                                                 |
+| Portal, public estimate, public invoice and intake links                           | Unchanged; their tokens hang off a job, estimate, invoice or company, not a lead           |
+| `GET /leads/:id` fields                                                            | Same names, with the person's fields read from the contact                                 |
+| Deleting a lead                                                                    | Its jobs keep their client (`contact_id`)                                                  |
+| New: `/contacts` and `/contacts/:id`                                               | A merged contact's URL sends you to the contact it was merged into                         |
 
 Contact ids are new numbers, not copies of lead ids. Copying would invite people to swap `/leads/5` for `/contacts/5`, and that breaks after the first merge or the first new contact.
 
@@ -213,11 +213,11 @@ Nothing is merged automatically. A "Possible duplicates" list (owner and admin) 
 
 ### 5.1 Nav
 
-| Option | Order | For | Against |
-|---|---|---|---|
-| N1 | Today, Jobs, Leads, **Contacts**, Tasks, Invoices, Inbox | Leads stays where people look for it | The checklist puts Contacts straight after Jobs |
-| **N2 (decided)** | Today, Jobs, **Contacts**, Leads, Tasks, Invoices, Inbox | Matches the checklist position; the long-lasting record comes before the inquiries | Moves Leads down a place |
-| N3 | Contacts and Leads as two views of one tab | One nav item | Leads is the daily sales board and would sit behind an extra click; on a phone the tab can open only one view first. Not chosen |
+| Option           | Order                                                    | For                                                                                | Against                                                                                                                         |
+| ---------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| N1               | Today, Jobs, Leads, **Contacts**, Tasks, Invoices, Inbox | Leads stays where people look for it                                               | The checklist puts Contacts straight after Jobs                                                                                 |
+| **N2 (decided)** | Today, Jobs, **Contacts**, Leads, Tasks, Invoices, Inbox | Matches the checklist position; the long-lasting record comes before the inquiries | Moves Leads down a place                                                                                                        |
+| N3               | Contacts and Leads as two views of one tab               | One nav item                                                                       | Leads is the daily sales board and would sit behind an extra click; on a phone the tab can open only one view first. Not chosen |
 
 Details:
 
@@ -233,14 +233,14 @@ The list follows the checklist's table lines and is built on `RecordTable` with 
 
 **Default columns (6):**
 
-| Column | Shows |
-|---|---|
-| Name | Display name as a link; a kind tag for partners ("Adjuster") |
-| Address | Home address, first line |
-| Phone | Primary phone, as a `tel:` link |
-| Status | Worked-out chip (below) |
-| Rep | Initials avatar |
-| Last activity | Relative date |
+| Column        | Shows                                                        |
+| ------------- | ------------------------------------------------------------ |
+| Name          | Display name as a link; a kind tag for partners ("Adjuster") |
+| Address       | Home address, first line                                     |
+| Phone         | Primary phone, as a `tel:` link                              |
+| Status        | Worked-out chip (below)                                      |
+| Rep           | Initials avatar                                              |
+| Last activity | Relative date                                                |
 
 Columns users can add: Email, Jobs, Lifetime value, Owed, Source, Created, Tags.
 
@@ -248,13 +248,13 @@ Columns users can add: Email, Jobs, Lifetime value, Owed, Source, Created, Tags.
 
 **Status chip.** Worked out from the contact's leads and jobs, not stored. The first rule that applies wins:
 
-| Chip | Rule | Colour (checklist status line) |
-|---|---|---|
-| Customer | A job between Sold and Work Complete | green |
-| Lead | An open lead and no active job | blue (`--info`) |
-| Past customer | Won jobs, all closed, nothing open | gray |
-| Lost | Only lost or inactive leads, or lost jobs | gray |
-| (none) | A Partner-group contact; shows the kind tag only | none |
+| Chip          | Rule                                             | Colour (checklist status line) |
+| ------------- | ------------------------------------------------ | ------------------------------ |
+| Customer      | A job between Sold and Work Complete             | green                          |
+| Lead          | An open lead and no active job                   | blue (`--info`)                |
+| Past customer | Won jobs, all closed, nothing open               | gray                           |
+| Lost          | Only lost or inactive leads, or lost jobs        | gray                           |
+| (none)        | A Partner-group contact; shows the kind tag only | none                           |
 
 Which lead statuses count as open is defined once, next to the Leads board stages, so the chip follows any change the board makes.
 
@@ -336,10 +336,10 @@ The checklist rule: warn, don't block, on a matching phone, email or normalised 
 
 There is one database function for each key, used by the generated key columns, so the app, the backfill and search always agree.
 
-| Key | Rule | Example |
-|---|---|---|
-| `phone_key` | Digits only; drop the leading 1 of an 11-digit US number | (612) 555-0147 → `6125550147` |
-| `email_key` | Trim and lowercase | Helen.Brooks@Example.com → `helen.brooks@example.com` |
+| Key           | Rule                                                                                                                                                                                                                                                                                                 | Example                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `phone_key`   | Digits only; drop the leading 1 of an 11-digit US number                                                                                                                                                                                                                                             | (612) 555-0147 → `6125550147`                                |
+| `email_key`   | Trim and lowercase                                                                                                                                                                                                                                                                                   | Helen.Brooks@Example.com → `helen.brooks@example.com`        |
 | `address_key` | Lowercase; remove punctuation; shorten street types and directions (street → st, road → rd, lane → ln, court → ct, avenue → ave, drive → dr, north → n …) and unit words (apartment, apt, unit → #); keep house number, street, unit and 5-digit ZIP; with no ZIP, use house number, street and city | "7 Juniper Court, Plymouth, MN 55447" → `7 juniper ct 55447` |
 
 Dropping the city when there is a ZIP means "Saint Paul" and "St Paul" can't create two contacts.
@@ -392,18 +392,18 @@ Exact keys won't catch "Junipr Ct", the one-letter case the research cites from 
 
 ## 9. Owner decisions (2026-11-17)
 
-| # | Question | Decision |
-|---|---|---|
-| 1 | Spouses | **One household contact.** Each member's phones and emails are listed inside it, labelled with the person's name (H1) |
-| 2 | Agents' view of contacts | **Agents see every contact's name, phone and address.** Leads and jobs stay scoped to their rep as today |
-| 3 | Contacts list sixth column | **Phone** is a default column. Lifetime value is one users can add |
-| 4 | Portal link | **Links can be copied again.** Copy returns the same link until someone explicitly renews it (section 8) |
-| 5 | Leads vs contacts; new work | **Contacts and Leads stay separate records, and new work always starts as a lead.** The contact page has New lead and no New job |
-| 6 | Contact kinds | **A fixed list for now**, each kind in the Client or Partner group (section 3.4). Anything else goes in tags. No custom kinds |
-| 7 | Calls, notes and tasks not about one lead or job | **Yes, they can go on the contact itself.** Since every agent sees every contact, these are visible company-wide, and the composer says so |
-| 8 | Nav position | **Contacts is its own nav item, before Leads:** Today, Jobs, Contacts, Leads, Tasks, Invoices, Inbox |
-| 9 | Address autocomplete | **A provider's free tier** (such as Geoapify or Mapbox) behind a swappable interface, with a daily cap. Past the cap, the field falls back to plain typing. Check current limits before picking the provider |
-| 10 | Merging | **Owners and admins only** |
+| #   | Question                                         | Decision                                                                                                                                                                                                     |
+| --- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Spouses                                          | **One household contact.** Each member's phones and emails are listed inside it, labelled with the person's name (H1)                                                                                        |
+| 2   | Agents' view of contacts                         | **Agents see every contact's name, phone and address.** Leads and jobs stay scoped to their rep as today                                                                                                     |
+| 3   | Contacts list sixth column                       | **Phone** is a default column. Lifetime value is one users can add                                                                                                                                           |
+| 4   | Portal link                                      | **Links can be copied again.** Copy returns the same link until someone explicitly renews it (section 8)                                                                                                     |
+| 5   | Leads vs contacts; new work                      | **Contacts and Leads stay separate records, and new work always starts as a lead.** The contact page has New lead and no New job                                                                             |
+| 6   | Contact kinds                                    | **A fixed list for now**, each kind in the Client or Partner group (section 3.4). Anything else goes in tags. No custom kinds                                                                                |
+| 7   | Calls, notes and tasks not about one lead or job | **Yes, they can go on the contact itself.** Since every agent sees every contact, these are visible company-wide, and the composer says so                                                                   |
+| 8   | Nav position                                     | **Contacts is its own nav item, before Leads:** Today, Jobs, Contacts, Leads, Tasks, Invoices, Inbox                                                                                                         |
+| 9   | Address autocomplete                             | **A provider's free tier** (such as Geoapify or Mapbox) behind a swappable interface, with a daily cap. Past the cap, the field falls back to plain typing. Check current limits before picking the provider |
+| 10  | Merging                                          | **Owners and admins only**                                                                                                                                                                                   |
 
 ### Still to settle
 
@@ -432,25 +432,25 @@ Exact keys won't catch "Junipr Ct", the one-letter case the research cites from 
 
 **5. New work for an existing customer:** does it always start as a lead (recommended, so the Leads board stays the one place sales are tracked), or can staff also create a job straight from the contact (in the overflow menu)?
 
-> Lets discuss the differences between leads and contacts. if these two are similar enough and can be merged into one system i think thats the route. if not and they are useful seperately then new work always starts as a lead. - this path may also make it easier to ensure non linked agents, who can see the contacts, dont have a link to their jobs linked with another agent. lets dicuss this further when it arises. 
+> Lets discuss the differences between leads and contacts. if these two are similar enough and can be merged into one system i think thats the route. if not and they are useful seperately then new work always starts as a lead. - this path may also make it easier to ensure non linked agents, who can see the contacts, dont have a link to their jobs linked with another agent. lets dicuss this further when it arises.
 
 **6. Contact kinds:** are Homeowner, Adjuster, Property manager, Tenant and Other the right list? Add Realtor? Do you do work for landlords or property managers?
 
-> Let's be as inclusive as possible. I am making this so that mulitple different business may still use this same app in their own way. we dont need to go overbaord and add every single thing but we can select a few major items. maybe allow custom contact kinds. if this doesnt interfer with anything too much, on the frontend we could group contacts based on kind or something. we can discuss this. i would like to hear pushback to any ideas, if there are any. if the solution is fine then no need to over engineer.  
+> Let's be as inclusive as possible. I am making this so that mulitple different business may still use this same app in their own way. we dont need to go overbaord and add every single thing but we can select a few major items. maybe allow custom contact kinds. if this doesnt interfer with anything too much, on the frontend we could group contacts based on kind or something. we can discuss this. i would like to hear pushback to any ideas, if there are any. if the solution is fine then no need to over engineer.
 
 **7. Calls and notes that aren't about one lead or job** (a referral thank-you, a warranty question about an old roof): can they go on the contact itself (recommended), or must staff always pick a lead or job?
 
-> I. might need you to explain this a little better before i answer. 
+> I. might need you to explain this a little better before i answer.
 
 **8. Nav position:** after Leads (recommended) or after Jobs?
 
-> if not combined into one system with leads, or even if kept seperate they could share a nav position and be two views of the same tab since they seem similar to me at this point. explain how they aren't similar and why they should be seperate if you feel so. and if so, it can go before leeds.i say before because it seems like an "initial" step before any steps are actually taken. 
+> if not combined into one system with leads, or even if kept seperate they could share a nav position and be two views of the same tab since they seem similar to me at this point. explain how they aren't similar and why they should be seperate if you feel so. and if so, it can go before leeds.i say before because it seems like an "initial" step before any steps are actually taken.
 
 **9. Address autocomplete** in the create forms (checklist Forms line): is a paid lookup such as Google Places acceptable, and at what monthly budget? Until then addresses are typed and matched by key.
 
 > im unsure if i can commit to a paid solution at this point but its not out of the question. is there another temporary solution thata achieves roughly the same results ? if not then manually typing is fine by now.
 
- 10. **Merging:** owners and admins only (recommended)?
+10. **Merging:** owners and admins only (recommended)?
 
 > Yes, owners and admins only.
 
@@ -462,24 +462,24 @@ Follow-up (2026-11-17): keep Contacts and Leads separate; a note like "2 Jobs - 
 
 Sizes are relative: S is about a day, M two to three days, L about a week.
 
-| # | Step | Size | Needs |
-|---|---|---|---|
-| 0 | Owner answers section 9 | — | Done 2026-11-17 |
-| 1 | Migration 0004: key functions, tables (fixed kinds, contact notes and tasks), backfill. Jest: runs twice cleanly, counts match, keys match the examples in 7.1 | M | — |
-| 2 | Contacts service and API (list, get, create, update, matches, history feed). Contacts visible to all; leads and jobs scoped as today. Switch the read sites in 4.3 with unchanged field names. `createLead`, `createJob` and intake set `contact_id` | L | 1 |
-| 2a | Portal links that can be copied again: encrypted token column, server key, Copy returns the same link, Renew link | S | — |
-| 2b | Address autocomplete: pick the provider after checking free limits, backend interface with a daily cap and plain-typing fallback | S | — |
-| 3 | Search: Contacts group, digit phone matching (leads too), full-name match | S | 2 |
-| 4 | Run `ui-consistency:finding-patterns` for the Contacts list and record page, so each page has its checklist from `crm-ux-checklist.md` and the Leads and Jobs pages before any UI task is handed out | S | — |
-| 5 | Nav item before Leads, icon, `g c`, saved-order insertion, Create menu, peek and pin kinds | S | 4 |
-| 6 | `/contacts` list | M | 2, 4, `RecordTable` fixes |
-| 7 | `/contacts/[id]` record page: header, Up next, history with contact-level notes, rail, portal panel. Settle the "other rep's work" line first (section 9) | L | 2, 2a, 4 |
-| 8 | Lead and job pages: contact links, job header address, contact picker in the job form, lead edit writes to the contact | M | 7, 2b |
-| 9 | Quick-create drawers (lead, contact) with duplicate warnings and address autocomplete; intake flag | M | 2, 2b, quick-create drawer (audit line 25) |
-| 10 | Migration 0005: `contact_id` required | S | 8 and 9 released |
-| 11 | Households and partners: extra phones and emails, `job_contacts`, adjuster pick in the insurance group | M | 7, insurance field group |
-| 12 | Possible duplicates list and merge (owners and admins) | M | 9 |
-| 13 | Check each page with `ui-consistency:verifying`, run the QA harness on `crm_qa`, and test on a phone at 375 px | S per page | each UI step |
+| #   | Step                                                                                                                                                                                                                                                 | Size       | Needs                                      |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------ |
+| 0   | Owner answers section 9                                                                                                                                                                                                                              | —          | Done 2026-11-17                            |
+| 1   | Migration 0004: key functions, tables (fixed kinds, contact notes and tasks), backfill. Jest: runs twice cleanly, counts match, keys match the examples in 7.1                                                                                       | M          | —                                          |
+| 2   | Contacts service and API (list, get, create, update, matches, history feed). Contacts visible to all; leads and jobs scoped as today. Switch the read sites in 4.3 with unchanged field names. `createLead`, `createJob` and intake set `contact_id` | L          | 1                                          |
+| 2a  | Portal links that can be copied again: encrypted token column, server key, Copy returns the same link, Renew link                                                                                                                                    | S          | —                                          |
+| 2b  | Address autocomplete: pick the provider after checking free limits, backend interface with a daily cap and plain-typing fallback                                                                                                                     | S          | —                                          |
+| 3   | Search: Contacts group, digit phone matching (leads too), full-name match                                                                                                                                                                            | S          | 2                                          |
+| 4   | Run `ui-consistency:finding-patterns` for the Contacts list and record page, so each page has its checklist from `crm-ux-checklist.md` and the Leads and Jobs pages before any UI task is handed out                                                 | S          | —                                          |
+| 5   | Nav item before Leads, icon, `g c`, saved-order insertion, Create menu, peek and pin kinds                                                                                                                                                           | S          | 4                                          |
+| 6   | `/contacts` list                                                                                                                                                                                                                                     | M          | 2, 4, `RecordTable` fixes                  |
+| 7   | `/contacts/[id]` record page: header, Up next, history with contact-level notes, rail, portal panel. Settle the "other rep's work" line first (section 9)                                                                                            | L          | 2, 2a, 4                                   |
+| 8   | Lead and job pages: contact links, job header address, contact picker in the job form, lead edit writes to the contact                                                                                                                               | M          | 7, 2b                                      |
+| 9   | Quick-create drawers (lead, contact) with duplicate warnings and address autocomplete; intake flag                                                                                                                                                   | M          | 2, 2b, quick-create drawer (audit line 25) |
+| 10  | Migration 0005: `contact_id` required                                                                                                                                                                                                                | S          | 8 and 9 released                           |
+| 11  | Households and partners: extra phones and emails, `job_contacts`, adjuster pick in the insurance group                                                                                                                                               | M          | 7, insurance field group                   |
+| 12  | Possible duplicates list and merge (owners and admins)                                                                                                                                                                                               | M          | 9                                          |
+| 13  | Check each page with `ui-consistency:verifying`, run the QA harness on `crm_qa`, and test on a phone at 375 px                                                                                                                                       | S per page | each UI step                               |
 
 **Shared with other planned work:** the Jobs board, the `RecordTable` fixes, the quick-create drawer, the insurance field group, and the portal fixes (staff controls on public pages, rep name). Agree the order with those plans so `RecordTable` and the drawer are built once.
 

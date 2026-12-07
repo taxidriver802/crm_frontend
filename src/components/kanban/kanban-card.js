@@ -61,8 +61,7 @@ export function KanbanCard({ lead }) {
         </button>
       </div>
       <div className="mt-1 text-xs text-muted">
-        {(lead.email ?? "—") +
-          (lead.phone ? ` • ${formatPhoneDisplay(lead.phone)}` : "")}
+        {(lead.email ?? "—") + (lead.phone ? ` • ${formatPhoneDisplay(lead.phone)}` : "")}
       </div>
       <div className="mt-2 text-xs text-muted">
         {lead.source || "Unknown source"} • {formatDate(lead.created_at)}

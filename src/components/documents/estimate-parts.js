@@ -62,7 +62,9 @@ export function useEstimateActions(estimate, onUpdated) {
       const res = await api(`/estimates/${estimate.id}/${path}`, { method: "POST" });
       const copied = await tryCopy(res.share_url);
       changed(res.estimate);
-      showToast(copied ? sentMessage : `Copy the client's link: ${res.share_url}`, { tone: "success" });
+      showToast(copied ? sentMessage : `Copy the client's link: ${res.share_url}`, {
+        tone: "success",
+      });
       return res.estimate;
     });
   }
@@ -80,7 +82,8 @@ export function useEstimateActions(estimate, onUpdated) {
           ? "Link copied. The estimate is sent — the client answers on that link."
           : "New link copied. Any earlier link no longer works.",
       ),
-    resend: () => share("resend", "resend", "New link copied. The old link no longer works."),
+    resend: () =>
+      share("resend", "resend", "New link copied. The old link no longer works."),
 
     copyMessage: () =>
       run("message", async () => {
@@ -130,7 +133,11 @@ export function useEstimateActions(estimate, onUpdated) {
           method: "POST",
           body: JSON.stringify(body),
         });
-        announceChange({ kind: "invoice", id: res.invoice.id, jobId: res.invoice.job_id });
+        announceChange({
+          kind: "invoice",
+          id: res.invoice.id,
+          jobId: res.invoice.job_id,
+        });
         changed(null);
         showToast(
           `${res.invoice.invoice_number} drafted for ${formatMoney(res.invoice.grand_total)}. Send it when it is right.`,
@@ -151,7 +158,9 @@ export function useEstimateActions(estimate, onUpdated) {
 
     downloadPdf: () =>
       run("pdf", async () => {
-        const res = await fetch(`${API_BASE}/estimates/${estimate.id}/pdf`, { credentials: "include" });
+        const res = await fetch(`${API_BASE}/estimates/${estimate.id}/pdf`, {
+          credentials: "include",
+        });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           throw new Error(data?.error || `Download failed (${res.status})`);
@@ -258,11 +267,21 @@ export function EstimateNextStep({
     case "send_estimate":
       controls = (
         <>
-          <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={actions.send}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            disabled={busy}
+            onClick={actions.send}
+          >
             <Icon name="link" className="h-3.5 w-3.5" />
             {actions.busy === "send" ? "Sending…" : "Send — copy link"}
           </button>
-          <button type="button" className="btn btn-sm" disabled={busy} onClick={actions.copyMessage}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={busy}
+            onClick={actions.copyMessage}
+          >
             {actions.busy === "message" ? "Copying…" : "Copy message"}
           </button>
         </>
@@ -276,13 +295,20 @@ export function EstimateNextStep({
             className="btn btn-primary btn-sm"
             disabled={busy}
             onClick={async () => {
-              const next = await actions.setStatus("Approved", "Marked approved. The job is Sold.");
+              const next = await actions.setStatus(
+                "Approved",
+                "Marked approved. The job is Sold.",
+              );
               if (next) setConfirmApprove(false);
             }}
           >
             {actions.busy === "status-Approved" ? "Saving…" : "Yes, they approved"}
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmApprove(false)}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => setConfirmApprove(false)}
+          >
             Cancel
           </button>
         </>
@@ -298,7 +324,12 @@ export function EstimateNextStep({
             <Icon name="link" className="h-3.5 w-3.5" />
             Copy a new link
           </button>
-          <button type="button" className="btn btn-sm" disabled={busy} onClick={() => setConfirmApprove(true)}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={busy}
+            onClick={() => setConfirmApprove(true)}
+          >
             <Icon name="check" className="h-3.5 w-3.5" />
             Mark approved
           </button>
@@ -307,7 +338,12 @@ export function EstimateNextStep({
       break;
     case "resend":
       controls = (
-        <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={actions.resend}>
+        <button
+          type="button"
+          className="btn btn-primary btn-sm"
+          disabled={busy}
+          onClick={actions.resend}
+        >
           {actions.busy === "resend" ? "Working…" : "Resend — new link"}
         </button>
       );
@@ -315,10 +351,20 @@ export function EstimateNextStep({
     case "request_deposit":
       controls = depositOpen ? null : (
         <>
-          <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => setDepositOpen(true)}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            disabled={busy}
+            onClick={() => setDepositOpen(true)}
+          >
             Request deposit
           </button>
-          <button type="button" className="btn btn-sm" disabled={busy} onClick={() => bill({ kind: "final" })}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={busy}
+            onClick={() => bill({ kind: "final" })}
+          >
             {actions.busy === "final" ? "Creating…" : "Bill it all now"}
           </button>
         </>
@@ -326,14 +372,23 @@ export function EstimateNextStep({
       break;
     case "final_invoice":
       controls = (
-        <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => bill({ kind: "final" })}>
+        <button
+          type="button"
+          className="btn btn-primary btn-sm"
+          disabled={busy}
+          onClick={() => bill({ kind: "final" })}
+        >
           {actions.busy === "final" ? "Creating…" : "Create final invoice"}
         </button>
       );
       break;
     case "open_invoice":
       controls = onOpenInvoice ? (
-        <button type="button" className="btn btn-sm" onClick={() => onOpenInvoice(step.invoiceId)}>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => onOpenInvoice(step.invoiceId)}
+        >
           Open invoice
         </button>
       ) : null;

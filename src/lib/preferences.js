@@ -13,18 +13,95 @@ export const ROLE_ADMIN = new Set(["owner", "admin"]);
  * never appear for agents regardless of preference.
  */
 export const NAV_ITEMS = [
-  { id: "today", label: "Today", href: "/dashboard", icon: "home", group: "work", shortcut: "g h" },
-  { id: "jobs", label: "Jobs", href: "/jobs", icon: "briefcase", group: "work", shortcut: "g j" },
-  { id: "leads", label: "Leads", href: "/leads", icon: "users", group: "work", shortcut: "g l" },
-  { id: "tasks", label: "Tasks", href: "/tasks", icon: "checklist", group: "work", shortcut: "g t" },
-  { id: "money", label: "Invoices", href: "/invoices", icon: "invoice", group: "work", shortcut: "g i" },
-  { id: "inbox", label: "Inbox", href: "/notifications", icon: "inbox", group: "work", shortcut: "g n" },
+  {
+    id: "today",
+    label: "Today",
+    href: "/dashboard",
+    icon: "home",
+    group: "work",
+    shortcut: "g h",
+  },
+  {
+    id: "jobs",
+    label: "Jobs",
+    href: "/jobs",
+    icon: "briefcase",
+    group: "work",
+    shortcut: "g j",
+  },
+  {
+    id: "leads",
+    label: "Leads",
+    href: "/leads",
+    icon: "users",
+    group: "work",
+    shortcut: "g l",
+  },
+  {
+    id: "tasks",
+    label: "Tasks",
+    href: "/tasks",
+    icon: "checklist",
+    group: "work",
+    shortcut: "g t",
+  },
+  {
+    id: "money",
+    label: "Invoices",
+    href: "/invoices",
+    icon: "invoice",
+    group: "work",
+    shortcut: "g i",
+  },
+  {
+    id: "inbox",
+    label: "Inbox",
+    href: "/notifications",
+    icon: "inbox",
+    group: "work",
+    shortcut: "g n",
+  },
   { id: "files", label: "Files", href: "/files", icon: "folder", group: "tools" },
-  { id: "reports", label: "Reports", href: "/reports", icon: "chart", group: "tools", shortcut: "g r" },
-  { id: "templates", label: "Templates", href: "/estimates/templates", icon: "invoice", group: "tools", admin: true },
-  { id: "automation", label: "Automation", href: "/automation", icon: "spark", group: "tools", admin: true },
-  { id: "integrations", label: "Integrations", href: "/integrations", icon: "plug", group: "tools", admin: true },
-  { id: "team", label: "Team", href: "/users", icon: "users", group: "tools", admin: true },
+  {
+    id: "reports",
+    label: "Reports",
+    href: "/reports",
+    icon: "chart",
+    group: "tools",
+    shortcut: "g r",
+  },
+  {
+    id: "templates",
+    label: "Templates",
+    href: "/estimates/templates",
+    icon: "invoice",
+    group: "tools",
+    admin: true,
+  },
+  {
+    id: "automation",
+    label: "Automation",
+    href: "/automation",
+    icon: "spark",
+    group: "tools",
+    admin: true,
+  },
+  {
+    id: "integrations",
+    label: "Integrations",
+    href: "/integrations",
+    icon: "plug",
+    group: "tools",
+    admin: true,
+  },
+  {
+    id: "team",
+    label: "Team",
+    href: "/users",
+    icon: "users",
+    group: "tools",
+    admin: true,
+  },
 ];
 
 export const DEFAULT_NAV_ORDER = NAV_ITEMS.map((item) => item.id);
@@ -83,10 +160,19 @@ export const HOME_WIDGETS = [
 ];
 
 export const DEFAULT_PREFERENCES = {
-  appearance: { theme: "system", density: "comfortable", palette: null, reduceMotion: false },
+  appearance: {
+    theme: "system",
+    density: "comfortable",
+    palette: null,
+    reduceMotion: false,
+  },
   nav: { order: DEFAULT_NAV_ORDER, hidden: [], collapsed: false, pins: [] },
   home: {
-    widgets: HOME_WIDGETS.map((w) => ({ id: w.id, column: w.defaultColumn, hidden: w.id === "activity" })),
+    widgets: HOME_WIDGETS.map((w) => ({
+      id: w.id,
+      column: w.defaultColumn,
+      hidden: w.id === "activity",
+    })),
   },
   lists: {},
   records: {},
@@ -102,7 +188,8 @@ export function withDefaults(effective) {
   for (const key of Object.keys(DEFAULT_PREFERENCES)) {
     const base = DEFAULT_PREFERENCES[key];
     const value = effective?.[key];
-    out[key] = isObject(base) && isObject(value) ? { ...base, ...value } : (value ?? base);
+    out[key] =
+      isObject(base) && isObject(value) ? { ...base, ...value } : (value ?? base);
   }
   return out;
 }
@@ -118,7 +205,8 @@ export function applyPatch(current, patch) {
     if (!isObject(value)) continue;
     const base = isObject(next[section]) ? { ...next[section] } : {};
     for (const [key, entry] of Object.entries(value)) {
-      if (entry === null && (section === "lists" || section === "records")) delete base[key];
+      if (entry === null && (section === "lists" || section === "records"))
+        delete base[key];
       else if (entry !== undefined) base[key] = entry;
     }
     next[section] = base;
@@ -135,9 +223,13 @@ export function isAdminRole(role) {
  * they hid, minus what their role cannot reach.
  */
 export function resolveNav(nav, role) {
-  const order = Array.isArray(nav?.order) && nav.order.length ? nav.order : DEFAULT_NAV_ORDER;
+  const order =
+    Array.isArray(nav?.order) && nav.order.length ? nav.order : DEFAULT_NAV_ORDER;
   const known = new Map(NAV_ITEMS.map((item) => [item.id, item]));
-  const ids = [...order.filter((id) => known.has(id)), ...DEFAULT_NAV_ORDER.filter((id) => !order.includes(id))];
+  const ids = [
+    ...order.filter((id) => known.has(id)),
+    ...DEFAULT_NAV_ORDER.filter((id) => !order.includes(id)),
+  ];
   const hidden = new Set(nav?.hidden || []);
   const admin = isAdminRole(role);
   return ids
@@ -149,12 +241,16 @@ export function resolveNav(nav, role) {
 export function resolveWidgets(home, role) {
   const admin = isAdminRole(role);
   const known = new Map(HOME_WIDGETS.map((w) => [w.id, w]));
-  const saved = Array.isArray(home?.widgets) ? home.widgets.filter((w) => known.has(w.id)) : [];
-  const missing = HOME_WIDGETS.filter((w) => !saved.some((s) => s.id === w.id)).map((w) => ({
-    id: w.id,
-    column: w.defaultColumn,
-    hidden: true,
-  }));
+  const saved = Array.isArray(home?.widgets)
+    ? home.widgets.filter((w) => known.has(w.id))
+    : [];
+  const missing = HOME_WIDGETS.filter((w) => !saved.some((s) => s.id === w.id)).map(
+    (w) => ({
+      id: w.id,
+      column: w.defaultColumn,
+      hidden: true,
+    }),
+  );
   return [...saved, ...missing]
     .map((w) => ({ ...known.get(w.id), ...w }))
     .filter((w) => !w.admin || admin);

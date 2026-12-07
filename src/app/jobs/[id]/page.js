@@ -92,7 +92,6 @@ function scheduleFlipFor(status) {
 
 const DEFAULT_VISIBLE_TASKS = 6;
 
-
 export default function JobDetailPage() {
   const { id } = useParams();
   const { askConfirm, confirmModal } = useConfirmModal();
@@ -757,7 +756,6 @@ export default function JobDetailPage() {
     return aTime - bTime;
   });
 
-
   const visibleTasks = showAllTasks
     ? sortedTasks
     : sortedTasks.slice(0, DEFAULT_VISIBLE_TASKS);
@@ -861,12 +859,19 @@ export default function JobDetailPage() {
                     </span>
                   </div>
                   {job.description ? (
-                    <p className="max-w-3xl text-sm leading-6 text-muted">{job.description}</p>
+                    <p className="max-w-3xl text-sm leading-6 text-muted">
+                      {job.description}
+                    </p>
                   ) : null}
                   {portalHint ? <p className="text-sm text-muted">{portalHint}</p> : null}
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <PinMenu kind="job" id={job.id} label={job.title} href={`/jobs/${job.id}`} />
+                  <PinMenu
+                    kind="job"
+                    id={job.id}
+                    label={job.title}
+                    href={`/jobs/${job.id}`}
+                  />
                   <Link href={`/jobs/${id}/edit`} className="btn btn-sm">
                     Edit
                   </Link>
@@ -875,7 +880,11 @@ export default function JobDetailPage() {
                     className="btn btn-sm btn-ghost hidden xl:inline-flex"
                     onClick={() => layout.setRailVisible(!layout.railVisible)}
                     aria-pressed={layout.railVisible}
-                    title={layout.railVisible ? "Hide the details panel" : "Show the details panel"}
+                    title={
+                      layout.railVisible
+                        ? "Hide the details panel"
+                        : "Show the details panel"
+                    }
                   >
                     <Icon name="panelLeft" className="h-3.5 w-3.5 rotate-180" />
                     Details
@@ -891,7 +900,11 @@ export default function JobDetailPage() {
               />
             </section>
 
-            <div className={layout.railVisible ? "record-grid" : "record-grid record-grid-norail"}>
+            <div
+              className={
+                layout.railVisible ? "record-grid" : "record-grid record-grid-norail"
+              }
+            >
               <div className="record-main">
                 <Tabs
                   label="Job sections"
@@ -904,7 +917,11 @@ export default function JobDetailPage() {
                       label: "Work",
                       count: tasks.filter((t) => t.status !== "Completed").length,
                     },
-                    { id: "money", label: "Money", count: estimates.length + invoices.length },
+                    {
+                      id: "money",
+                      label: "Money",
+                      count: estimates.length + invoices.length,
+                    },
                     { id: "files", label: "Files", count: files.length },
                     { id: "activity", label: "Activity" },
                   ]}
@@ -959,12 +976,21 @@ export default function JobDetailPage() {
                           <section key="upcoming" className="panel">
                             <div className="panel-head">
                               <h2 className="panel-title">Open tasks</h2>
-                              <button type="button" className="link text-xs" onClick={() => setTab("work")}>
+                              <button
+                                type="button"
+                                className="link text-xs"
+                                onClick={() => setTab("work")}
+                              >
                                 All work
                               </button>
                             </div>
                             <div className="panel-body">
-                              <QuickTasks entityType="job" entityId={id} limit={6} onChanged={loadTasks} />
+                              <QuickTasks
+                                entityType="job"
+                                entityId={id}
+                                limit={6}
+                                onChanged={loadTasks}
+                              />
                             </div>
                           </section>
                         );
@@ -986,11 +1012,19 @@ export default function JobDetailPage() {
                                     if (measurementOpen) {
                                       setMeasurementOpen(false);
                                       setEditingMeasurement(null);
-                                      setMeasurementForm({ label: "", value: "", unit: "" });
+                                      setMeasurementForm({
+                                        label: "",
+                                        value: "",
+                                        unit: "",
+                                      });
                                     } else {
                                       setMeasurementOpen(true);
                                       setEditingMeasurement(null);
-                                      setMeasurementForm({ label: "", value: "", unit: "" });
+                                      setMeasurementForm({
+                                        label: "",
+                                        value: "",
+                                        unit: "",
+                                      });
                                     }
                                     setMeasurementsError("");
                                   }}
@@ -1023,7 +1057,10 @@ export default function JobDetailPage() {
                                         className="input"
                                         value={measurementForm.label}
                                         onChange={(e) =>
-                                          setMeasurementForm((f) => ({ ...f, label: e.target.value }))
+                                          setMeasurementForm((f) => ({
+                                            ...f,
+                                            label: e.target.value,
+                                          }))
                                         }
                                         placeholder="e.g. Main roof area"
                                       />
@@ -1045,7 +1082,10 @@ export default function JobDetailPage() {
                                         className="input"
                                         value={measurementForm.unit}
                                         onChange={(e) =>
-                                          setMeasurementForm((f) => ({ ...f, unit: e.target.value }))
+                                          setMeasurementForm((f) => ({
+                                            ...f,
+                                            unit: e.target.value,
+                                          }))
                                         }
                                         placeholder="sq ft"
                                       />
@@ -1065,7 +1105,11 @@ export default function JobDetailPage() {
                                         className="btn btn-ghost btn-sm"
                                         onClick={() => {
                                           setEditingMeasurement(null);
-                                          setMeasurementForm({ label: "", value: "", unit: "" });
+                                          setMeasurementForm({
+                                            label: "",
+                                            value: "",
+                                            unit: "",
+                                          });
                                         }}
                                       >
                                         Cancel edit
@@ -1112,399 +1156,406 @@ export default function JobDetailPage() {
                 </TabPanel>
 
                 <TabPanel id="work" active={tab === "work"}>
-                <SectionCard
-                  id="section-tasks"
-                  size="lg"
-                  title="Tasks"
-                  description="Follow-ups and appointments for this job"
-                  right={
-                    <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => {
-                          if (isTaskFormOpen && taskForm.kind !== "appointment") {
-                            setIsTaskFormOpen(false);
-                            return;
-                          }
-                          openNewTaskForm();
-                        }}
-                      >
-                        {isTaskFormOpen && taskForm.kind !== "appointment"
-                          ? "Hide"
-                          : "New task"}
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-sm"
-                        onClick={() => {
-                          if (isTaskFormOpen && taskForm.kind === "appointment") {
-                            setIsTaskFormOpen(false);
-                            return;
-                          }
-                          openScheduleAppointmentForm();
-                        }}
-                      >
-                        {isTaskFormOpen && taskForm.kind === "appointment"
-                          ? "Hide"
-                          : "Schedule"}
-                      </button>
-                    </div>
-                  }
-                >
-                  <div className="space-y-4">
-                    {isTaskFormOpen ? (
-                      <div className="space-y-3">
-                        <TaskForm
-                          form={taskForm}
-                          onChange={setTaskForm}
-                          onSubmit={handleCreateTask}
-                          saving={creatingTask}
-                          error={taskFormError}
-                          submitLabel={
-                            taskForm.kind === "appointment"
-                              ? "Schedule appointment"
-                              : "Create task"
-                          }
-                          cancelLabel="Clear"
-                          onCancel={() =>
-                            setTaskForm(
-                              createEmptyTaskForm({
-                                job_id: String(id),
-                                status: "Pending",
-                                kind: taskForm.kind || "task",
-                              }),
-                            )
-                          }
-                          contextType="job"
-                          leads={[]}
-                          jobs={[
-                            {
-                              id: String(id),
-                              title: job?.title || `Job #${id}`,
-                            },
-                          ]}
-                          loadingLeads={false}
-                          loadingJobs={false}
-                          isContextLocked={true}
-                          layout="compact"
-                        />
-                        {taskForm.kind === "appointment" && scheduleFlipFor(job?.status) ? (
-                          <label className="flex items-center gap-2 text-sm text-muted">
-                            <input
-                              type="checkbox"
-                              checked={updateJobStatusOnSchedule}
-                              onChange={(e) => setUpdateJobStatusOnSchedule(e.target.checked)}
-                            />
-                            Set job status to {scheduleFlipFor(job?.status)}
-                          </label>
-                        ) : null}
-                      </div>
-                    ) : null}
-
-                    {!loadingTasks && tasks.length > DEFAULT_VISIBLE_TASKS ? (
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="text-xs text-muted">
-                          Showing {visibleTasks.length} of {sortedTasks.length} tasks
-                        </p>
-
+                  <SectionCard
+                    id="section-tasks"
+                    size="lg"
+                    title="Tasks"
+                    description="Follow-ups and appointments for this job"
+                    right={
+                      <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
                         <button
                           type="button"
-                          onClick={() => setShowAllTasks((prev) => !prev)}
-                          className="btn px-3 py-1.5 text-xs"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => {
+                            if (isTaskFormOpen && taskForm.kind !== "appointment") {
+                              setIsTaskFormOpen(false);
+                              return;
+                            }
+                            openNewTaskForm();
+                          }}
                         >
-                          {showAllTasks
-                            ? "Show fewer"
-                            : `Show all tasks${hiddenTaskCount > 0 ? ` (${hiddenTaskCount} more)` : ""}`}
+                          {isTaskFormOpen && taskForm.kind !== "appointment"
+                            ? "Hide"
+                            : "New task"}
                         </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => {
+                            if (isTaskFormOpen && taskForm.kind === "appointment") {
+                              setIsTaskFormOpen(false);
+                              return;
+                            }
+                            openScheduleAppointmentForm();
+                          }}
+                        >
+                          {isTaskFormOpen && taskForm.kind === "appointment"
+                            ? "Hide"
+                            : "Schedule"}
+                        </button>
+                      </div>
+                    }
+                  >
+                    <div className="space-y-4">
+                      {isTaskFormOpen ? (
+                        <div className="space-y-3">
+                          <TaskForm
+                            form={taskForm}
+                            onChange={setTaskForm}
+                            onSubmit={handleCreateTask}
+                            saving={creatingTask}
+                            error={taskFormError}
+                            submitLabel={
+                              taskForm.kind === "appointment"
+                                ? "Schedule appointment"
+                                : "Create task"
+                            }
+                            cancelLabel="Clear"
+                            onCancel={() =>
+                              setTaskForm(
+                                createEmptyTaskForm({
+                                  job_id: String(id),
+                                  status: "Pending",
+                                  kind: taskForm.kind || "task",
+                                }),
+                              )
+                            }
+                            contextType="job"
+                            leads={[]}
+                            jobs={[
+                              {
+                                id: String(id),
+                                title: job?.title || `Job #${id}`,
+                              },
+                            ]}
+                            loadingLeads={false}
+                            loadingJobs={false}
+                            isContextLocked={true}
+                            layout="compact"
+                          />
+                          {taskForm.kind === "appointment" &&
+                          scheduleFlipFor(job?.status) ? (
+                            <label className="flex items-center gap-2 text-sm text-muted">
+                              <input
+                                type="checkbox"
+                                checked={updateJobStatusOnSchedule}
+                                onChange={(e) =>
+                                  setUpdateJobStatusOnSchedule(e.target.checked)
+                                }
+                              />
+                              Set job status to {scheduleFlipFor(job?.status)}
+                            </label>
+                          ) : null}
+                        </div>
+                      ) : null}
+
+                      {!loadingTasks && tasks.length > DEFAULT_VISIBLE_TASKS ? (
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="text-xs text-muted">
+                            Showing {visibleTasks.length} of {sortedTasks.length} tasks
+                          </p>
+
+                          <button
+                            type="button"
+                            onClick={() => setShowAllTasks((prev) => !prev)}
+                            className="btn px-3 py-1.5 text-xs"
+                          >
+                            {showAllTasks
+                              ? "Show fewer"
+                              : `Show all tasks${hiddenTaskCount > 0 ? ` (${hiddenTaskCount} more)` : ""}`}
+                          </button>
+                        </div>
+                      ) : null}
+
+                      {!isInitialLoading && loadingTasks ? (
+                        <SectionSkeleton rows={4} />
+                      ) : tasks.length === 0 ? (
+                        <EmptyState title="No tasks for this job yet" />
+                      ) : (
+                        <div className="space-y-3">
+                          {visibleTasks.map((task) => (
+                            <div
+                              key={task.id}
+                              className="list-row list-row-muted flex items-start justify-between gap-3"
+                            >
+                              <div className="min-w-0">
+                                <ReturnLink
+                                  href={`/tasks/${task.id}`}
+                                  className="block hover:opacity-80"
+                                >
+                                  <div className="font-medium underline underline-offset-4">
+                                    {task.title}
+                                    {task.kind === "appointment" ? (
+                                      <span className="ml-2 text-xs font-normal text-muted no-underline">
+                                        Appointment
+                                      </span>
+                                    ) : null}
+                                  </div>
+
+                                  {task.description ? (
+                                    <div className="mt-1 text-sm text-muted">
+                                      {task.description}
+                                    </div>
+                                  ) : null}
+
+                                  <div className="mt-2 text-xs text-muted">
+                                    {task.kind === "appointment" ? "When" : "Due"}:{" "}
+                                    {formatTaskSchedule(task)}
+                                    {task.kind === "appointment" && task.location
+                                      ? ` · ${task.location}`
+                                      : null}
+                                  </div>
+                                </ReturnLink>
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-2">
+                                <StatusBadge kind="task" status={task.status} />
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleTaskStatus(task)}
+                                  className="btn px-3 py-2 text-xs"
+                                >
+                                  {task.status === "Completed"
+                                    ? "Mark pending"
+                                    : "Mark completed"}
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </SectionCard>
+                </TabPanel>
+
+                <TabPanel id="money" active={tab === "money"}>
+                  <JobMoneyCard
+                    job={job}
+                    estimates={estimates}
+                    invoices={invoices}
+                    loading={!isInitialLoading && (loadingInvoices || loadingEstimates)}
+                    error={invoicesError || estimatesError}
+                  />
+                </TabPanel>
+
+                <TabPanel id="files" active={tab === "files"}>
+                  <SectionCard
+                    id="section-files"
+                    size="lg"
+                    title="Attached Files"
+                    description="Drop photos here or choose files. Tag before/after and hide internal shots from the portal."
+                    right={
+                      canManageFiles ? (
+                        <label className="btn cursor-pointer px-3 py-2 text-xs">
+                          {uploading ? "Uploading…" : "Upload files"}
+                          <input
+                            type="file"
+                            className="hidden"
+                            multiple
+                            capture="environment"
+                            onChange={handleFileUpload}
+                            disabled={uploading}
+                          />
+                        </label>
+                      ) : null
+                    }
+                  >
+                    {filesError ? (
+                      <Alert variant="inline" className="mb-3">
+                        {filesError}
+                      </Alert>
+                    ) : null}
+
+                    {canManageFiles ? (
+                      <div
+                        onDragOver={(event) => {
+                          event.preventDefault();
+                          setFileDragOver(true);
+                        }}
+                        onDragLeave={() => setFileDragOver(false)}
+                        onDrop={handleFileDrop}
+                        className={`mb-3 rounded-lg border border-dashed p-4 text-sm ${
+                          fileDragOver ? "border-strong bg-accent" : "text-muted"
+                        }`}
+                      >
+                        {uploading
+                          ? "Uploading…"
+                          : "Drop files here to attach them to this job."}
                       </div>
                     ) : null}
 
-                    {!isInitialLoading && loadingTasks ? (
-                      <SectionSkeleton rows={4} />
-                    ) : tasks.length === 0 ? (
-                      <EmptyState title="No tasks for this job yet" />
+                    {!isInitialLoading && loadingFiles ? (
+                      <SectionSkeleton rows={3} />
+                    ) : files.length === 0 ? (
+                      <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
+                        No files attached to this job yet.
+                      </div>
                     ) : (
                       <div className="space-y-3">
-                        {visibleTasks.map((task) => (
-                          <div
-                            key={task.id}
-                            className="list-row list-row-muted flex items-start justify-between gap-3"
-                          >
-                            <div className="min-w-0">
-                              <ReturnLink
-                                href={`/tasks/${task.id}`}
-                                className="block hover:opacity-80"
-                              >
-                                <div className="font-medium underline underline-offset-4">
-                                  {task.title}
-                                  {task.kind === "appointment" ? (
-                                    <span className="ml-2 text-xs font-normal text-muted no-underline">
-                                      Appointment
-                                    </span>
-                                  ) : null}
+                        {files.map((file) => (
+                          <div key={file.id} className="list-row space-y-3">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                              <div className="min-w-0">
+                                <div className="truncate font-medium">
+                                  {file.original_name}
                                 </div>
-
-                                {task.description ? (
-                                  <div className="mt-1 text-sm text-muted">
-                                    {task.description}
+                                <div className="text-xs text-muted">
+                                  {file.mime_type || "Unknown type"} •{" "}
+                                  {formatBytes(file.size_bytes)}
+                                </div>
+                                <div className="text-xs text-muted">
+                                  Uploaded: {formatDate(file.created_at)}
+                                </div>
+                                {!canManageFiles && file.caption ? (
+                                  <div className="mt-1 text-xs text-muted">
+                                    {file.caption}
                                   </div>
                                 ) : null}
+                              </div>
 
-                                <div className="mt-2 text-xs text-muted">
-                                  {task.kind === "appointment" ? "When" : "Due"}:{" "}
-                                  {formatTaskSchedule(task)}
-                                  {task.kind === "appointment" && task.location
-                                    ? ` · ${task.location}`
-                                    : null}
+                              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                                {isPreviewableFile(file) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewFile(file)}
+                                    className="btn px-3 py-1.5 text-xs"
+                                  >
+                                    Preview
+                                  </button>
+                                ) : (
+                                  <a
+                                    href={buildFileUrl(file)}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn px-3 py-1.5 text-xs"
+                                  >
+                                    Open
+                                  </a>
+                                )}
+
+                                {canDeleteFiles ? (
+                                  <button
+                                    onClick={() => handleDeleteFile(file.id)}
+                                    disabled={busyFileId === file.id}
+                                    className="btn btn-danger px-3 py-1.5 text-xs"
+                                  >
+                                    {busyFileId === file.id ? "Deleting..." : "Delete"}
+                                  </button>
+                                ) : null}
+                              </div>
+                            </div>
+
+                            {canManageFiles ? (
+                              <div className="space-y-3 border-t border-base pt-3">
+                                <label className="block min-w-0 text-xs text-muted">
+                                  Caption
+                                  <input
+                                    className="input mt-1 w-full"
+                                    value={file.caption || ""}
+                                    onChange={(event) => {
+                                      const caption = event.target.value;
+                                      setFiles((prev) =>
+                                        prev.map((row) =>
+                                          row.id === file.id ? { ...row, caption } : row,
+                                        ),
+                                      );
+                                    }}
+                                    onBlur={(event) => {
+                                      const caption = event.target.value.trim() || null;
+                                      saveFileMeta(file.id, { caption });
+                                    }}
+                                    placeholder="Shown in the gallery"
+                                  />
+                                </label>
+                                <div className="flex flex-wrap items-end gap-3">
+                                  <label className="block min-w-[9rem] flex-1 text-xs text-muted">
+                                    Category
+                                    <select
+                                      className="input mt-1 w-full"
+                                      value={file.category || "other"}
+                                      onChange={(event) => {
+                                        saveFileMeta(file.id, {
+                                          category: event.target.value,
+                                        });
+                                      }}
+                                    >
+                                      <option value="before">Before</option>
+                                      <option value="after">After</option>
+                                      <option value="other">Other</option>
+                                    </select>
+                                  </label>
+                                  <label className="flex shrink-0 items-center gap-2 pb-2.5 text-xs text-muted">
+                                    <input
+                                      type="checkbox"
+                                      checked={file.client_visible !== false}
+                                      onChange={(event) => {
+                                        saveFileMeta(file.id, {
+                                          client_visible: event.target.checked,
+                                        });
+                                      }}
+                                    />
+                                    Show in portal
+                                  </label>
                                 </div>
-                              </ReturnLink>
-                            </div>
-
-                            <div className="flex shrink-0 items-center gap-2">
-                              <StatusBadge kind="task" status={task.status} />
-
-                              <button
-                                type="button"
-                                onClick={() => handleToggleTaskStatus(task)}
-                                className="btn px-3 py-2 text-xs"
-                              >
-                                {task.status === "Completed"
-                                  ? "Mark pending"
-                                  : "Mark completed"}
-                              </button>
-                            </div>
+                              </div>
+                            ) : null}
                           </div>
                         ))}
                       </div>
                     )}
-                  </div>
-                </SectionCard>
-                </TabPanel>
 
-                <TabPanel id="money" active={tab === "money"}>
-                <JobMoneyCard
-                  job={job}
-                  estimates={estimates}
-                  invoices={invoices}
-                  loading={!isInitialLoading && (loadingInvoices || loadingEstimates)}
-                  error={invoicesError || estimatesError}
-                />
-                </TabPanel>
-
-                <TabPanel id="files" active={tab === "files"}>
-                <SectionCard
-                  id="section-files"
-                  size="lg"
-                  title="Attached Files"
-                  description="Drop photos here or choose files. Tag before/after and hide internal shots from the portal."
-                  right={
-                    canManageFiles ? (
-                      <label className="btn cursor-pointer px-3 py-2 text-xs">
-                        {uploading ? "Uploading…" : "Upload files"}
-                        <input
-                          type="file"
-                          className="hidden"
-                          multiple
-                          capture="environment"
-                          onChange={handleFileUpload}
-                          disabled={uploading}
-                        />
-                      </label>
-                    ) : null
-                  }
-                >
-                  {filesError ? (
-                    <Alert variant="inline" className="mb-3">
-                      {filesError}
-                    </Alert>
-                  ) : null}
-
-                  {canManageFiles ? (
-                    <div
-                      onDragOver={(event) => {
-                        event.preventDefault();
-                        setFileDragOver(true);
-                      }}
-                      onDragLeave={() => setFileDragOver(false)}
-                      onDrop={handleFileDrop}
-                      className={`mb-3 rounded-lg border border-dashed p-4 text-sm ${
-                        fileDragOver ? "border-strong bg-accent" : "text-muted"
-                      }`}
-                    >
-                      {uploading
-                        ? "Uploading…"
-                        : "Drop files here to attach them to this job."}
+                    <div className="mt-4 border-t border-base pt-4">
+                      <PhotoGallery
+                        files={files}
+                        loading={loadingFiles && files.length === 0}
+                      />
                     </div>
-                  ) : null}
-
-                  {!isInitialLoading && loadingFiles ? (
-                    <SectionSkeleton rows={3} />
-                  ) : files.length === 0 ? (
-                    <div className="rounded-lg border border-dashed p-4 text-sm text-muted">
-                      No files attached to this job yet.
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {files.map((file) => (
-                        <div key={file.id} className="list-row space-y-3">
-                          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                            <div className="min-w-0">
-                              <div className="truncate font-medium">{file.original_name}</div>
-                              <div className="text-xs text-muted">
-                                {file.mime_type || "Unknown type"} •{" "}
-                                {formatBytes(file.size_bytes)}
-                              </div>
-                              <div className="text-xs text-muted">
-                                Uploaded: {formatDate(file.created_at)}
-                              </div>
-                              {!canManageFiles && file.caption ? (
-                                <div className="mt-1 text-xs text-muted">{file.caption}</div>
-                              ) : null}
-                            </div>
-
-                            <div className="flex shrink-0 flex-wrap items-center gap-2">
-                              {isPreviewableFile(file) ? (
-                                <button
-                                  type="button"
-                                  onClick={() => setPreviewFile(file)}
-                                  className="btn px-3 py-1.5 text-xs"
-                                >
-                                  Preview
-                                </button>
-                              ) : (
-                                <a
-                                  href={buildFileUrl(file)}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="btn px-3 py-1.5 text-xs"
-                                >
-                                  Open
-                                </a>
-                              )}
-
-                              {canDeleteFiles ? (
-                                <button
-                                  onClick={() => handleDeleteFile(file.id)}
-                                  disabled={busyFileId === file.id}
-                                  className="btn btn-danger px-3 py-1.5 text-xs"
-                                >
-                                  {busyFileId === file.id ? "Deleting..." : "Delete"}
-                                </button>
-                              ) : null}
-                            </div>
-                          </div>
-
-                          {canManageFiles ? (
-                            <div className="space-y-3 border-t border-base pt-3">
-                              <label className="block min-w-0 text-xs text-muted">
-                                Caption
-                                <input
-                                  className="input mt-1 w-full"
-                                  value={file.caption || ""}
-                                  onChange={(event) => {
-                                    const caption = event.target.value;
-                                    setFiles((prev) =>
-                                      prev.map((row) =>
-                                        row.id === file.id ? { ...row, caption } : row,
-                                      ),
-                                    );
-                                  }}
-                                  onBlur={(event) => {
-                                    const caption = event.target.value.trim() || null;
-                                    saveFileMeta(file.id, { caption });
-                                  }}
-                                  placeholder="Shown in the gallery"
-                                />
-                              </label>
-                              <div className="flex flex-wrap items-end gap-3">
-                                <label className="block min-w-[9rem] flex-1 text-xs text-muted">
-                                  Category
-                                  <select
-                                    className="input mt-1 w-full"
-                                    value={file.category || "other"}
-                                    onChange={(event) => {
-                                      saveFileMeta(file.id, {
-                                        category: event.target.value,
-                                      });
-                                    }}
-                                  >
-                                    <option value="before">Before</option>
-                                    <option value="after">After</option>
-                                    <option value="other">Other</option>
-                                  </select>
-                                </label>
-                                <label className="flex shrink-0 items-center gap-2 pb-2.5 text-xs text-muted">
-                                  <input
-                                    type="checkbox"
-                                    checked={file.client_visible !== false}
-                                    onChange={(event) => {
-                                      saveFileMeta(file.id, {
-                                        client_visible: event.target.checked,
-                                      });
-                                    }}
-                                  />
-                                  Show in portal
-                                </label>
-                              </div>
-                            </div>
-                          ) : null}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="mt-4 border-t border-base pt-4">
-                    <PhotoGallery
-                      files={files}
-                      loading={loadingFiles && files.length === 0}
-                    />
-                  </div>
-                </SectionCard>
+                  </SectionCard>
                 </TabPanel>
 
                 <TabPanel id="activity" active={tab === "activity"}>
-                <CollapsibleSection
-                  id="section-activity"
-                  title="Activity"
-                  description="Recent changes and actions on this job"
-                  syncKey={id}
-                  ready={!loadingActivity}
-                  empty={activity.length === 0}
-                >
-                  {!isInitialLoading && loadingActivity ? (
-                    <div className="space-y-2">
-                      <Skeleton className="h-4 w-40" />
-                      <Skeleton className="h-4 w-60" />
-                      <Skeleton className="h-4 w-32" />
-                    </div>
-                  ) : activity.length === 0 ? (
-                    <div className="text-sm text-muted">No activity yet.</div>
-                  ) : (
-                    <>
-                      <ActivityList activity={activity} loading={loadingActivity} />
+                  <CollapsibleSection
+                    id="section-activity"
+                    title="Activity"
+                    description="Recent changes and actions on this job"
+                    syncKey={id}
+                    ready={!loadingActivity}
+                    empty={activity.length === 0}
+                  >
+                    {!isInitialLoading && loadingActivity ? (
+                      <div className="space-y-2">
+                        <Skeleton className="h-4 w-40" />
+                        <Skeleton className="h-4 w-60" />
+                        <Skeleton className="h-4 w-32" />
+                      </div>
+                    ) : activity.length === 0 ? (
+                      <div className="text-sm text-muted">No activity yet.</div>
+                    ) : (
+                      <>
+                        <ActivityList activity={activity} loading={loadingActivity} />
 
-                      {hasMoreActivity ? (
-                        <div className="mt-3 flex justify-between">
-                          <button
-                            type="button"
-                            className="btn ml-auto px-3 text-xs"
-                            onClick={() => setLimit((prev) => prev + 50)}
-                          >
-                            {miniLoadingActivity ? (
-                              <div className="flex flex-row gap-4 px-3">
-                                <LoadingSpinner size={14} />
-                                Loading
-                              </div>
-                            ) : (
-                              "Load more activity"
-                            )}
-                          </button>
-                        </div>
-                      ) : null}
-                    </>
-                  )}
-                </CollapsibleSection>
+                        {hasMoreActivity ? (
+                          <div className="mt-3 flex justify-between">
+                            <button
+                              type="button"
+                              className="btn ml-auto px-3 text-xs"
+                              onClick={() => setLimit((prev) => prev + 50)}
+                            >
+                              {miniLoadingActivity ? (
+                                <div className="flex flex-row gap-4 px-3">
+                                  <LoadingSpinner size={14} />
+                                  Loading
+                                </div>
+                              ) : (
+                                "Load more activity"
+                              )}
+                            </button>
+                          </div>
+                        ) : null}
+                      </>
+                    )}
+                  </CollapsibleSection>
                 </TabPanel>
               </div>
 
@@ -1514,7 +1565,10 @@ export default function JobDetailPage() {
                     title="Client"
                     right={
                       job.lead_id ? (
-                        <ReturnLink href={`/leads/${job.lead_id}`} className="link text-xs">
+                        <ReturnLink
+                          href={`/leads/${job.lead_id}`}
+                          className="link text-xs"
+                        >
                           Open lead
                         </ReturnLink>
                       ) : null
@@ -1522,7 +1576,11 @@ export default function JobDetailPage() {
                   >
                     {job.lead_id ? (
                       <>
-                        <PeekLink kind="lead" id={job.lead_id} className="font-medium hover:text-accent">
+                        <PeekLink
+                          kind="lead"
+                          id={job.lead_id}
+                          className="font-medium hover:text-accent"
+                        >
                           {leadName || `Lead #${job.lead_id}`}
                         </PeekLink>
                         <ContactLinks phone={lead?.phone} email={lead?.email} />
@@ -1539,40 +1597,61 @@ export default function JobDetailPage() {
                     )}
                     {measurements.length > 0 ? (
                       <p className="text-xs text-muted">
-                        {measurements.length} measurement{measurements.length === 1 ? "" : "s"} on file
+                        {measurements.length} measurement
+                        {measurements.length === 1 ? "" : "s"} on file
                       </p>
                     ) : null}
                   </RailPanel>
                   <RailPanel
                     title="Money"
                     right={
-                      <button type="button" className="link text-xs" onClick={() => setTab("money")}>
+                      <button
+                        type="button"
+                        className="link text-xs"
+                        onClick={() => setTab("money")}
+                      >
                         Details
                       </button>
                     }
                   >
                     <MoneyStrip money={job.money} className="money-strip-stack" />
                     {job.money?.unbilled_total > 0 ? (
-                      <p className="text-xs text-warning">{formatMoney(job.money.unbilled_total)} approved, not billed</p>
+                      <p className="text-xs text-warning">
+                        {formatMoney(job.money.unbilled_total)} approved, not billed
+                      </p>
                     ) : null}
                   </RailPanel>
                   <RailPanel title="Dates">
                     <DetailList
                       items={[
                         { label: "Created", value: formatDate(job.created_at) },
-                        { label: "Sold", value: job.sold_at ? formatDate(job.sold_at) : null },
+                        {
+                          label: "Sold",
+                          value: job.sold_at ? formatDate(job.sold_at) : null,
+                        },
                         {
                           label: "Work complete",
-                          value: job.work_completed_at ? formatDate(job.work_completed_at) : null,
+                          value: job.work_completed_at
+                            ? formatDate(job.work_completed_at)
+                            : null,
                         },
-                        { label: "Closed", value: job.closed_at ? formatDate(job.closed_at) : null },
-                        { label: "Next visit", value: job.next_appointment_at ? formatDate(job.next_appointment_at) : null },
+                        {
+                          label: "Closed",
+                          value: job.closed_at ? formatDate(job.closed_at) : null,
+                        },
+                        {
+                          label: "Next visit",
+                          value: job.next_appointment_at
+                            ? formatDate(job.next_appointment_at)
+                            : null,
+                        },
                       ]}
                     />
                   </RailPanel>
                   <RailPanel title="Customer portal">
                     <p className="text-xs text-muted">
-                      What the client sees: progress, what was sent, what they owe. Drafts never show.
+                      What the client sees: progress, what was sent, what they owe. Drafts
+                      never show.
                     </p>
                     {isAdmin ? (
                       <div className="flex flex-wrap gap-2">
@@ -1594,7 +1673,9 @@ export default function JobDetailPage() {
                         </button>
                       </div>
                     ) : (
-                      <p className="text-xs text-muted">An owner or admin shares the portal link.</p>
+                      <p className="text-xs text-muted">
+                        An owner or admin shares the portal link.
+                      </p>
                     )}
                   </RailPanel>
                 </aside>

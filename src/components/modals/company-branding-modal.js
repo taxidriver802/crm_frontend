@@ -56,7 +56,11 @@ export function CompanyBrandingModal({ open, company, onClose, onSaved }) {
         });
         data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new ApiError(data?.error || "Could not upload the logo.", res.status, data);
+          throw new ApiError(
+            data?.error || "Could not upload the logo.",
+            res.status,
+            data,
+          );
         }
       }
 
@@ -79,17 +83,14 @@ export function CompanyBrandingModal({ open, company, onClose, onSaved }) {
       className="flex items-center justify-center overflow-hidden p-4"
       panelClassName="card relative flex min-h-0 max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl"
     >
-      <form
-        onSubmit={handleSubmit}
-        className="flex min-h-0 max-h-full flex-1 flex-col"
-      >
+      <form onSubmit={handleSubmit} className="flex max-h-full min-h-0 flex-1 flex-col">
         <div className="shrink-0 px-5 pt-5">
           <h2 id={titleId} className="section-heading">
             Company look
           </h2>
           <p className="mt-1.5 text-sm text-muted">
-            Name, mark, and default palette for everyone in this company. Staff
-            can still pick a personal palette inside the app.
+            Name, mark, and default palette for everyone in this company. Staff can still
+            pick a personal palette inside the app.
           </p>
         </div>
 
@@ -105,7 +106,12 @@ export function CompanyBrandingModal({ open, company, onClose, onSaved }) {
           </Field>
 
           <Field label="Company mark" help="Used when no custom logo is uploaded.">
-            <MarkPicker value={markId} onChange={setMarkId} name={name} paletteId={paletteId} />
+            <MarkPicker
+              value={markId}
+              onChange={setMarkId}
+              name={name}
+              paletteId={paletteId}
+            />
           </Field>
 
           <Field
@@ -137,7 +143,11 @@ export function CompanyBrandingModal({ open, company, onClose, onSaved }) {
           ) : null}
 
           <Field label="Company palette">
-            <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Company palette">
+            <div
+              className="grid grid-cols-2 gap-1.5"
+              role="radiogroup"
+              aria-label="Company palette"
+            >
               {palettes.map((palette) => {
                 const selected = paletteId === palette.id;
                 return (
@@ -148,7 +158,9 @@ export function CompanyBrandingModal({ open, company, onClose, onSaved }) {
                     aria-checked={selected}
                     className={cx(
                       "flex items-center gap-2 rounded-theme-md border px-2.5 py-2 text-left text-xs font-medium",
-                      selected ? "border-strong bg-accent-soft" : "border-base hover:bg-accent-soft",
+                      selected
+                        ? "border-strong bg-accent-soft"
+                        : "border-base hover:bg-accent-soft",
                     )}
                     onClick={() => setPaletteId(palette.id)}
                   >
@@ -168,7 +180,12 @@ export function CompanyBrandingModal({ open, company, onClose, onSaved }) {
         </div>
 
         <FormActions className="shrink-0 border-t border-base px-5 py-3">
-          <button type="button" className="btn btn-ghost" onClick={onClose} disabled={saving}>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={onClose}
+            disabled={saving}
+          >
             Cancel
           </button>
           <button type="submit" className="btn btn-primary" disabled={saving}>

@@ -34,12 +34,24 @@ const SECTIONS = [
   { id: "workspace", label: "Workspace", icon: "users", admin: true },
 ];
 
-const LIST_LABELS = { jobs: "Jobs list", leads: "Leads list", tasks: "Tasks list", invoices: "Invoices list" };
+const LIST_LABELS = {
+  jobs: "Jobs list",
+  leads: "Leads list",
+  tasks: "Tasks list",
+  invoices: "Invoices list",
+};
 const RECORD_LABELS = { job: "Job record", lead: "Lead record" };
 
 function Choice({ checked, onSelect, children, label }) {
   return (
-    <button type="button" role="radio" aria-checked={checked} aria-label={label} className="choice-card" onClick={onSelect}>
+    <button
+      type="button"
+      role="radio"
+      aria-checked={checked}
+      aria-label={label}
+      className="choice-card"
+      onClick={onSelect}
+    >
       {children}
     </button>
   );
@@ -62,7 +74,8 @@ function SettingsPanel({ title, description, children, right }) {
 
 function AppearanceSettings() {
   const { prefs, updatePrefs } = useWorkspace();
-  const { palettes, usingCompanyDefault, paletteId, companyPaletteId } = useThemeController();
+  const { palettes, usingCompanyDefault, paletteId, companyPaletteId } =
+    useThemeController();
   const appearance = prefs.appearance || {};
   const theme = appearance.theme || "system";
   const density = appearance.density || "comfortable";
@@ -75,14 +88,22 @@ function AppearanceSettings() {
           {[
             { id: "light", label: "Light", bg: "#f6f5f1", fg: "#1b1a17" },
             { id: "dark", label: "Dark", bg: "#191917", fg: "#f2f1ec" },
-            { id: "system", label: "Auto", bg: "linear-gradient(135deg,#f6f5f1 50%,#191917 50%)", fg: "#8f8c84" },
+            {
+              id: "system",
+              label: "Auto",
+              bg: "linear-gradient(135deg,#f6f5f1 50%,#191917 50%)",
+              fg: "#8f8c84",
+            },
           ].map((option) => (
             <Choice
               key={option.id}
               checked={theme === option.id}
               onSelect={() => updatePrefs({ appearance: { theme: option.id } })}
             >
-              <span className="block h-10 rounded-md border border-[var(--border)]" style={{ background: option.bg }} />
+              <span
+                className="block h-10 rounded-md border border-[var(--border)]"
+                style={{ background: option.bg }}
+              />
               <span className="font-medium">{option.label}</span>
             </Choice>
           ))}
@@ -100,9 +121,18 @@ function AppearanceSettings() {
             label="Company default"
           >
             <span className="swatch-row" aria-hidden>
-              <span className="swatch" style={{ background: companyPalette?.preview.bg }} />
-              <span className="swatch" style={{ background: companyPalette?.preview.surface }} />
-              <span className="swatch" style={{ background: companyPalette?.preview.accent }} />
+              <span
+                className="swatch"
+                style={{ background: companyPalette?.preview.bg }}
+              />
+              <span
+                className="swatch"
+                style={{ background: companyPalette?.preview.surface }}
+              />
+              <span
+                className="swatch"
+                style={{ background: companyPalette?.preview.accent }}
+              />
             </span>
             <span className="font-medium">Company default</span>
             <span className="text-xs text-muted">{companyPalette?.label}</span>
@@ -116,7 +146,10 @@ function AppearanceSettings() {
             >
               <span className="swatch-row" aria-hidden>
                 <span className="swatch" style={{ background: palette.preview.bg }} />
-                <span className="swatch" style={{ background: palette.preview.surface }} />
+                <span
+                  className="swatch"
+                  style={{ background: palette.preview.surface }}
+                />
                 <span className="swatch" style={{ background: palette.preview.accent }} />
               </span>
               <span className="font-medium">{palette.label}</span>
@@ -125,7 +158,10 @@ function AppearanceSettings() {
         </div>
       </SettingsPanel>
 
-      <SettingsPanel title="Density" description="Compact fits about a third more rows on screen.">
+      <SettingsPanel
+        title="Density"
+        description="Compact fits about a third more rows on screen."
+      >
         <div className="choice-grid" role="radiogroup" aria-label="Density">
           {[
             { id: "comfortable", label: "Comfortable", rows: 4, h: 10 },
@@ -153,11 +189,15 @@ function AppearanceSettings() {
             type="checkbox"
             className="mt-0.5"
             checked={Boolean(appearance.reduceMotion)}
-            onChange={(e) => updatePrefs({ appearance: { reduceMotion: e.target.checked } })}
+            onChange={(e) =>
+              updatePrefs({ appearance: { reduceMotion: e.target.checked } })
+            }
           />
           <span>
             <span className="font-medium">Reduce motion</span>
-            <span className="block text-xs text-muted">Turns off panel slides and transitions.</span>
+            <span className="block text-xs text-muted">
+              Turns off panel slides and transitions.
+            </span>
           </span>
         </label>
       </SettingsPanel>
@@ -173,7 +213,9 @@ function NavigationSettings() {
   function saveOrder(next) {
     // Keep ids the person cannot see (admin-only) in their saved order so a role change does not lose them.
     const visibleIds = next.map((item) => item.id);
-    const rest = (prefs.nav?.order || NAV_ITEMS.map((i) => i.id)).filter((id) => !visibleIds.includes(id));
+    const rest = (prefs.nav?.order || NAV_ITEMS.map((i) => i.id)).filter(
+      (id) => !visibleIds.includes(id),
+    );
     updatePrefs({ nav: { order: [...visibleIds, ...rest] } });
   }
 
@@ -201,7 +243,9 @@ function NavigationSettings() {
           <button
             type="button"
             className="btn btn-sm btn-ghost"
-            onClick={() => updatePrefs({ nav: { order: NAV_ITEMS.map((i) => i.id), hidden: [] } })}
+            onClick={() =>
+              updatePrefs({ nav: { order: NAV_ITEMS.map((i) => i.id), hidden: [] } })
+            }
           >
             Reset order
           </button>
@@ -220,9 +264,13 @@ function NavigationSettings() {
                   aria-label={`Show ${item.label}`}
                 />
                 <span className="truncate font-medium">{item.label}</span>
-                <span className="text-xs text-muted">{item.group === "work" ? "Work" : "Tools"}</span>
+                <span className="text-xs text-muted">
+                  {item.group === "work" ? "Work" : "Tools"}
+                </span>
               </label>
-              {item.shortcut ? <span className="kbd hidden sm:inline-flex">{item.shortcut}</span> : null}
+              {item.shortcut ? (
+                <span className="kbd hidden sm:inline-flex">{item.shortcut}</span>
+              ) : null}
               <button
                 type="button"
                 className="icon-btn icon-btn-quiet h-7 w-7"
@@ -255,7 +303,10 @@ function NavigationSettings() {
         </label>
       </SettingsPanel>
 
-      <SettingsPanel title="Pinned" description="Pin a job, lead or saved view from its page or preview.">
+      <SettingsPanel
+        title="Pinned"
+        description="Pin a job, lead or saved view from its page or preview."
+      >
         {pins.length ? (
           <ul className="customize-list" aria-label="Pinned items">
             {pins.map((pin, index) => (
@@ -281,7 +332,9 @@ function NavigationSettings() {
                 <button
                   type="button"
                   className="btn btn-sm btn-ghost"
-                  onClick={() => updatePrefs({ nav: { pins: pins.filter((p) => p.id !== pin.id) } })}
+                  onClick={() =>
+                    updatePrefs({ nav: { pins: pins.filter((p) => p.id !== pin.id) } })
+                  }
                 >
                   Unpin
                 </button>
@@ -315,8 +368,12 @@ function LayoutSettings() {
                 <span className="min-w-0 flex-1 text-sm">
                   <span className="font-medium">{LIST_LABELS[key] || key}</span>
                   <span className="block text-xs text-muted">
-                    {Array.isArray(value?.columns) ? `${value.columns.length} columns` : "Default columns"}
-                    {value?.sort ? ` · sorted by ${value.sort.key} ${value.sort.dir === "desc" ? "↓" : "↑"}` : ""}
+                    {Array.isArray(value?.columns)
+                      ? `${value.columns.length} columns`
+                      : "Default columns"}
+                    {value?.sort
+                      ? ` · sorted by ${value.sort.key} ${value.sort.dir === "desc" ? "↓" : "↑"}`
+                      : ""}
                   </span>
                 </span>
                 <button
@@ -333,7 +390,10 @@ function LayoutSettings() {
           <p className="text-sm text-muted">Every list uses its standard layout.</p>
         )}
       </SettingsPanel>
-      <SettingsPanel title="Record pages" description="Overview sections and the details rail you arranged on records.">
+      <SettingsPanel
+        title="Record pages"
+        description="Overview sections and the details rail you arranged on records."
+      >
         {records.length ? (
           <ul className="customize-list">
             {records.map(([key, value]) => (
@@ -342,7 +402,8 @@ function LayoutSettings() {
                 <span className="min-w-0 flex-1 text-sm">
                   <span className="font-medium">{RECORD_LABELS[key] || key}</span>
                   <span className="block text-xs text-muted">
-                    {(value?.sections || []).filter((s) => s.hidden).length} hidden sections
+                    {(value?.sections || []).filter((s) => s.hidden).length} hidden
+                    sections
                     {value?.rail === false ? " · details rail hidden" : ""}
                   </span>
                 </span>
@@ -374,7 +435,9 @@ function ExportSettings() {
     setBusy(true);
     try {
       await api("/company-export", { method: "POST" });
-      showToast("Export started. It will be ready to download here in a moment.", { tone: "success" });
+      showToast("Export started. It will be ready to download here in a moment.", {
+        tone: "success",
+      });
       await reload();
     } catch (e) {
       showToast(e?.message || "Could not start the export", { tone: "danger" });
@@ -388,7 +451,12 @@ function ExportSettings() {
       title="Export your data"
       description="Every record and file the company keeps here, as one zip. Only you can download it, for 72 hours. One a day."
       right={
-        <button type="button" className="btn btn-sm" disabled={busy || exports === null} onClick={start}>
+        <button
+          type="button"
+          className="btn btn-sm"
+          disabled={busy || exports === null}
+          onClick={start}
+        >
           {busy ? "Starting…" : "Export data"}
         </button>
       }
@@ -405,15 +473,21 @@ function ExportSettings() {
       ) : (
         <ul className="space-y-2">
           {exports.map((exp) => (
-            <li key={exp.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <li
+              key={exp.id}
+              className="flex flex-wrap items-center justify-between gap-2 text-sm"
+            >
               <div className="min-w-0">
                 <div className="font-medium">
-                  {EXPORT_KIND_LABEL[exp.kind] || "Export"} · {exportStatusLabel(exp.status)}
+                  {EXPORT_KIND_LABEL[exp.kind] || "Export"} ·{" "}
+                  {exportStatusLabel(exp.status)}
                 </div>
                 <div className="text-xs text-muted">
                   {formatDateTime(exp.created_at)}
                   {exp.byte_size != null ? ` · ${formatBytes(exp.byte_size)}` : ""}
-                  {exp.can_download && exp.expires_at ? ` · until ${formatDateTime(exp.expires_at)}` : ""}
+                  {exp.can_download && exp.expires_at
+                    ? ` · until ${formatDateTime(exp.expires_at)}`
+                    : ""}
                 </div>
               </div>
               {exp.can_download ? (
@@ -431,13 +505,21 @@ function ExportSettings() {
 }
 
 function WorkspaceSettings({ askConfirm }) {
-  const { company, setCompany, prefs, mine, defaults, saveAsDefaults, role } = useWorkspace();
+  const { company, setCompany, prefs, mine, defaults, saveAsDefaults, role } =
+    useWorkspace();
   const { setCompanyPaletteId } = useThemeController();
   const { showToast } = useToast();
   const [brandingOpen, setBrandingOpen] = useState(false);
-  const [shareSections, setShareSections] = useState({ appearance: false, nav: true, home: true, lists: true });
+  const [shareSections, setShareSections] = useState({
+    appearance: false,
+    nav: true,
+    home: true,
+    lists: true,
+  });
   const [busy, setBusy] = useState(false);
-  const definedDefaults = Object.keys(defaults || {}).filter((k) => defaults[k] && Object.keys(defaults[k]).length);
+  const definedDefaults = Object.keys(defaults || {}).filter(
+    (k) => defaults[k] && Object.keys(defaults[k]).length,
+  );
 
   async function share() {
     const patch = {};
@@ -449,7 +531,11 @@ function WorkspaceSettings({ askConfirm }) {
         patch.appearance = { theme, density, reduceMotion };
       } else if (section === "nav") {
         // Pins are personal records; never hand them to everyone.
-        patch.nav = { order: prefs.nav?.order, hidden: prefs.nav?.hidden || [], collapsed: Boolean(prefs.nav?.collapsed) };
+        patch.nav = {
+          order: prefs.nav?.order,
+          hidden: prefs.nav?.hidden || [],
+          collapsed: Boolean(prefs.nav?.collapsed),
+        };
       } else if (section === "lists") {
         if (mine.lists && Object.keys(mine.lists).length) patch.lists = mine.lists;
       } else {
@@ -463,7 +549,10 @@ function WorkspaceSettings({ askConfirm }) {
     setBusy(true);
     try {
       await saveAsDefaults(patch);
-      showToast("Team defaults saved. People who have not changed those settings see them now.", { tone: "success" });
+      showToast(
+        "Team defaults saved. People who have not changed those settings see them now.",
+        { tone: "success" },
+      );
     } catch (e) {
       showToast(e?.message || "Could not save team defaults", { tone: "danger" });
     } finally {
@@ -474,11 +563,18 @@ function WorkspaceSettings({ askConfirm }) {
   function clearDefaults() {
     askConfirm({
       title: "Clear team defaults?",
-      description: "Everyone without their own settings goes back to the standard workspace. Personal settings are kept.",
+      description:
+        "Everyone without their own settings goes back to the standard workspace. Personal settings are kept.",
       confirmLabel: "Clear defaults",
       onConfirm: async () => {
         try {
-          await saveAsDefaults({ appearance: null, nav: null, home: null, lists: null, records: null });
+          await saveAsDefaults({
+            appearance: null,
+            nav: null,
+            home: null,
+            lists: null,
+            records: null,
+          });
           showToast("Team defaults cleared.");
         } catch (e) {
           showToast(e?.message || "Could not clear team defaults", { tone: "danger" });
@@ -493,7 +589,11 @@ function WorkspaceSettings({ askConfirm }) {
         title="Company look"
         description="Name, mark and palette. Customers see these on the portal, estimates and invoices."
         right={
-          <button type="button" className="btn btn-sm" onClick={() => setBrandingOpen(true)}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setBrandingOpen(true)}
+          >
             Edit company look
           </button>
         }
@@ -502,7 +602,9 @@ function WorkspaceSettings({ askConfirm }) {
           <CompanyMark {...companyMarkProps(company)} className="h-10 w-10" />
           <div>
             <div className="font-medium">{company?.name || "Your company"}</div>
-            <div className="text-xs text-muted">Palette: {getPalette(company?.palette_id).label}</div>
+            <div className="text-xs text-muted">
+              Palette: {getPalette(company?.palette_id).label}
+            </div>
           </div>
         </div>
       </SettingsPanel>
@@ -523,18 +625,29 @@ function WorkspaceSettings({ askConfirm }) {
               <input
                 type="checkbox"
                 checked={shareSections[option.id]}
-                onChange={(e) => setShareSections((s) => ({ ...s, [option.id]: e.target.checked }))}
+                onChange={(e) =>
+                  setShareSections((s) => ({ ...s, [option.id]: e.target.checked }))
+                }
               />
               {option.label}
             </label>
           ))}
         </fieldset>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={share}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            disabled={busy}
+            onClick={share}
+          >
             {busy ? "Saving…" : "Make my setup the team default"}
           </button>
           {definedDefaults.length ? (
-            <button type="button" className="btn btn-sm btn-ghost" onClick={clearDefaults}>
+            <button
+              type="button"
+              className="btn btn-sm btn-ghost"
+              onClick={clearDefaults}
+            >
               Clear team defaults
             </button>
           ) : null}
@@ -613,10 +726,12 @@ function AccountSettings({ askConfirm }) {
         others
           ? `Password changed. ${others === 1 ? "1 other device was" : `${others} other devices were`} signed out.`
           : "Password changed.",
-        { tone: "success" }
+        { tone: "success" },
       );
     } catch (err) {
-      setError(typeof err?.message === "string" ? err.message : "Couldn’t change the password.");
+      setError(
+        typeof err?.message === "string" ? err.message : "Couldn’t change the password.",
+      );
     } finally {
       setBusy(false);
     }
@@ -625,18 +740,23 @@ function AccountSettings({ askConfirm }) {
   function endOthers() {
     askConfirm({
       title: "Sign out everywhere else?",
-      description: "Every other browser and device signed in as you is signed out. This one stays signed in.",
+      description:
+        "Every other browser and device signed in as you is signed out. This one stays signed in.",
       confirmLabel: "Sign out others",
       onConfirm: async () => {
         try {
           const data = await api("/auth/sessions/end-others", { method: "POST" });
           const n = data.ended || 0;
           showToast(
-            n ? `Signed out ${n === 1 ? "1 other session" : `${n} other sessions`}.` : "No other sessions were signed in.",
-            { tone: "success" }
+            n
+              ? `Signed out ${n === 1 ? "1 other session" : `${n} other sessions`}.`
+              : "No other sessions were signed in.",
+            { tone: "success" },
           );
         } catch (err) {
-          showToast(err?.message || "Couldn’t sign out the other sessions", { tone: "danger" });
+          showToast(err?.message || "Couldn’t sign out the other sessions", {
+            tone: "danger",
+          });
         }
       },
     });
@@ -719,7 +839,8 @@ export default function SettingsPage() {
   function resetAll() {
     askConfirm({
       title: "Reset your workspace?",
-      description: "Your theme, sidebar, pins, Today layout and list layouts go back to the team defaults.",
+      description:
+        "Your theme, sidebar, pins, Today layout and list layouts go back to the team defaults.",
       confirmLabel: "Reset",
       onConfirm: resetPrefs,
     });
@@ -728,7 +849,9 @@ export default function SettingsPage() {
   return (
     <AppShell
       title="Preferences"
-      description={saving ? "Saving…" : "Saved to your account and synced across devices."}
+      description={
+        saving ? "Saving…" : "Saved to your account and synced across devices."
+      }
       right={
         <button type="button" className="btn btn-sm btn-ghost" onClick={resetAll}>
           <Icon name="undo" className="h-3.5 w-3.5" />
@@ -737,7 +860,12 @@ export default function SettingsPage() {
       }
     >
       <div className="settings-grid">
-        <nav className="settings-nav" role="tablist" aria-label="Preference sections" aria-orientation="vertical">
+        <nav
+          className="settings-nav"
+          role="tablist"
+          aria-label="Preference sections"
+          aria-orientation="vertical"
+        >
           {sections.map((section) => (
             <button
               key={section.id}
@@ -754,7 +882,12 @@ export default function SettingsPage() {
             </button>
           ))}
         </nav>
-        <div id={`panel-${active}`} role="tabpanel" aria-labelledby={`tab-${active}`} className="min-w-0">
+        <div
+          id={`panel-${active}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${active}`}
+          className="min-w-0"
+        >
           {!loaded ? (
             <div className="panel space-y-2 p-4">
               <div className="skeleton h-5 w-40" />

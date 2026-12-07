@@ -38,7 +38,9 @@ function LeadsPageInner() {
   const viewContentRef = useScrollIntoViewOnChange(viewFocusToken);
   const [currentUser, setCurrentUser] = useState(null);
   const [teamUsers, setTeamUsers] = useState([]);
-  const [viewScope, setViewScope] = useState(() => readParam(searchParams, "scope", "mine", ["mine", "all"]));
+  const [viewScope, setViewScope] = useState(() =>
+    readParam(searchParams, "scope", "mine", ["mine", "all"]),
+  );
   const [assignedFilter, setAssignedFilter] = useState(
     () => searchParams.get("assignedTo") || "",
   );
@@ -397,7 +399,10 @@ function LeadsPageInner() {
                         if (e.target.value === "") return;
                         bulkLeads(
                           rows,
-                          { assigned_to: e.target.value === "unassigned" ? null : e.target.value },
+                          {
+                            assigned_to:
+                              e.target.value === "unassigned" ? null : e.target.value,
+                          },
                           "reassigned",
                           clear,
                         );
@@ -416,7 +421,13 @@ function LeadsPageInner() {
                     aria-label="Set status of selected leads"
                     defaultValue=""
                     onChange={(e) => {
-                      if (e.target.value) bulkLeads(rows, { status: e.target.value }, `set to ${e.target.value}`, clear);
+                      if (e.target.value)
+                        bulkLeads(
+                          rows,
+                          { status: e.target.value },
+                          `set to ${e.target.value}`,
+                          clear,
+                        );
                     }}
                   >
                     <option value="">Set status…</option>

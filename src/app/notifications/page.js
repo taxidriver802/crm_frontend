@@ -98,7 +98,11 @@ export default function NotificationsPage() {
       } catch (err) {
         console.error(err);
         if (id === requestId.current) {
-          setError(append ? "Couldn’t load more notifications." : "Failed to load notifications.");
+          setError(
+            append
+              ? "Couldn’t load more notifications."
+              : "Failed to load notifications.",
+          );
         }
         return null;
       } finally {
@@ -137,7 +141,6 @@ export default function NotificationsPage() {
       cancelled = true;
     };
     // Initial load only. Filter changes reload below.
-     
   }, [router]);
 
   useEffect(() => {
@@ -169,7 +172,9 @@ export default function NotificationsPage() {
       filter === "unread"
         ? prev.filter((item) => item.id !== notification.id)
         : prev.map((item) =>
-            item.id === notification.id ? { ...item, read_at: item.read_at || readAt } : item,
+            item.id === notification.id
+              ? { ...item, read_at: item.read_at || readAt }
+              : item,
           ),
     );
     if (filter === "unread") {
@@ -289,7 +294,11 @@ export default function NotificationsPage() {
   );
 
   return (
-    <AppShell title="Inbox" description={description} right={ready ? headerActions : null}>
+    <AppShell
+      title="Inbox"
+      description={description}
+      right={ready ? headerActions : null}
+    >
       <div className="mx-auto w-full max-w-2xl space-y-4">
         {error ? <Alert variant="inline">{error}</Alert> : null}
 
@@ -316,8 +325,12 @@ export default function NotificationsPage() {
           <div className="card px-4 py-10 text-center text-sm text-muted">Loading…</div>
         ) : items.length === 0 ? (
           <EmptyState
-            icon={<Icon name={filter === "unread" ? "bell" : "inbox"} className="h-5 w-5" />}
-            title={filter === "unread" ? "No unread notifications" : "You’re all caught up"}
+            icon={
+              <Icon name={filter === "unread" ? "bell" : "inbox"} className="h-5 w-5" />
+            }
+            title={
+              filter === "unread" ? "No unread notifications" : "You’re all caught up"
+            }
             description={
               filter === "unread"
                 ? "Everything in your history is already read."
@@ -369,7 +382,9 @@ export default function NotificationsPage() {
                               <span
                                 className={cx(
                                   "block text-sm leading-snug",
-                                  unread ? "font-semibold text-main" : "font-medium text-muted",
+                                  unread
+                                    ? "font-semibold text-main"
+                                    : "font-medium text-muted",
                                 )}
                               >
                                 {notification.title}
@@ -390,7 +405,7 @@ export default function NotificationsPage() {
                               className={cx(
                                 "inline-flex h-6 w-6 items-center justify-center rounded-theme-sm text-soft transition",
                                 "hover:bg-surface hover:text-main",
-                                "opacity-0 pointer-events-none",
+                                "pointer-events-none opacity-0",
                                 "group-hover:pointer-events-auto group-hover:opacity-100",
                                 "group-focus-within:pointer-events-auto group-focus-within:opacity-100",
                                 "focus-visible:pointer-events-auto focus-visible:opacity-100",

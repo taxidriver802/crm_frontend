@@ -60,20 +60,28 @@ export function useJobDocuments(jobId) {
 export function pickJobDocuments(estimates = [], invoices = []) {
   const live = invoices.filter((inv) => inv.status !== "Void");
   const finalFor = (estimateId) =>
-    live.some((inv) => String(inv.estimate_id) === String(estimateId) && inv.kind !== "deposit");
+    live.some(
+      (inv) => String(inv.estimate_id) === String(estimateId) && inv.kind !== "deposit",
+    );
   const depositFor = (estimateId) =>
-    live.some((inv) => String(inv.estimate_id) === String(estimateId) && inv.kind === "deposit");
+    live.some(
+      (inv) => String(inv.estimate_id) === String(estimateId) && inv.kind === "deposit",
+    );
   const byDue = (a, b) =>
     new Date(a.due_date || a.created_at) - new Date(b.due_date || b.created_at);
   const open = live.filter(isOpenInvoice).sort(byDue);
   return {
-    draftEstimate: estimates.find((e) => e.status === "Draft" && !e.client_responded_at) ||
+    draftEstimate:
+      estimates.find((e) => e.status === "Draft" && !e.client_responded_at) ||
       estimates.find((e) => e.status === "Draft") ||
       null,
     sentEstimate: estimates.find((e) => e.status === "Sent") || null,
     depositEstimate:
-      estimates.find((e) => e.status === "Approved" && !finalFor(e.id) && !depositFor(e.id)) || null,
-    unbilledEstimate: estimates.find((e) => e.status === "Approved" && !finalFor(e.id)) || null,
+      estimates.find(
+        (e) => e.status === "Approved" && !finalFor(e.id) && !depositFor(e.id),
+      ) || null,
+    unbilledEstimate:
+      estimates.find((e) => e.status === "Approved" && !finalFor(e.id)) || null,
     draftInvoice: live.find((inv) => inv.status === "Draft") || null,
     openInvoice: open.find((inv) => inv.status === "Overdue") || open[0] || null,
   };
@@ -99,7 +107,9 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
   // Starting the work means the work appointment, not an earlier site visit.
   const workAt = job.next_work_appointment_at || job.next_appointment_at;
   const detail =
-    step.action === "start_work" && workAt ? `Scheduled ${formatDue(workAt)}.` : step.detail;
+    step.action === "start_work" && workAt
+      ? `Scheduled ${formatDue(workAt)}.`
+      : step.detail;
 
   async function moveTo(status) {
     setBusy(true);
@@ -126,9 +136,12 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
         body: JSON.stringify({ kind: "final" }),
       });
       announceChange({ kind: "invoice", id: res.invoice.id, jobId: job.id });
-      showToast(`${res.invoice.invoice_number} drafted for ${formatMoney(res.invoice.grand_total)}.`, {
-        tone: "success",
-      });
+      showToast(
+        `${res.invoice.invoice_number} drafted for ${formatMoney(res.invoice.grand_total)}.`,
+        {
+          tone: "success",
+        },
+      );
       openPeek("invoice", res.invoice.id);
     } catch (e) {
       setError(e?.message || "Could not create the invoice");
@@ -164,14 +177,22 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
       break;
     case "send_estimate":
       control = docs.draftEstimate ? (
-        <button type="button" className={primary} onClick={() => openPeek("estimate", docs.draftEstimate.id)}>
+        <button
+          type="button"
+          className={primary}
+          onClick={() => openPeek("estimate", docs.draftEstimate.id)}
+        >
           Send estimate
         </button>
       ) : null;
       break;
     case "await_client":
       control = docs.sentEstimate ? (
-        <button type="button" className="btn btn-sm" onClick={() => openPeek("estimate", docs.sentEstimate.id)}>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => openPeek("estimate", docs.sentEstimate.id)}
+        >
           Open estimate
         </button>
       ) : null;
@@ -181,7 +202,9 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
         <button
           type="button"
           className={primary}
-          onClick={() => openPeek("estimate", docs.depositEstimate.id, { intent: "deposit" })}
+          onClick={() =>
+            openPeek("estimate", docs.depositEstimate.id, { intent: "deposit" })
+          }
         >
           Request deposit
         </button>
@@ -189,14 +212,23 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
       break;
     case "final_invoice":
       control = docs.unbilledEstimate ? (
-        <button type="button" className={primary} disabled={busy} onClick={() => billFinal(docs.unbilledEstimate)}>
+        <button
+          type="button"
+          className={primary}
+          disabled={busy}
+          onClick={() => billFinal(docs.unbilledEstimate)}
+        >
           {busy ? "Creating…" : "Create final invoice"}
         </button>
       ) : null;
       break;
     case "send_invoice":
       control = docs.draftInvoice ? (
-        <button type="button" className={primary} onClick={() => openPeek("invoice", docs.draftInvoice.id)}>
+        <button
+          type="button"
+          className={primary}
+          onClick={() => openPeek("invoice", docs.draftInvoice.id)}
+        >
           Send {docs.draftInvoice.invoice_number}
         </button>
       ) : null;
@@ -217,7 +249,12 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
     case "complete_work":
     case "close_job":
       control = step.to_status ? (
-        <button type="button" className={primary} disabled={busy} onClick={() => moveTo(step.to_status)}>
+        <button
+          type="button"
+          className={primary}
+          disabled={busy}
+          onClick={() => moveTo(step.to_status)}
+        >
           {busy ? "Moving…" : `Move to ${step.to_status}`}
         </button>
       ) : null;
@@ -227,7 +264,10 @@ export function JobNextStep({ job, estimates, invoices, onSchedule, compact = fa
   }
 
   return (
-    <div className={cx("next-step", !compact && "next-step-row")} data-testid="job-next-step">
+    <div
+      className={cx("next-step", !compact && "next-step-row")}
+      data-testid="job-next-step"
+    >
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <Eyebrow>Next step</Eyebrow>

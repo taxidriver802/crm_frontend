@@ -45,14 +45,14 @@ version). These carried into the Workbench unchanged:
 
 These were replaced:
 
-| Then | Now |
-| --- | --- |
-| Dashboard: greeting, a unified "Do next" list with tabs, four urgency metrics, a right rail, "More counts" | Today: widgets each person chooses and orders. The urgency strip lives on Tasks only |
-| `EntityList layout="flush"` for work lists | `RecordTable` with chosen columns, sort, bulk bar and peek |
-| Inline create forms on Leads, Jobs and Tasks | One full form per type at `/<type>/new`; no inline create |
-| Records as always-open stacked sections under `DetailHeader`, no tabs | Record head with the next step, `Tabs`, an optional details rail. The Task record still uses the old pattern |
-| Dark charcoal sidebar on `--chrome` tokens | Light rail on `--rail-bg`; the chrome tokens are unused |
-| Cool grey neutrals (`#f4f5f7`, `#111318`) | Warm paper and ink (`#f6f5f1`, `#1b1a17`). Print maps still carry the cool greys |
+| Then                                                                                                       | Now                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Dashboard: greeting, a unified "Do next" list with tabs, four urgency metrics, a right rail, "More counts" | Today: widgets each person chooses and orders. The urgency strip lives on Tasks only                         |
+| `EntityList layout="flush"` for work lists                                                                 | `RecordTable` with chosen columns, sort, bulk bar and peek                                                   |
+| Inline create forms on Leads, Jobs and Tasks                                                               | One full form per type at `/<type>/new`; no inline create                                                    |
+| Records as always-open stacked sections under `DetailHeader`, no tabs                                      | Record head with the next step, `Tabs`, an optional details rail. The Task record still uses the old pattern |
+| Dark charcoal sidebar on `--chrome` tokens                                                                 | Light rail on `--rail-bg`; the chrome tokens are unused                                                      |
+| Cool grey neutrals (`#f4f5f7`, `#111318`)                                                                  | Warm paper and ink (`#f6f5f1`, `#1b1a17`). Print maps still carry the cool greys                             |
 
 ## 3. The Workbench (November 2026)
 

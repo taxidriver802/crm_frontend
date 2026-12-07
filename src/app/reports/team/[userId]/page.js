@@ -35,7 +35,9 @@ function TimingList({ rows, emptyTitle, emptyDescription }) {
         <div key={row.status} className="flex items-baseline justify-between gap-3 py-2">
           <div className="text-sm">{row.status}</div>
           <div className="text-right">
-            <div className="text-sm font-medium tabular-nums">{formatDays(row.medianDays)}</div>
+            <div className="text-sm font-medium tabular-nums">
+              {formatDays(row.medianDays)}
+            </div>
             <div className="text-xs text-muted">{countLabel(row.sample, "record")}</div>
           </div>
         </div>
@@ -80,7 +82,11 @@ export default function UserPerformancePage() {
     setWindowDays(next);
     const params = new URLSearchParams(window.location.search);
     params.set("window", String(next));
-    window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}?${params.toString()}`,
+    );
   }
 
   useEffect(() => {
@@ -278,10 +284,7 @@ export default function UserPerformancePage() {
               title="Open time in stage"
               description="How long current open jobs have sat in their status."
             >
-              <TimingList
-                rows={user.openStageTiming}
-                emptyTitle="No open jobs"
-              />
+              <TimingList rows={user.openStageTiming} emptyTitle="No open jobs" />
             </SectionCard>
           </div>
         ) : null}
@@ -297,7 +300,10 @@ export default function UserPerformancePage() {
                 emptyTitle="No lead status changes in this window"
               />
             </SectionCard>
-            <SectionCard title="Proposal to decision" description="First Proposal Sent to Sold or Lost.">
+            <SectionCard
+              title="Proposal to decision"
+              description="First Proposal Sent to Sold or Lost."
+            >
               <div className="text-2xl font-semibold tabular-nums">
                 {formatDays(user.medianProposalToDecision?.days)}
               </div>
@@ -323,7 +329,10 @@ export default function UserPerformancePage() {
                   ["Stale leads", user.stale?.leads || 0],
                   ["Stale jobs", user.stale?.jobs || 0],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex items-baseline justify-between gap-3 py-2">
+                  <div
+                    key={label}
+                    className="flex items-baseline justify-between gap-3 py-2"
+                  >
                     <div className="text-sm">{label}</div>
                     <div className="text-sm font-medium tabular-nums">{value}</div>
                   </div>
@@ -378,7 +387,8 @@ export default function UserPerformancePage() {
                     {formatPercent(user.reversals?.rate)}
                   </div>
                   <div className="text-xs text-muted">
-                    {user.reversals?.reversals || 0} of {user.reversals?.sample || 0} moves
+                    {user.reversals?.reversals || 0} of {user.reversals?.sample || 0}{" "}
+                    moves
                   </div>
                 </div>
                 <div>

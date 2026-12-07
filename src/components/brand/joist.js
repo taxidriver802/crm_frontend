@@ -28,7 +28,11 @@ export function JoistMark({ size = 24, tone = "color", className, label }) {
     <JoistMarkSvg
       width={px}
       height={px}
-      className={cx("joist-mark shrink-0", tone === "quiet" && "joist-mark-quiet", className)}
+      className={cx(
+        "joist-mark shrink-0",
+        tone === "quiet" && "joist-mark-quiet",
+        className,
+      )}
       data-brand-mark="joist"
       role={label ? "img" : undefined}
       aria-label={label || undefined}
@@ -43,8 +47,15 @@ export function JoistLockup({ size = 28, className }) {
   const px = Math.max(JOIST_LOCKUP_MIN, Math.round(size));
   return (
     <span
-      className={cx("inline-flex items-center font-semibold tracking-tight text-main", className)}
-      style={{ gap: Math.round(px * 0.33), fontSize: Math.round(px * 0.72), lineHeight: 1 }}
+      className={cx(
+        "inline-flex items-center font-semibold tracking-tight text-main",
+        className,
+      )}
+      style={{
+        gap: Math.round(px * 0.33),
+        fontSize: Math.round(px * 0.72),
+        lineHeight: 1,
+      }}
       data-brand="joist"
     >
       <JoistMark size={px} />

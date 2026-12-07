@@ -43,7 +43,13 @@ function billingNote(estimate, invoices) {
  * owed, and the documents behind those numbers. Each document opens beside
  * the job; billing happens on the document or from the job's next step.
  */
-export function JobMoneyCard({ job, estimates = [], invoices = [], loading = false, error = "" }) {
+export function JobMoneyCard({
+  job,
+  estimates = [],
+  invoices = [],
+  loading = false,
+  error = "",
+}) {
   const money = job?.money || {};
   const sortedEstimates = [...estimates].sort(
     (a, b) => new Date(a.created_at) - new Date(b.created_at),
@@ -60,7 +66,11 @@ export function JobMoneyCard({ job, estimates = [], invoices = [], loading = fal
       </div>
       <div className="panel-body space-y-5">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Figure label="Contract" value={formatMoney(money.contract_total)} testId="money-contract" />
+          <Figure
+            label="Contract"
+            value={formatMoney(money.contract_total)}
+            testId="money-contract"
+          />
           <Figure label="Invoiced" value={formatMoney(money.invoiced_total)} />
           <Figure
             label="Collected"
@@ -70,14 +80,21 @@ export function JobMoneyCard({ job, estimates = [], invoices = [], loading = fal
           <Figure
             label="Balance due"
             value={formatMoney(money.outstanding_total)}
-            tone={money.overdue_total > 0 ? "danger" : money.outstanding_total > 0 ? "warning" : undefined}
+            tone={
+              money.overdue_total > 0
+                ? "danger"
+                : money.outstanding_total > 0
+                  ? "warning"
+                  : undefined
+            }
             testId="money-balance"
           />
         </div>
 
         {money.unbilled_total > 0 ? (
           <Alert tone="warning">
-            {formatMoney(money.unbilled_total)} of approved work has not been invoiced yet.
+            {formatMoney(money.unbilled_total)} of approved work has not been invoiced
+            yet.
           </Alert>
         ) : null}
 
@@ -89,7 +106,8 @@ export function JobMoneyCard({ job, estimates = [], invoices = [], loading = fal
             <SectionSkeleton rows={2} />
           ) : sortedEstimates.length === 0 ? (
             <p className="px-1 text-sm text-muted">
-              No estimates yet. Start one from the next step, or Create → Estimate for this job.
+              No estimates yet. Start one from the next step, or Create → Estimate for
+              this job.
             </p>
           ) : (
             <ul className="doc-lines">
@@ -106,7 +124,9 @@ export function JobMoneyCard({ job, estimates = [], invoices = [], loading = fal
                         </div>
                       </div>
                       <StatusPill kind="estimate" status={estimate.status} />
-                      <div className="num shrink-0 font-semibold">{formatMoney(estimate.grand_total)}</div>
+                      <div className="num shrink-0 font-semibold">
+                        {formatMoney(estimate.grand_total)}
+                      </div>
                     </PeekLink>
                   </li>
                 );
@@ -120,7 +140,9 @@ export function JobMoneyCard({ job, estimates = [], invoices = [], loading = fal
           {loading ? (
             <SectionSkeleton rows={2} />
           ) : sortedInvoices.length === 0 ? (
-            <p className="px-1 text-sm text-muted">No invoices yet. They are billed from an approved estimate.</p>
+            <p className="px-1 text-sm text-muted">
+              No invoices yet. They are billed from an approved estimate.
+            </p>
           ) : (
             <ul className="doc-lines">
               {sortedInvoices.map((inv) => (
@@ -143,7 +165,9 @@ export function JobMoneyCard({ job, estimates = [], invoices = [], loading = fal
                       </div>
                     </div>
                     <StatusPill kind="invoice" status={inv.status} />
-                    <div className="num shrink-0 font-semibold">{formatMoney(inv.grand_total)}</div>
+                    <div className="num shrink-0 font-semibold">
+                      {formatMoney(inv.grand_total)}
+                    </div>
                   </PeekLink>
                 </li>
               ))}

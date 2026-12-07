@@ -44,7 +44,13 @@ const QUICK_NAV_ITEMS = [
     keywords: "alerts inbox bell unread",
   },
   { href: "/reports", label: "Reports", icon: "chart", keywords: "analytics rpt" },
-  { href: "/automation", label: "Automation", icon: "spark", keywords: "workflows auto", admin: true },
+  {
+    href: "/automation",
+    label: "Automation",
+    icon: "spark",
+    keywords: "workflows auto",
+    admin: true,
+  },
   {
     href: "/estimates/templates",
     label: "Templates",
@@ -59,7 +65,13 @@ const QUICK_NAV_ITEMS = [
     keywords: "connections integ",
     admin: true,
   },
-  { href: "/users", label: "Team", icon: "users", keywords: "team users usr", admin: true },
+  {
+    href: "/users",
+    label: "Team",
+    icon: "users",
+    keywords: "team users usr",
+    admin: true,
+  },
 ];
 
 const EMPTY_RESULTS = {
@@ -574,7 +586,10 @@ export function CommandPalette({
         onMarkAllNotificationsRead: () => markAllReadRef.current?.(),
         helpArticles,
         onOpenHelp: (id) => openHelpRef.current?.(id),
-        helpQuery: parsedQuery.types.length || parsedQuery.status || parsedQuery.assigned ? "" : parsedQuery.text,
+        helpQuery:
+          parsedQuery.types.length || parsedQuery.status || parsedQuery.assigned
+            ? ""
+            : parsedQuery.text,
         includeCreateFromQuery: searchReady && !loading && Boolean(parsedQuery.text),
         createFromQueryText: parsedQuery.text,
         entityContext,

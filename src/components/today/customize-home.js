@@ -55,14 +55,25 @@ export function CustomizeHome({ onDone }) {
       <div className="panel-head">
         <div>
           <h2 className="panel-title">Customize Today</h2>
-          <p className="text-xs text-muted">Changes save to your account and follow you to every device.</p>
+          <p className="text-xs text-muted">
+            Changes save to your account and follow you to every device.
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn btn-sm btn-ghost" onClick={() => updatePrefs({ home: null })}>
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            onClick={() => updatePrefs({ home: null })}
+          >
             Reset
           </button>
           {isAdmin ? (
-            <button type="button" className="btn btn-sm" onClick={shareWithTeam} disabled={busy}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={shareWithTeam}
+              disabled={busy}
+            >
               Make team default
             </button>
           ) : null}

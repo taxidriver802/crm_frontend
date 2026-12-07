@@ -31,7 +31,10 @@ export function ToastProvider({ children }) {
         action: options.action || null,
       };
       setToasts((prev) => [...prev.slice(-3), toast]);
-      setTimeout(() => dismissToast(id), options.duration || (toast.action ? 6500 : 3200));
+      setTimeout(
+        () => dismissToast(id),
+        options.duration || (toast.action ? 6500 : 3200),
+      );
       return id;
     },
     [dismissToast],
@@ -49,7 +52,10 @@ export function ToastProvider({ children }) {
         aria-relevant="additions"
       >
         {toasts.map((t) => (
-          <div key={t.id} className={cx("toast", t.tone !== "neutral" && `toast-${t.tone}`)}>
+          <div
+            key={t.id}
+            className={cx("toast", t.tone !== "neutral" && `toast-${t.tone}`)}
+          >
             <span className="min-w-0 flex-1">{t.message}</span>
             {t.action ? (
               <button

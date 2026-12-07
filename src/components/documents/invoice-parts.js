@@ -87,9 +87,12 @@ export function useInvoiceActions(invoice, onUpdated) {
           body: JSON.stringify({ status: "Sent" }),
         });
         changed(res.invoice);
-        showToast(`${res.invoice.invoice_number} is sent. It now counts toward what the client owes.`, {
-          tone: "success",
-        });
+        showToast(
+          `${res.invoice.invoice_number} is sent. It now counts toward what the client owes.`,
+          {
+            tone: "success",
+          },
+        );
         return res.invoice;
       }),
 
@@ -99,9 +102,13 @@ export function useInvoiceActions(invoice, onUpdated) {
         const copied = await tryCopy(res.share_url);
         changed(res.invoice);
         // Each copy mints a new link (only its hash is stored), so an earlier one stops working.
-        const fresh = invoice.share_expires_at ? " Any earlier link no longer works." : "";
+        const fresh = invoice.share_expires_at
+          ? " Any earlier link no longer works."
+          : "";
         showToast(
-          copied ? `Invoice link copied.${fresh}` : `Copy the client's link: ${res.share_url}`,
+          copied
+            ? `Invoice link copied.${fresh}`
+            : `Copy the client's link: ${res.share_url}`,
           { tone: "success" },
         );
         return res.invoice;
@@ -177,28 +184,42 @@ export function useInvoiceActions(invoice, onUpdated) {
           body: JSON.stringify({ status: "Void" }),
         });
         changed(res.invoice);
-        showToast(`${res.invoice.invoice_number} is void. It no longer counts toward what the client owes.`);
+        showToast(
+          `${res.invoice.invoice_number} is void. It no longer counts toward what the client owes.`,
+        );
         return res.invoice;
       }),
 
     deleteInvoice: () =>
       run("delete", async () => {
         await api(`/invoices/${invoice.id}`, { method: "DELETE" });
-        announceChange({ kind: "invoice", id: invoice.id, jobId: invoice.job_id, deleted: true });
+        announceChange({
+          kind: "invoice",
+          id: invoice.id,
+          jobId: invoice.job_id,
+          deleted: true,
+        });
         showToast(`${invoice.invoice_number} deleted.`);
         return true;
       }),
 
     downloadPdf: () =>
       run("pdf", async () => {
-        await downloadBlob(`/invoices/${invoice.id}/pdf`, `${invoice.invoice_number || `invoice-${invoice.id}`}.pdf`);
+        await downloadBlob(
+          `/invoices/${invoice.id}/pdf`,
+          `${invoice.invoice_number || `invoice-${invoice.id}`}.pdf`,
+        );
         return true;
       }),
 
     syncQuickBooks: () =>
       run("qb", async () => {
-        const res = await api(`/integrations/quickbooks/sync-invoice/${invoice.id}`, { method: "POST" });
-        showToast(`Synced to QuickBooks (${res.sync?.qb_doc_number || "done"}).`, { tone: "success" });
+        const res = await api(`/integrations/quickbooks/sync-invoice/${invoice.id}`, {
+          method: "POST",
+        });
+        showToast(`Synced to QuickBooks (${res.sync?.qb_doc_number || "done"}).`, {
+          tone: "success",
+        });
         return true;
       }),
   };
@@ -211,7 +232,13 @@ function todayInput() {
 }
 
 /** Record one payment. The server derives the invoice status from the ledger. */
-export function PaymentForm({ invoice, busy = false, onSubmit, onCancel, compact = false }) {
+export function PaymentForm({
+  invoice,
+  busy = false,
+  onSubmit,
+  onCancel,
+  compact = false,
+}) {
   const [form, setForm] = useState(() => ({
     amount: invoice.balance_due,
     method: "check",
@@ -228,7 +255,9 @@ export function PaymentForm({ invoice, busy = false, onSubmit, onCancel, compact
       reference: form.reference.trim() || null,
       notes: form.notes.trim() || null,
       // Noon local time keeps the chosen calendar day in every timezone.
-      received_at: form.received_at ? new Date(`${form.received_at}T12:00:00`).toISOString() : null,
+      received_at: form.received_at
+        ? new Date(`${form.received_at}T12:00:00`).toISOString()
+        : null,
     });
   }
 
@@ -284,7 +313,11 @@ export function PaymentForm({ invoice, busy = false, onSubmit, onCancel, compact
         </Field>
       </div>
       <FormActions>
-        <button type="submit" className="btn btn-primary btn-sm" disabled={busy || !(Number(form.amount) > 0)}>
+        <button
+          type="submit"
+          className="btn btn-primary btn-sm"
+          disabled={busy || !(Number(form.amount) > 0)}
+        >
           {busy ? "Saving…" : "Save payment"}
         </button>
         {Number(form.amount) !== Number(invoice.balance_due) ? (
@@ -310,7 +343,13 @@ export function PaymentForm({ invoice, busy = false, onSubmit, onCancel, compact
  * The one thing to do with this invoice now, with the control that does it.
  * Used in the record head and in the peek.
  */
-export function InvoiceNextStep({ invoice, actions, startPaying = false, payRequest = null, compact = false }) {
+export function InvoiceNextStep({
+  invoice,
+  actions,
+  startPaying = false,
+  payRequest = null,
+  compact = false,
+}) {
   const [paying, setPaying] = useState(startPaying || payRequest != null);
   // Each new request (Record payment on the job while this is already open)
   // opens the form again, not only the one that mounted it.
@@ -325,7 +364,11 @@ export function InvoiceNextStep({ invoice, actions, startPaying = false, payRequ
   const isDone = step.action === "none";
   return (
     <div
-      className={cx("next-step", !compact && "next-step-row", isDone && "next-step-quiet")}
+      className={cx(
+        "next-step",
+        !compact && "next-step-row",
+        isDone && "next-step-quiet",
+      )}
       data-testid="invoice-next-step"
     >
       <div className="min-w-0">
@@ -333,7 +376,9 @@ export function InvoiceNextStep({ invoice, actions, startPaying = false, payRequ
           <Eyebrow>{isDone ? "Status" : "Next step"}</Eyebrow>
           <HelpLink article={INVOICE_STEP_ARTICLE[step.action]} />
         </div>
-        <div className={cx("font-medium", step.tone === "danger" && "text-danger")}>{step.label}</div>
+        <div className={cx("font-medium", step.tone === "danger" && "text-danger")}>
+          {step.label}
+        </div>
         {step.detail ? <div className="text-sm text-muted">{step.detail}</div> : null}
       </div>
       {step.action === "send_invoice" ? (
@@ -346,7 +391,12 @@ export function InvoiceNextStep({ invoice, actions, startPaying = false, payRequ
           >
             {actions.busy === "send" ? "Sending…" : "Mark sent"}
           </button>
-          <button type="button" className="btn btn-sm" disabled={!!actions.busy} onClick={actions.copyLink}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={!!actions.busy}
+            onClick={actions.copyLink}
+          >
             <Icon name="link" className="h-3.5 w-3.5" />
             {actions.busy === "link" ? "Copying…" : "Copy link"}
           </button>
@@ -368,9 +418,7 @@ export function InvoiceNextStep({ invoice, actions, startPaying = false, payRequ
           </button>
         </div>
       ) : null}
-      {actions.error ? (
-        <Alert className="w-full">{actions.error}</Alert>
-      ) : null}
+      {actions.error ? <Alert className="w-full">{actions.error}</Alert> : null}
       {step.action === "record_payment" && paying ? (
         <div className="w-full">
           <PaymentForm
@@ -404,11 +452,15 @@ export function PaymentLines({ invoice, canRemove = false, onRemove, busy = fals
           <div className="min-w-0 flex-1">
             <div className="font-medium">
               {paymentMethodLabel(payment.method)}
-              {payment.reference ? <span className="text-muted"> #{payment.reference}</span> : null}
+              {payment.reference ? (
+                <span className="text-muted"> #{payment.reference}</span>
+              ) : null}
             </div>
             <div className="text-xs text-muted">
               {formatDate(payment.received_at)}
-              {payment.recorded_by?.name ? ` · recorded by ${payment.recorded_by.name}` : ""}
+              {payment.recorded_by?.name
+                ? ` · recorded by ${payment.recorded_by.name}`
+                : ""}
               {payment.notes ? ` · ${payment.notes}` : ""}
             </div>
           </div>
@@ -435,18 +487,33 @@ export function InvoiceTotals({ invoice }) {
   const rows = [
     { label: "Subtotal", value: formatMoney(invoice.subtotal) },
     invoice.tax_total ? { label: "Tax", value: formatMoney(invoice.tax_total) } : null,
-    invoice.discount_total ? { label: "Discounts", value: `−${formatMoney(invoice.discount_total)}` } : null,
+    invoice.discount_total
+      ? { label: "Discounts", value: `−${formatMoney(invoice.discount_total)}` }
+      : null,
     invoice.prior_billed_total
-      ? { label: "Less deposit billed", value: `−${formatMoney(invoice.prior_billed_total)}` }
+      ? {
+          label: "Less deposit billed",
+          value: `−${formatMoney(invoice.prior_billed_total)}`,
+        }
       : null,
     { label: "Invoice total", value: formatMoney(invoice.grand_total), strong: true },
-    invoice.amount_paid ? { label: "Paid", value: `−${formatMoney(invoice.amount_paid)}` } : null,
-    { label: "Balance due", value: formatMoney(invoice.balance_due), strong: true, testId: "invoice-balance" },
+    invoice.amount_paid
+      ? { label: "Paid", value: `−${formatMoney(invoice.amount_paid)}` }
+      : null,
+    {
+      label: "Balance due",
+      value: formatMoney(invoice.balance_due),
+      strong: true,
+      testId: "invoice-balance",
+    },
   ].filter(Boolean);
   return (
     <dl className="totals">
       {rows.map((row) => (
-        <div key={row.label} className={cx("totals-row", row.strong && "totals-row-strong")}>
+        <div
+          key={row.label}
+          className={cx("totals-row", row.strong && "totals-row-strong")}
+        >
           <dt>{row.label}</dt>
           <dd className="num" data-testid={row.testId}>
             {row.value}

@@ -97,7 +97,9 @@ export default function OperatorCompanyPage({ params }) {
       setCompany(data.company);
     } catch (err) {
       if (isSignedOut(err)) return router.replace("/operator/login");
-      setError(err?.status === 404 ? "No company with this id." : "Failed to load this company.");
+      setError(
+        err?.status === 404 ? "No company with this id." : "Failed to load this company.",
+      );
     }
   }
 
@@ -118,11 +120,23 @@ export default function OperatorCompanyPage({ params }) {
         <>
           <DetailHeader
             subtitle={company.slug}
-            actions={<CompanyActions company={company} onAction={setAction} onEdit={() => setEditing(true)} />}
+            actions={
+              <CompanyActions
+                company={company}
+                onAction={setAction}
+                onEdit={() => setEditing(true)}
+              />
+            }
             badges={
               <>
-                <StatusBadge kind="company" size="md" status={companyStatusLabel(company.status)} />
-                {company.plan ? <StatusBadge size="md">{company.plan}</StatusBadge> : null}
+                <StatusBadge
+                  kind="company"
+                  size="md"
+                  status={companyStatusLabel(company.status)}
+                />
+                {company.plan ? (
+                  <StatusBadge size="md">{company.plan}</StatusBadge>
+                ) : null}
               </>
             }
           >
@@ -131,7 +145,8 @@ export default function OperatorCompanyPage({ params }) {
             ) : null}
             {company.ready_to_delete ? (
               <Alert tone="warning">
-                Its deletion date passed on {formatDate(company.next_status_at)}. Delete it, or restore it.
+                Its deletion date passed on {formatDate(company.next_status_at)}. Delete
+                it, or restore it.
               </Alert>
             ) : null}
           </DetailHeader>
@@ -140,13 +155,18 @@ export default function OperatorCompanyPage({ params }) {
             <SectionCard title="Account">
               <MetaList>
                 <MetaItem label="Status">
-                  {companyStatusLabel(company.status)} since {formatDate(company.status_changed_at)}
+                  {companyStatusLabel(company.status)} since{" "}
+                  {formatDate(company.status_changed_at)}
                 </MetaItem>
                 {company.clears_at ? (
-                  <MetaItem label="Clears on">{formatDateTime(company.clears_at)}</MetaItem>
+                  <MetaItem label="Clears on">
+                    {formatDateTime(company.clears_at)}
+                  </MetaItem>
                 ) : (
                   <MetaItem label="Moves on">
-                    {company.next_status_at ? formatDateTime(company.next_status_at) : null}
+                    {company.next_status_at
+                      ? formatDateTime(company.next_status_at)
+                      : null}
                   </MetaItem>
                 )}
                 <MetaItem label="Trial ends">
@@ -168,7 +188,9 @@ export default function OperatorCompanyPage({ params }) {
                       {personName(company.owner)}
                       <div className="text-xs text-muted">
                         {company.owner.email} ·{" "}
-                        {company.owner.email_verified ? "email confirmed" : "email not confirmed"}
+                        {company.owner.email_verified
+                          ? "email confirmed"
+                          : "email not confirmed"}
                       </div>
                     </>
                   ) : null}
@@ -177,12 +199,17 @@ export default function OperatorCompanyPage({ params }) {
                   {company.seats.active} active · {company.seats.invited} invited ·{" "}
                   {company.seats.disabled} disabled
                 </MetaItem>
-                <MetaItem label="Last sign-in">{formatDateTime(company.last_sign_in_at)}</MetaItem>
+                <MetaItem label="Last sign-in">
+                  {formatDateTime(company.last_sign_in_at)}
+                </MetaItem>
                 <MetaItem label="Storage">{formatBytes(company.storage_bytes)}</MetaItem>
               </MetaList>
             </SectionCard>
 
-            <SectionCard title="Records" description="Counts only. Their contents stay with the company.">
+            <SectionCard
+              title="Records"
+              description="Counts only. Their contents stay with the company."
+            >
               <MetaList className="grid grid-cols-2 gap-3 space-y-0 sm:grid-cols-3">
                 <MetaItem label="Leads">{company.counts.leads}</MetaItem>
                 <MetaItem label="Jobs">{company.counts.jobs}</MetaItem>
@@ -192,7 +219,10 @@ export default function OperatorCompanyPage({ params }) {
               </MetaList>
             </SectionCard>
 
-            <SectionCard title="Notes" description="Yours only. The company never sees them.">
+            <SectionCard
+              title="Notes"
+              description="Yours only. The company never sees them."
+            >
               {company.operator_notes ? (
                 <p className="whitespace-pre-wrap text-sm">{company.operator_notes}</p>
               ) : (
@@ -210,10 +240,14 @@ export default function OperatorCompanyPage({ params }) {
             ) : (
               <ol className="space-y-3">
                 {company.exports.map((exp) => (
-                  <li key={exp.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <li
+                    key={exp.id}
+                    className="flex flex-wrap items-center justify-between gap-2 text-sm"
+                  >
                     <div className="min-w-0">
                       <div className="font-medium">
-                        {EXPORT_KIND_LABEL[exp.kind] || "Export"} · {exportStatusLabel(exp.status)}
+                        {EXPORT_KIND_LABEL[exp.kind] || "Export"} ·{" "}
+                        {exportStatusLabel(exp.status)}
                       </div>
                       <div className="text-xs text-muted">
                         Asked {formatDateTime(exp.created_at)}
@@ -227,7 +261,9 @@ export default function OperatorCompanyPage({ params }) {
                         <button
                           key={item.key}
                           type="button"
-                          className={item.primary ? "btn btn-primary btn-sm" : "btn btn-sm"}
+                          className={
+                            item.primary ? "btn btn-primary btn-sm" : "btn btn-sm"
+                          }
                           onClick={() => setAction(item)}
                         >
                           {item.label}
@@ -249,8 +285,7 @@ export default function OperatorCompanyPage({ params }) {
                   <li key={event.id} className="text-sm">
                     <div className="font-medium">{eventSummary(event)}</div>
                     <div className="text-xs text-muted">
-                      {formatDateTime(event.created_at)} ·{" "}
-                      {eventActor(event)}
+                      {formatDateTime(event.created_at)} · {eventActor(event)}
                       {event.detail?.reason ? ` · ${event.detail.reason}` : ""}
                     </div>
                   </li>

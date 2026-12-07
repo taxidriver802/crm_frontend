@@ -69,19 +69,27 @@ export function PinMenu({ kind, id, label, href, variant = "button", onDocked })
   const chevron = (
     <button
       type="button"
-      className={icon ? "icon-btn icon-btn-quiet pin-menu-chevron" : "btn btn-sm pin-menu-chevron"}
+      className={
+        icon ? "icon-btn icon-btn-quiet pin-menu-chevron" : "btn btn-sm pin-menu-chevron"
+      }
       aria-haspopup="menu"
       aria-expanded={open}
       aria-label="More ways to keep this close"
       title="More ways to keep this close"
       onClick={() => setOpen((o) => !o)}
     >
-      <Icon name="chevronDown" className={cx("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+      <Icon
+        name="chevronDown"
+        className={cx("h-3.5 w-3.5 transition-transform", open && "rotate-180")}
+      />
     </button>
   );
 
   return (
-    <div className={cx("pin-menu relative", icon ? "pin-menu-icon" : "pin-menu-button")} ref={rootRef}>
+    <div
+      className={cx("pin-menu relative", icon ? "pin-menu-icon" : "pin-menu-button")}
+      ref={rootRef}
+    >
       {icon ? (
         <button
           type="button"
@@ -94,7 +102,12 @@ export function PinMenu({ kind, id, label, href, variant = "button", onDocked })
           <Icon name="pin" className="h-4 w-4" />
         </button>
       ) : (
-        <button type="button" className="btn btn-sm pin-menu-main" aria-pressed={pinned} onClick={togglePin}>
+        <button
+          type="button"
+          className="btn btn-sm pin-menu-main"
+          aria-pressed={pinned}
+          onClick={togglePin}
+        >
           <Icon name="pin" className="h-3.5 w-3.5" />
           {pinned ? "Pinned" : "Pin"}
         </button>
@@ -120,7 +133,9 @@ export function PinMenu({ kind, id, label, href, variant = "button", onDocked })
               <span className="block">Pin to sidebar</span>
               <span className="block text-xs text-muted">A shortcut in the rail</span>
             </span>
-            {pinned ? <Icon name="check" className="h-4 w-4 shrink-0 text-accent" /> : null}
+            {pinned ? (
+              <Icon name="check" className="h-4 w-4 shrink-0 text-accent" />
+            ) : null}
           </button>
           {canDock ? (
             <button
@@ -136,9 +151,13 @@ export function PinMenu({ kind, id, label, href, variant = "button", onDocked })
               <Icon name="panelRight" className="h-4 w-4 shrink-0 text-muted" />
               <span className="min-w-0 flex-1">
                 <span className="block">Keep open beside pages</span>
-                <span className="block text-xs text-muted">Stays on the right as you move around</span>
+                <span className="block text-xs text-muted">
+                  Stays on the right as you move around
+                </span>
               </span>
-              {docked ? <Icon name="check" className="h-4 w-4 shrink-0 text-accent" /> : null}
+              {docked ? (
+                <Icon name="check" className="h-4 w-4 shrink-0 text-accent" />
+              ) : null}
             </button>
           ) : null}
         </div>

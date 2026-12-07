@@ -34,7 +34,9 @@ export const JOB_COLUMNS = [
         <PeekLink kind="job" id={row.id} className="cell-title">
           {row.title}
         </PeekLink>
-        <span className="cell-sub">{[row.lead?.name, row.address].filter(Boolean).join(" · ") || "—"}</span>
+        <span className="cell-sub">
+          {[row.lead?.name, row.address].filter(Boolean).join(" · ") || "—"}
+        </span>
       </span>
     ),
   },
@@ -104,7 +106,11 @@ export const JOB_COLUMNS = [
     default: false,
     sortValue: (row) => row.money?.contract_total ?? 0,
     render: (row) =>
-      row.money?.contract_total > 0 ? formatMoney(row.money.contract_total) : <Muted>—</Muted>,
+      row.money?.contract_total > 0 ? (
+        formatMoney(row.money.contract_total)
+      ) : (
+        <Muted>—</Muted>
+      ),
   },
   {
     id: "client",
@@ -153,7 +159,9 @@ export const LEAD_COLUMNS = [
         <PeekLink kind="lead" id={row.id} className="cell-title">
           {leadName(row)}
         </PeekLink>
-        <span className="cell-sub">{[row.service_type, row.email].filter(Boolean).join(" · ") || "—"}</span>
+        <span className="cell-sub">
+          {[row.service_type, row.email].filter(Boolean).join(" · ") || "—"}
+        </span>
       </span>
     ),
   },
@@ -169,7 +177,10 @@ export const LEAD_COLUMNS = [
     sortValue: (row) => row.phone,
     render: (row) =>
       row.phone ? (
-        <a href={`tel:${String(row.phone).replace(/[^\d+]/g, "")}`} className="hover:text-accent">
+        <a
+          href={`tel:${String(row.phone).replace(/[^\d+]/g, "")}`}
+          className="hover:text-accent"
+        >
           {row.phone}
         </a>
       ) : (
@@ -270,7 +281,8 @@ export const INVOICE_COLUMNS = [
     id: "balance",
     label: "Balance",
     align: "right",
-    sortValue: (row) => (row.status === "Draft" || row.status === "Void" ? -1 : row.balance_due),
+    sortValue: (row) =>
+      row.status === "Draft" || row.status === "Void" ? -1 : row.balance_due,
     render: (row) =>
       row.status === "Draft" || row.status === "Void" ? (
         <Muted>—</Muted>
@@ -299,7 +311,8 @@ export const INVOICE_COLUMNS = [
     align: "right",
     default: false,
     sortValue: (row) => row.amount_paid,
-    render: (row) => (row.amount_paid > 0 ? formatMoney(row.amount_paid) : <Muted>—</Muted>),
+    render: (row) =>
+      row.amount_paid > 0 ? formatMoney(row.amount_paid) : <Muted>—</Muted>,
   },
   {
     id: "sent",
@@ -338,12 +351,18 @@ export function buildTaskColumns({ onToggle } = {}) {
             <PeekLink
               kind="task"
               id={row.id}
-              className={cx("cell-title", row.status === "Completed" && "text-muted line-through")}
+              className={cx(
+                "cell-title",
+                row.status === "Completed" && "text-muted line-through",
+              )}
             >
               {row.title}
             </PeekLink>
             <span className="cell-sub">
-              {row.job_title || row.lead?.name || row.job_lead?.name || (row.job_id ? `Job #${row.job_id}` : "—")}
+              {row.job_title ||
+                row.lead?.name ||
+                row.job_lead?.name ||
+                (row.job_id ? `Job #${row.job_id}` : "—")}
             </span>
           </span>
         </span>
@@ -354,7 +373,7 @@ export function buildTaskColumns({ onToggle } = {}) {
       label: "When",
       sortValue: (row) => (row.due_date ? new Date(row.due_date).getTime() : null),
       render: (row) => (
-        <span className={cx(isLateTask(row) ? "text-danger font-medium" : "text-muted")}>
+        <span className={cx(isLateTask(row) ? "font-medium text-danger" : "text-muted")}>
           {row.due_date ? formatTaskSchedule(row) : "No date"}
         </span>
       ),
@@ -363,7 +382,9 @@ export function buildTaskColumns({ onToggle } = {}) {
       id: "kind",
       label: "Kind",
       sortValue: (row) => row.kind,
-      render: (row) => <Muted>{row.kind === "appointment" ? "Appointment" : "Task"}</Muted>,
+      render: (row) => (
+        <Muted>{row.kind === "appointment" ? "Appointment" : "Task"}</Muted>
+      ),
     },
     {
       id: "status",

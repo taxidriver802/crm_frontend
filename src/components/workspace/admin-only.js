@@ -31,7 +31,9 @@ export function AdminOnly({ title, area, children }) {
     return (
       <AppShell title={title}>
         <section className="record-unavailable" data-testid="admin-only" role="status">
-          <h2 className="text-base font-semibold">{area} is managed by owners and admins</h2>
+          <h2 className="text-base font-semibold">
+            {area} is managed by owners and admins
+          </h2>
           <p className="text-sm text-muted">
             Ask an owner or admin if something here needs to change.
           </p>

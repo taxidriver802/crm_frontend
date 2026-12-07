@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -97,7 +105,9 @@ export function PeekProvider({ children }) {
     // A fresh token each time, so asking again for a record that is already
     // open (Record payment with the invoice beside the job) still reaches it.
     setPending(
-      options.intent ? { key, intent: options.intent, token: Date.now() + Math.random() } : null,
+      options.intent
+        ? { key, intent: options.intent, token: Date.now() + Math.random() }
+        : null,
     );
     if (dockRef.current?.key === key) {
       dockRef.current.reveal?.();
@@ -145,7 +155,13 @@ export function PeekLink({ kind, id, href, children, className, onClick, ...rest
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        if (
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        ) {
           return;
         }
         event.preventDefault();

@@ -25,7 +25,12 @@ function setViewParam(id) {
  * `onApplyFilters(saved)` applies a saved filter object and returns the
  * filters as the page now holds them (the same shape as `currentFilters`).
  */
-export function SavedViewsControls({ entityType, listPath, currentFilters, onApplyFilters }) {
+export function SavedViewsControls({
+  entityType,
+  listPath,
+  currentFilters,
+  onApplyFilters,
+}) {
   const { askConfirm, confirmModal } = useConfirmModal();
   const workspace = useWorkspace();
   const searchParams = useSearchParams();
@@ -84,7 +89,8 @@ export function SavedViewsControls({ entityType, listPath, currentFilters, onApp
       setViewParam(null);
       return;
     }
-    const applied = onApplyFilters?.(activeView.filters || {}) || activeView.filters || {};
+    const applied =
+      onApplyFilters?.(activeView.filters || {}) || activeView.filters || {};
     appliedRef.current = { id: viewParam, filters: applied };
   }, [viewParam, views, activeView, onApplyFilters]);
 
@@ -123,7 +129,8 @@ export function SavedViewsControls({ entityType, listPath, currentFilters, onApp
     if (!activeView) return;
     askConfirm({
       title: `Delete "${activeView.name}"?`,
-      description: "The filters on screen stay as they are. Anyone it was pinned for loses the pin.",
+      description:
+        "The filters on screen stay as they are. Anyone it was pinned for loses the pin.",
       confirmLabel: "Delete",
       tone: "danger",
       onConfirm: async () => {
@@ -131,7 +138,11 @@ export function SavedViewsControls({ entityType, listPath, currentFilters, onApp
         try {
           await api(`/saved-views/${activeView.id}`, { method: "DELETE" });
           if (workspace.isPinned("view", activeView.id)) {
-            workspace.togglePin({ kind: "view", id: activeView.id, label: activeView.name });
+            workspace.togglePin({
+              kind: "view",
+              id: activeView.id,
+              label: activeView.name,
+            });
           }
           appliedRef.current = { id: "", filters: null };
           setViewParam(null);
@@ -148,7 +159,10 @@ export function SavedViewsControls({ entityType, listPath, currentFilters, onApp
   const pinned = activeView ? workspace.isPinned("view", activeView.id) : false;
 
   return (
-    <div className="flex w-full min-w-0 flex-wrap items-center gap-2" data-testid="saved-views">
+    <div
+      className="flex w-full min-w-0 flex-wrap items-center gap-2"
+      data-testid="saved-views"
+    >
       {isNaming ? (
         <input
           ref={nameInputRef}
@@ -193,7 +207,12 @@ export function SavedViewsControls({ entityType, listPath, currentFilters, onApp
 
       {isNaming ? (
         <>
-          <button type="button" className="btn btn-sm btn-primary" onClick={submitSaveCurrent} disabled={busy}>
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            onClick={submitSaveCurrent}
+            disabled={busy}
+          >
             Save
           </button>
           <button
@@ -228,7 +247,12 @@ export function SavedViewsControls({ entityType, listPath, currentFilters, onApp
             <Icon name="pin" className="h-3.5 w-3.5" />
             {pinned ? "Pinned" : "Pin view"}
           </button>
-          <button type="button" className="btn btn-sm btn-ghost" onClick={deleteActive} disabled={busy}>
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            onClick={deleteActive}
+            disabled={busy}
+          >
             Delete view
           </button>
         </>

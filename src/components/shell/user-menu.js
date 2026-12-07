@@ -12,7 +12,12 @@ export function initialsFor(user) {
   const first = String(user?.first_name || "").trim();
   const last = String(user?.last_name || "").trim();
   const value = `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
-  return value || String(user?.email || "?").charAt(0).toUpperCase();
+  return (
+    value ||
+    String(user?.email || "?")
+      .charAt(0)
+      .toUpperCase()
+  );
 }
 
 export function Avatar({ user, size = "md", className }) {
@@ -49,11 +54,19 @@ function Segment({ value, options, onChange, label }) {
  * account. Workspace-wide admin settings live on /settings as well, so this
  * menu stays short.
  */
-export function UserMenu({ collapsed, onInvite, onShortcuts, onHelp, onLogout, side = "top" }) {
+export function UserMenu({
+  collapsed,
+  onInvite,
+  onShortcuts,
+  onHelp,
+  onLogout,
+  side = "top",
+}) {
   const { user, isAdmin, prefs, updatePrefs } = useWorkspace();
   const { theme } = useTheme();
   const { canInstall, promptInstall } = usePwaInstall();
-  const name = `${user?.first_name || ""} ${user?.last_name || ""}`.trim() || user?.email || "You";
+  const name =
+    `${user?.first_name || ""} ${user?.last_name || ""}`.trim() || user?.email || "You";
 
   return (
     <Menu
@@ -73,7 +86,9 @@ export function UserMenu({ collapsed, onInvite, onShortcuts, onHelp, onLogout, s
           {collapsed ? null : (
             <span className="min-w-0 flex-1 text-left">
               <span className="block truncate text-sm font-medium">{name}</span>
-              <span className="block truncate text-xs text-muted">{ROLE_LABEL[user?.role] || ""}</span>
+              <span className="block truncate text-xs text-muted">
+                {ROLE_LABEL[user?.role] || ""}
+              </span>
             </span>
           )}
         </button>
@@ -90,7 +105,11 @@ export function UserMenu({ collapsed, onInvite, onShortcuts, onHelp, onLogout, s
           <div className="px-2 pb-2">
             <Segment
               label="Theme"
-              value={prefs.appearance?.theme && prefs.appearance.theme !== "system" ? prefs.appearance.theme : theme || "system"}
+              value={
+                prefs.appearance?.theme && prefs.appearance.theme !== "system"
+                  ? prefs.appearance.theme
+                  : theme || "system"
+              }
               onChange={(value) => updatePrefs({ appearance: { theme: value } })}
               options={[
                 { value: "light", label: "Light" },

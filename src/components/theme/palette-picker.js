@@ -70,9 +70,7 @@ export function PalettePicker({
             />
             {palette.label}
             {palette.id === companyPaletteId ? (
-              <span className="ml-auto text-[10px] font-normal opacity-70">
-                company
-              </span>
+              <span className="ml-auto text-[10px] font-normal opacity-70">company</span>
             ) : null}
           </button>
         );

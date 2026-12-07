@@ -53,13 +53,15 @@ export default function ReportsPage() {
     setLoading(true);
     setError("");
     try {
-      const [leadRes, estimateRes, jobRes, trendsRes, collectionsRes] = await Promise.all([
-        api("/reports/lead-funnel"),
-        api("/reports/estimate-outcomes"),
-        api("/reports/job-pipeline"),
-        api("/reports/trends?period=monthly"),
-        api("/reports/collections"),
-      ]);
+      const [leadRes, estimateRes, jobRes, trendsRes, collectionsRes] = await Promise.all(
+        [
+          api("/reports/lead-funnel"),
+          api("/reports/estimate-outcomes"),
+          api("/reports/job-pipeline"),
+          api("/reports/trends?period=monthly"),
+          api("/reports/collections"),
+        ],
+      );
       setCollections({
         monthly: collectionsRes.monthly || [],
         aging: collectionsRes.aging || [],
@@ -131,9 +133,9 @@ export default function ReportsPage() {
     billed: collections.monthly.map((row) => Number(row.billed || 0)),
     collected: collections.monthly.map((row) => Number(row.collected || 0)),
   };
-  const hasMoney = moneySeries.signed.concat(moneySeries.billed, moneySeries.collected).some(
-    (value) => value > 0,
-  );
+  const hasMoney = moneySeries.signed
+    .concat(moneySeries.billed, moneySeries.collected)
+    .some((value) => value > 0);
 
   const estimateCount = (estimateOutcomes.byStatus || []).reduce(
     (sum, row) => sum + Number(row.count || 0),
@@ -257,8 +259,8 @@ export default function ReportsPage() {
                 emptyTitle="No estimate data yet"
                 emptyDescription={
                   <>
-                    <QuietLink href="/estimates/new">Create an estimate</QuietLink> to
-                    see outcomes.
+                    <QuietLink href="/estimates/new">Create an estimate</QuietLink> to see
+                    outcomes.
                   </>
                 }
               />
@@ -274,8 +276,8 @@ export default function ReportsPage() {
                 emptyTitle="No job data yet"
                 emptyDescription={
                   <>
-                    <QuietLink href="/jobs/new">Add a job</QuietLink> to see where
-                    work stands.
+                    <QuietLink href="/jobs/new">Add a job</QuietLink> to see where work
+                    stands.
                   </>
                 }
               />
@@ -319,7 +321,10 @@ export default function ReportsPage() {
                     Receivables aging
                   </div>
                   {(collections.aging || []).map((bucket) => (
-                    <ListRow key={bucket.bucket} className="flex items-center justify-between gap-3">
+                    <ListRow
+                      key={bucket.bucket}
+                      className="flex items-center justify-between gap-3"
+                    >
                       <div className="min-w-0 text-sm">
                         {AGING_LABEL[bucket.bucket] || bucket.bucket}
                         <span className="text-muted"> · {bucket.count}</span>
@@ -341,8 +346,18 @@ export default function ReportsPage() {
                     <GroupedVerticalBars
                       labels={moneySeries.labels}
                       series={[
-                        { key: "signed", label: "Signed", values: moneySeries.signed, series: 1 },
-                        { key: "billed", label: "Billed", values: moneySeries.billed, series: 2 },
+                        {
+                          key: "signed",
+                          label: "Signed",
+                          values: moneySeries.signed,
+                          series: 1,
+                        },
+                        {
+                          key: "billed",
+                          label: "Billed",
+                          values: moneySeries.billed,
+                          series: 2,
+                        },
                         {
                           key: "collected",
                           label: "Collected",

@@ -22,7 +22,15 @@ import {
   personName,
 } from "@/lib/operator";
 
-const COLUMNS = ["Company", "Status", "Owner", "Seats", "Last sign-in", "Storage", "Created"];
+const COLUMNS = [
+  "Company",
+  "Status",
+  "Owner",
+  "Seats",
+  "Last sign-in",
+  "Storage",
+  "Created",
+];
 
 export default function OperatorCompaniesPage() {
   return (
@@ -70,13 +78,14 @@ function CompaniesContent() {
 
   const statusOptions = useMemo(() => {
     const counts = {};
-    for (const company of companies ?? []) counts[company.status] = (counts[company.status] ?? 0) + 1;
+    for (const company of companies ?? [])
+      counts[company.status] = (counts[company.status] ?? 0) + 1;
     return [
       { value: "all", label: "All", count: companies?.length },
       ...COMPANY_STATUS_ORDER.map((value) => ({
         value,
         label: companyStatusLabel(value),
-        count: companies ? counts[value] ?? 0 : undefined,
+        count: companies ? (counts[value] ?? 0) : undefined,
       })),
     ];
   }, [companies]);
@@ -164,17 +173,24 @@ function CompaniesContent() {
                   <div className="min-w-0">
                     <Link
                       href={`/operator/companies/${company.id}`}
-                      className="font-medium text-link md:truncate"
+                      className="text-link font-medium md:truncate"
                     >
                       {company.name}
                     </Link>
-                    <div className="text-xs text-muted sm:text-sm md:truncate">{company.slug}</div>
+                    <div className="text-xs text-muted sm:text-sm md:truncate">
+                      {company.slug}
+                    </div>
                   </div>
                 </Td>
                 <Td label="Status" className="align-top">
-                  <StatusBadge kind="company" status={companyStatusLabel(company.status)} />
+                  <StatusBadge
+                    kind="company"
+                    status={companyStatusLabel(company.status)}
+                  />
                   {company.clears_at ? (
-                    <div className="mt-1 text-xs text-muted">Clears on {formatDate(company.clears_at)}</div>
+                    <div className="mt-1 text-xs text-muted">
+                      Clears on {formatDate(company.clears_at)}
+                    </div>
                   ) : company.next_status_at ? (
                     <div className="mt-1 text-xs text-muted">
                       Moves on {formatDate(company.next_status_at)}
@@ -183,12 +199,17 @@ function CompaniesContent() {
                 </Td>
                 <Td label="Owner" className="align-top">
                   <div className="md:truncate">{personName(company.owner)}</div>
-                  <div className="text-xs text-muted md:truncate">{company.owner?.email}</div>
+                  <div className="text-xs text-muted md:truncate">
+                    {company.owner?.email}
+                  </div>
                 </Td>
                 <Td label="Seats" className="align-top">
                   {company.seats.active}
                   {company.seats.invited ? (
-                    <span className="text-xs text-muted"> · {company.seats.invited} invited</span>
+                    <span className="text-xs text-muted">
+                      {" "}
+                      · {company.seats.invited} invited
+                    </span>
                   ) : null}
                 </Td>
                 <Td label="Last sign-in" className="align-top">

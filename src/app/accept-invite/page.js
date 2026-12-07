@@ -33,7 +33,7 @@ function AcceptInvitePageInner() {
       try {
         const res = await fetch(
           `/api/users/invites/validate?token=${encodeURIComponent(token)}`,
-          { credentials: "include" }
+          { credentials: "include" },
         );
         const data = await res.json();
         if (cancelled) return;
@@ -44,7 +44,7 @@ function AcceptInvitePageInner() {
           if (data.company_slug) {
             const brandRes = await fetch(
               `/api/public/companies/${encodeURIComponent(data.company_slug)}`,
-              { credentials: "omit" }
+              { credentials: "omit" },
             );
             const brandData = await brandRes.json().catch(() => ({}));
             if (!cancelled && brandRes.ok && brandData.company) {

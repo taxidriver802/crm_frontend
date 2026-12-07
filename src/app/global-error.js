@@ -29,7 +29,14 @@ export default function GlobalError({ retry, reset }) {
         <title>{`Something went wrong · ${PRODUCT_NAME}`}</title>
         <div
           data-status-brand="joist"
-          style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 23, fontWeight: 600, letterSpacing: "-0.025em" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 11,
+            fontSize: 23,
+            fontWeight: 600,
+            letterSpacing: "-0.025em",
+          }}
         >
           <JoistMark size={32} />
           <span>{PRODUCT_NAME}</span>
@@ -45,7 +52,9 @@ export default function GlobalError({ retry, reset }) {
             textAlign: "center",
           }}
         >
-          <h1 style={{ margin: "0 0 0.5rem", fontSize: "1.125rem" }}>Something went wrong</h1>
+          <h1 style={{ margin: "0 0 0.5rem", fontSize: "1.125rem" }}>
+            Something went wrong
+          </h1>
           <p style={{ margin: "0 0 1.25rem", color: "#5f5d56", lineHeight: 1.5 }}>
             The app hit an error it could not recover from.
           </p>

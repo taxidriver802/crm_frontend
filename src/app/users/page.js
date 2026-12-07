@@ -8,7 +8,10 @@ import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { useConfirmModal } from "@/components/modals/confirm-modal";
 import { InviteUserModal } from "@/components/modals/invite-user-modal";
-import { AccountHistoryModal, LinkHandoffModal } from "@/components/modals/account-modals";
+import {
+  AccountHistoryModal,
+  LinkHandoffModal,
+} from "@/components/modals/account-modals";
 import { api } from "@/lib/api";
 import { TableRowSkeleton } from "@/components/loading/loadingSkeletons";
 import { Alert } from "@/components/ui/alert";
@@ -72,7 +75,11 @@ function UsersPageContent() {
   const [historyPerson, setHistoryPerson] = useState(null);
 
   function personLabel(user) {
-    return [user?.first_name, user?.last_name].filter(Boolean).join(" ").trim() || user?.email || "them";
+    return (
+      [user?.first_name, user?.last_name].filter(Boolean).join(" ").trim() ||
+      user?.email ||
+      "them"
+    );
   }
 
   async function loadCurrentUser() {
@@ -602,7 +609,7 @@ function UsersPageContent() {
                         {user.status === "active" ? (
                           <Link
                             href={`/reports/team/${user.id}`}
-                            className="mt-1 inline-block text-xs text-link"
+                            className="text-link mt-1 inline-block text-xs"
                           >
                             Performance
                           </Link>
@@ -956,7 +963,10 @@ function UsersPageContent() {
           }}
         />
         <LinkHandoffModal handoff={handoff} onClose={() => setHandoff(null)} />
-        <AccountHistoryModal person={historyPerson} onClose={() => setHistoryPerson(null)} />
+        <AccountHistoryModal
+          person={historyPerson}
+          onClose={() => setHistoryPerson(null)}
+        />
         {confirmModal}
       </div>
     </AppShell>

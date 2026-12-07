@@ -12,7 +12,11 @@ import { HelpLink } from "@/components/help/help-provider";
 import { useOptionalWorkspace } from "@/components/workspace/workspace-provider";
 import { EMPTY_TODAY_ARTICLE } from "@/lib/help";
 import { useToast } from "@/components/toast/toast-provider";
-import { matchesQueueFilter, isOverdueItem, formatActionWhen } from "@/components/dashboard/queue";
+import {
+  matchesQueueFilter,
+  isOverdueItem,
+  formatActionWhen,
+} from "@/components/dashboard/queue";
 
 const KIND_ICON = {
   task: "checklist",
@@ -32,7 +36,9 @@ export function Widget({ title, right, children, id, footer }) {
         {right}
       </div>
       <div className="p-2">{children}</div>
-      {footer ? <div className="border-t border-base px-4 py-2 text-xs text-muted">{footer}</div> : null}
+      {footer ? (
+        <div className="border-t border-base px-4 py-2 text-xs text-muted">{footer}</div>
+      ) : null}
     </section>
   );
 }
@@ -49,13 +55,19 @@ const NEEDS_FILTERS = [
 
 function toneFor(item) {
   if (isOverdueItem(item)) return "danger";
-  if (item.reason === "Work complete, not invoiced" || item.reason === "Sold, not scheduled") return "warning";
+  if (
+    item.reason === "Work complete, not invoiced" ||
+    item.reason === "Sold, not scheduled"
+  )
+    return "warning";
   return null;
 }
 
 export function NeedsYouWidget({ items, loading, onTaskDone }) {
   const workspace = useOptionalWorkspace();
-  const emptyArticle = workspace?.isAdmin ? EMPTY_TODAY_ARTICLE.admin : EMPTY_TODAY_ARTICLE.agent;
+  const emptyArticle = workspace?.isAdmin
+    ? EMPTY_TODAY_ARTICLE.admin
+    : EMPTY_TODAY_ARTICLE.agent;
   const { showToast } = useToast();
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState(false);
@@ -68,14 +80,20 @@ export function NeedsYouWidget({ items, loading, onTaskDone }) {
   async function complete(item) {
     setDoneIds((prev) => new Set(prev).add(item.id));
     try {
-      await api(`/tasks/${item.id}`, { method: "PATCH", body: JSON.stringify({ status: "Completed" }) });
+      await api(`/tasks/${item.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "Completed" }),
+      });
       onTaskDone?.();
       showToast(`Completed “${item.title}”`, {
         tone: "success",
         action: {
           label: "Undo",
           onClick: async () => {
-            await api(`/tasks/${item.id}`, { method: "PATCH", body: JSON.stringify({ status: "Pending" }) });
+            await api(`/tasks/${item.id}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status: "Pending" }),
+            });
             setDoneIds((prev) => {
               const next = new Set(prev);
               next.delete(item.id);
@@ -96,7 +114,10 @@ export function NeedsYouWidget({ items, loading, onTaskDone }) {
   }
 
   const counts = Object.fromEntries(
-    NEEDS_FILTERS.map((f) => [f.id, visible.filter((item) => matchesQueueFilter(item, f.id)).length]),
+    NEEDS_FILTERS.map((f) => [
+      f.id,
+      visible.filter((item) => matchesQueueFilter(item, f.id)).length,
+    ]),
   );
 
   return (
@@ -104,7 +125,11 @@ export function NeedsYouWidget({ items, loading, onTaskDone }) {
       id="needs-you"
       title="Needs you"
       right={
-        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filter what needs you">
+        <div
+          className="flex flex-wrap gap-1"
+          role="tablist"
+          aria-label="Filter what needs you"
+        >
           {NEEDS_FILTERS.map((f) => (
             <button
               key={f.id}
@@ -115,7 +140,9 @@ export function NeedsYouWidget({ items, loading, onTaskDone }) {
               className={cx("note-type", filter === f.id && "note-type-on")}
             >
               {f.label}
-              {counts[f.id] ? <span className="ml-1 opacity-70 num">{counts[f.id]}</span> : null}
+              {counts[f.id] ? (
+                <span className="num ml-1 opacity-70">{counts[f.id]}</span>
+              ) : null}
             </button>
           ))}
         </div>
@@ -136,11 +163,15 @@ export function NeedsYouWidget({ items, loading, onTaskDone }) {
         </div>
       ) : shown.length === 0 ? (
         <div className="widget-empty">
-          {filter === "all" ? "Nothing needs you right now. Clear desk." : "Nothing in this slice."}
+          {filter === "all"
+            ? "Nothing needs you right now. Clear desk."
+            : "Nothing in this slice."}
           {filter === "all" && items.length === 0 ? (
             <div className="mt-2">
               <HelpLink article={emptyArticle}>
-                {emptyArticle === EMPTY_TODAY_ARTICLE.admin ? "New here? Start with your first job" : "How Today works"}
+                {emptyArticle === EMPTY_TODAY_ARTICLE.admin
+                  ? "New here? Start with your first job"
+                  : "How Today works"}
               </HelpLink>
             </div>
           ) : null}
@@ -160,21 +191,36 @@ export function NeedsYouWidget({ items, loading, onTaskDone }) {
                   />
                 ) : (
                   <span className={cx("work-kind", tone && `work-kind-${tone}`)}>
-                    <Icon name={KIND_ICON[item.kind] || "spark"} className="h-3.5 w-3.5" />
+                    <Icon
+                      name={KIND_ICON[item.kind] || "spark"}
+                      className="h-3.5 w-3.5"
+                    />
                   </span>
                 )}
                 <div className="min-w-0">
-                  <PeekLink kind={item.kind} id={item.id} href={item.href} className="block truncate font-medium hover:text-accent">
+                  <PeekLink
+                    kind={item.kind}
+                    id={item.id}
+                    href={item.href}
+                    className="block truncate font-medium hover:text-accent"
+                  >
                     {item.title}
                   </PeekLink>
-                  <div className="truncate work-reason">
-                    <span className={cx(tone === "danger" && "text-danger", tone === "warning" && "text-warning")}>
+                  <div className="work-reason truncate">
+                    <span
+                      className={cx(
+                        tone === "danger" && "text-danger",
+                        tone === "warning" && "text-warning",
+                      )}
+                    >
                       {item.reason}
                     </span>
                     {item.subtitle ? ` · ${item.subtitle}` : ""}
                   </div>
                 </div>
-                <span className="num text-xs text-muted">{formatActionWhen(item.at) || ""}</span>
+                <span className="num text-xs text-muted">
+                  {formatActionWhen(item.at) || ""}
+                </span>
               </li>
             );
           })}
@@ -198,13 +244,18 @@ function dayLabel(date) {
   tomorrow.setDate(today.getDate() + 1);
   if (dayKey(d) === dayKey(today)) return "Today";
   if (dayKey(d) === dayKey(tomorrow)) return "Tomorrow";
-  return d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+  return d.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  });
 }
 
 function timeLabel(task) {
   if (!task.due_date) return "Any time";
   const d = new Date(task.due_date);
-  if (task.kind !== "appointment" && d.getHours() === 0 && d.getMinutes() === 0) return "Due";
+  if (task.kind !== "appointment" && d.getHours() === 0 && d.getMinutes() === 0)
+    return "Due";
   return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
 
@@ -256,16 +307,25 @@ export function AgendaWidget({ tasks, loading, showOwner = false }) {
                   return (
                     <li
                       key={task.id}
-                      className={cx("agenda-item", task.kind === "appointment" && "agenda-item-appt")}
+                      className={cx(
+                        "agenda-item",
+                        task.kind === "appointment" && "agenda-item-appt",
+                      )}
                     >
                       <span className="agenda-time">{timeLabel(task)}</span>
                       <div className="min-w-0">
-                        <PeekLink kind="task" id={task.id} className="block truncate font-medium hover:text-accent">
+                        <PeekLink
+                          kind="task"
+                          id={task.id}
+                          className="block truncate font-medium hover:text-accent"
+                        >
                           {task.title}
                         </PeekLink>
                         {who || where || task.location ? (
                           <div className="truncate text-xs text-muted">
-                            {who ? <span className="font-medium text-main">{who}</span> : null}
+                            {who ? (
+                              <span className="font-medium text-main">{who}</span>
+                            ) : null}
                             {who && (where || task.location) ? " · " : ""}
                             {[where, task.location].filter(Boolean).join(" · ")}
                           </div>
@@ -290,9 +350,24 @@ export function AgendaWidget({ tasks, loading, showOwner = false }) {
 
 export function HandoffsWidget({ sold = [], ready = [], awaiting = [], loading }) {
   const lanes = [
-    { id: "sold", label: "Sold, not scheduled", items: sold, empty: "Every sold job has a date." },
-    { id: "ready", label: "Done, not billed", items: ready, empty: "Every finished job is billed." },
-    { id: "awaiting", label: "Waiting on the client", items: awaiting, empty: "No estimates out." },
+    {
+      id: "sold",
+      label: "Sold, not scheduled",
+      items: sold,
+      empty: "Every sold job has a date.",
+    },
+    {
+      id: "ready",
+      label: "Done, not billed",
+      items: ready,
+      empty: "Every finished job is billed.",
+    },
+    {
+      id: "awaiting",
+      label: "Waiting on the client",
+      items: awaiting,
+      empty: "No estimates out.",
+    },
   ];
   return (
     <Widget id="handoffs" title="Handoffs">
@@ -301,7 +376,11 @@ export function HandoffsWidget({ sold = [], ready = [], awaiting = [], loading }
       ) : (
         <div className="grid gap-2 md:grid-cols-3">
           {lanes.map((lane) => (
-            <div key={lane.id} className="rounded-[10px] bg-surface p-2" data-lane={lane.id}>
+            <div
+              key={lane.id}
+              className="rounded-[10px] bg-surface p-2"
+              data-lane={lane.id}
+            >
               <div className="flex items-center justify-between px-1 pb-1.5">
                 <span className="text-xs font-semibold">{lane.label}</span>
                 <span className="num text-xs text-muted">{lane.items.length}</span>
@@ -319,7 +398,11 @@ export function HandoffsWidget({ sold = [], ready = [], awaiting = [], loading }
                         className="block rounded-lg bg-surface-elevated px-2.5 py-1.5 text-sm shadow-sm hover:text-accent"
                       >
                         <span className="block truncate font-medium">{item.title}</span>
-                        {item.subtitle ? <span className="block truncate text-xs text-muted">{item.subtitle}</span> : null}
+                        {item.subtitle ? (
+                          <span className="block truncate text-xs text-muted">
+                            {item.subtitle}
+                          </span>
+                        ) : null}
                       </PeekLink>
                     </li>
                   ))}
@@ -337,15 +420,28 @@ export function HandoffsWidget({ sold = [], ready = [], awaiting = [], loading }
 
 export function MoneyWidget({ money, loading }) {
   const cells = [
-    { label: "Owed to you", value: money?.outstanding_total, href: "/invoices?status=Open" },
+    {
+      label: "Owed to you",
+      value: money?.outstanding_total,
+      href: "/invoices?status=Open",
+    },
     {
       label: "Past due",
       value: money?.overdue_total,
       href: "/invoices?status=Overdue",
       tone: money?.overdue_total > 0 ? "text-danger" : null,
     },
-    { label: "Approved, not billed", value: money?.unbilled_total, href: "/jobs?phase=billing" },
-    { label: "Collected, 30 days", value: money?.collected_30d, href: "/reports", tone: "text-success" },
+    {
+      label: "Approved, not billed",
+      value: money?.unbilled_total,
+      href: "/jobs?phase=billing",
+    },
+    {
+      label: "Collected, 30 days",
+      value: money?.collected_30d,
+      href: "/reports",
+      tone: "text-success",
+    },
   ];
   return (
     <Widget id="money" title="Money">
@@ -355,7 +451,9 @@ export function MoneyWidget({ money, loading }) {
         <div className="stat-grid" data-testid="money-widget">
           {cells.map((cell) => (
             <Link key={cell.label} href={cell.href} className="stat-cell">
-              <div className={cx("stat-value", cell.tone)}>{formatMoney(cell.value || 0)}</div>
+              <div className={cx("stat-value", cell.tone)}>
+                {formatMoney(cell.value || 0)}
+              </div>
               <div className="stat-label">{cell.label}</div>
             </Link>
           ))}
@@ -388,14 +486,19 @@ export function PipelineWidget({ byStatus = [], loading }) {
       ) : (
         <div className="phase-bars p-1">
           {phases.map((phase) => (
-            <Link key={phase.id} href={`/jobs?phase=${phase.id}`} className="phase-bar-row">
+            <Link
+              key={phase.id}
+              href={`/jobs?phase=${phase.id}`}
+              className="phase-bar-row"
+            >
               <span className="text-muted">{phase.label}</span>
               <span className="phase-bar-track">
                 <span
                   className="phase-bar-fill block"
                   style={{
                     width: `${(phase.count / max) * 100}%`,
-                    opacity: phase.id === "lost" ? 0.35 : phase.id === "closed" ? 0.55 : 1,
+                    opacity:
+                      phase.id === "lost" ? 0.35 : phase.id === "closed" ? 0.55 : 1,
                   }}
                 />
               </span>
@@ -408,14 +511,22 @@ export function PipelineWidget({ byStatus = [], loading }) {
   );
 }
 
-const PIN_ICON = { job: "briefcase", lead: "users", task: "checklist", invoice: "dollar", estimate: "invoice", view: "list" };
+const PIN_ICON = {
+  job: "briefcase",
+  lead: "users",
+  task: "checklist",
+  invoice: "dollar",
+  estimate: "invoice",
+  view: "list",
+};
 
 export function PinnedWidget({ pins = [] }) {
   return (
     <Widget id="pinned" title="Pinned">
       {pins.length === 0 ? (
         <div className="widget-empty">
-          Pin a record from its preview (<Icon name="pin" className="inline h-3 w-3" />) to keep it here and in the sidebar.
+          Pin a record from its preview (<Icon name="pin" className="inline h-3 w-3" />)
+          to keep it here and in the sidebar.
         </div>
       ) : (
         <ul>
@@ -423,7 +534,10 @@ export function PinnedWidget({ pins = [] }) {
             <li key={pin.id}>
               <Link href={pin.href} className="related-line">
                 <span className="flex min-w-0 items-center gap-2">
-                  <Icon name={PIN_ICON[pin.kind] || "pin"} className="h-3.5 w-3.5 text-muted" />
+                  <Icon
+                    name={PIN_ICON[pin.kind] || "pin"}
+                    className="h-3.5 w-3.5 text-muted"
+                  />
                   <span className="truncate">{pin.label}</span>
                 </span>
               </Link>
@@ -470,7 +584,12 @@ export function TeamWidget({ rows = [], loading }) {
                     }}
                   />
                 </span>
-                <span className={cx("num text-right font-semibold", row.tasks_overdue > 0 && "text-danger")}>
+                <span
+                  className={cx(
+                    "num text-right font-semibold",
+                    row.tasks_overdue > 0 && "text-danger",
+                  )}
+                >
                   {row.tasks_open}
                 </span>
               </Link>
@@ -502,7 +621,9 @@ export function ActivityWidget({ activity = [], loading }) {
                     {[view.subject, view.detail].filter(Boolean).join(" · ")}
                   </span>
                 </span>
-                <span className="num shrink-0 text-xs text-soft">{formatActivityTimestamp(entry)}</span>
+                <span className="num shrink-0 text-xs text-soft">
+                  {formatActivityTimestamp(entry)}
+                </span>
               </>
             );
             return (

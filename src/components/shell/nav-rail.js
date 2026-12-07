@@ -46,7 +46,11 @@ function NavLink({ item, collapsed, badge, onNavigate }) {
         clearReturnStack();
         onNavigate?.();
       }}
-      className={cx("rail-link", active && "rail-link-active", collapsed && "rail-link-collapsed")}
+      className={cx(
+        "rail-link",
+        active && "rail-link-active",
+        collapsed && "rail-link-collapsed",
+      )}
       aria-current={active ? "page" : undefined}
       title={collapsed ? item.label : undefined}
       data-nav={item.id}
@@ -54,7 +58,9 @@ function NavLink({ item, collapsed, badge, onNavigate }) {
       <Icon name={item.icon} className="h-[1.05rem] w-[1.05rem]" />
       {collapsed ? null : <span className="min-w-0 flex-1 truncate">{item.label}</span>}
       {badge ? (
-        <span className={cx("rail-badge", collapsed && "rail-badge-dot")}>{collapsed ? "" : badge}</span>
+        <span className={cx("rail-badge", collapsed && "rail-badge-dot")}>
+          {collapsed ? "" : badge}
+        </span>
       ) : null}
     </Link>
   );
@@ -80,14 +86,24 @@ export function NavList({ collapsed = false, unread = 0, onNavigate }) {
             item={item}
             collapsed={collapsed}
             onNavigate={onNavigate}
-            badge={item.id === "inbox" && unread > 0 ? (unread > 99 ? "99+" : String(unread)) : null}
+            badge={
+              item.id === "inbox" && unread > 0
+                ? unread > 99
+                  ? "99+"
+                  : String(unread)
+                : null
+            }
           />
         ))}
       </div>
 
       {pins.length > 0 ? (
         <div className="rail-group">
-          {collapsed ? <div className="rail-rule" /> : <div className="rail-label">Pinned</div>}
+          {collapsed ? (
+            <div className="rail-rule" />
+          ) : (
+            <div className="rail-label">Pinned</div>
+          )}
           {pins.map((pin) => {
             // A pinned record is active on its own page. A pinned view shares its
             // list's path with every other filter, so the list's nav item shows
@@ -101,11 +117,20 @@ export function NavList({ collapsed = false, unread = 0, onNavigate }) {
                     clearReturnStack();
                     onNavigate?.();
                   }}
-                  className={cx("rail-link", active && "rail-link-active", collapsed && "rail-link-collapsed")}
+                  className={cx(
+                    "rail-link",
+                    active && "rail-link-active",
+                    collapsed && "rail-link-collapsed",
+                  )}
                   title={collapsed ? pin.label : undefined}
                 >
-                  <Icon name={PIN_ICON[pin.kind] || "pin"} className="h-[1.05rem] w-[1.05rem]" />
-                  {collapsed ? null : <span className="min-w-0 flex-1 truncate">{pin.label}</span>}
+                  <Icon
+                    name={PIN_ICON[pin.kind] || "pin"}
+                    className="h-[1.05rem] w-[1.05rem]"
+                  />
+                  {collapsed ? null : (
+                    <span className="min-w-0 flex-1 truncate">{pin.label}</span>
+                  )}
                 </Link>
                 {collapsed ? null : (
                   <button
@@ -125,9 +150,18 @@ export function NavList({ collapsed = false, unread = 0, onNavigate }) {
 
       {tools.length > 0 ? (
         <div className="rail-group">
-          {collapsed ? <div className="rail-rule" /> : <div className="rail-label">Tools</div>}
+          {collapsed ? (
+            <div className="rail-rule" />
+          ) : (
+            <div className="rail-label">Tools</div>
+          )}
           {tools.map((item) => (
-            <NavLink key={item.id} item={item} collapsed={collapsed} onNavigate={onNavigate} />
+            <NavLink
+              key={item.id}
+              item={item}
+              collapsed={collapsed}
+              onNavigate={onNavigate}
+            />
           ))}
         </div>
       ) : null}
@@ -158,9 +192,16 @@ export function NavRail({
       aria-label="Sidebar"
     >
       <div className="rail-head">
-        <Link href="/dashboard" className="rail-brand" onClick={() => clearReturnStack()} title={company?.name}>
+        <Link
+          href="/dashboard"
+          className="rail-brand"
+          onClick={() => clearReturnStack()}
+          title={company?.name}
+        >
           <CompanyMark {...companyMarkProps(company)} className="h-7 w-7" alt="" />
-          {collapsed ? null : <span className="truncate">{company?.name || "Workspace"}</span>}
+          {collapsed ? null : (
+            <span className="truncate">{company?.name || "Workspace"}</span>
+          )}
         </Link>
         <button
           type="button"

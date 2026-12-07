@@ -191,7 +191,11 @@ export function JobLifecycleCard({
               />
             </Field>
             <FormActions>
-              <button type="submit" className="btn btn-danger btn-sm" disabled={!!busyStatus}>
+              <button
+                type="submit"
+                className="btn btn-danger btn-sm"
+                disabled={!!busyStatus}
+              >
                 Mark lost
               </button>
             </FormActions>

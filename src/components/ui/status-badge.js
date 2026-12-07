@@ -62,7 +62,10 @@ export function StatusBadge({
         {label ? (
           <span
             aria-hidden="true"
-            className={cx("status-reveal-label", badgeClasses(resolvedTone, size, isChip))}
+            className={cx(
+              "status-reveal-label",
+              badgeClasses(resolvedTone, size, isChip),
+            )}
           >
             {label}
           </span>
@@ -72,6 +75,8 @@ export function StatusBadge({
   }
 
   return (
-    <span className={cx(badgeClasses(resolvedTone, size, isChip), className)}>{label}</span>
+    <span className={cx(badgeClasses(resolvedTone, size, isChip), className)}>
+      {label}
+    </span>
   );
 }

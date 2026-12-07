@@ -35,7 +35,12 @@ const OFFLINE_END = "<!-- joist-mark:end -->";
 const check = process.argv.includes("--check");
 
 const source = (await readFile(SOURCE, "utf8")).trim() + "\n";
-for (const hook of ['class="joist-tile"', 'class="joist-flange"', 'class="joist-web"', 'rx="']) {
+for (const hook of [
+  'class="joist-tile"',
+  'class="joist-flange"',
+  'class="joist-web"',
+  'rx="',
+]) {
   if (!source.includes(hook)) {
     throw new Error(`${path.relative(root, SOURCE)} is missing ${hook}`);
   }
@@ -67,7 +72,9 @@ function maskable(svg) {
 async function png(svg, size) {
   // Drawn at its own pixel size: the shapes sit on even units of the
   // 32-unit grid, so their edges land on whole pixels down to 16px.
-  return sharp(Buffer.from(sized(svg, size))).png({ compressionLevel: 9 }).toBuffer();
+  return sharp(Buffer.from(sized(svg, size)))
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 }
 
 /** PNG-in-ICO: every current browser reads it. */

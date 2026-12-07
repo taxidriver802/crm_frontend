@@ -133,7 +133,8 @@ export default function PublicIntakePage() {
         const body = await res.json().catch(() => ({}));
         if (!cancelled && res.ok) setCompany(body.company || null);
         // The company's account is closed: the form is gone.
-        if (!cancelled && res.status === 410) setGone(body.error || "This page is no longer available.");
+        if (!cancelled && res.status === 410)
+          setGone(body.error || "This page is no longer available.");
       } catch {
         if (!cancelled) setCompany(null);
       } finally {
@@ -239,9 +240,7 @@ export default function PublicIntakePage() {
                 value={form.email}
                 invalid={Boolean(fieldErrors.email)}
                 onChange={(value) => setField("email", value)}
-                onBlur={() =>
-                  setFieldErrors((prev) => ({ ...prev, ...contactErrors() }))
-                }
+                onBlur={() => setFieldErrors((prev) => ({ ...prev, ...contactErrors() }))}
               />
             </Field>
             <Field label="Phone" error={fieldErrors.phone}>
@@ -250,9 +249,7 @@ export default function PublicIntakePage() {
                 invalid={Boolean(fieldErrors.phone)}
                 placeholder="(555) 123-4567"
                 onChange={(value) => setField("phone", value)}
-                onBlur={() =>
-                  setFieldErrors((prev) => ({ ...prev, ...contactErrors() }))
-                }
+                onBlur={() => setFieldErrors((prev) => ({ ...prev, ...contactErrors() }))}
               />
             </Field>
           </div>

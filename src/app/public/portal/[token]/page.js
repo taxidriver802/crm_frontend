@@ -19,7 +19,10 @@ import { paymentMethodLabel } from "@/lib/job-lifecycle";
 function ProjectSteps({ stage }) {
   if (!stage || !Array.isArray(stage.steps) || stage.steps.length === 0) return null;
   return (
-    <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Project progress">
+    <ol
+      className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6"
+      aria-label="Project progress"
+    >
       {stage.steps.map((label, index) => {
         const done = index < stage.step;
         const current = index === stage.step;
@@ -131,13 +134,13 @@ export default function CustomerPortalPage() {
   } = data;
 
   return (
-      <PublicFrame
-        eyebrow="Customer portal"
-        title={job.title}
-        description={job.address || undefined}
-        footer="This portal was generated for your convenience. Contact your project manager for questions."
-        {...publicBrandProps(company)}
-      >
+    <PublicFrame
+      eyebrow="Customer portal"
+      title={job.title}
+      description={job.address || undefined}
+      footer="This portal was generated for your convenience. Contact your project manager for questions."
+      {...publicBrandProps(company)}
+    >
       <SectionCard title="Project status">
         <p className="font-medium" data-testid="portal-stage">
           {stage?.label || "Your project"}
@@ -159,7 +162,9 @@ export default function CustomerPortalPage() {
       {money.contract_total > 0 || money.invoiced_total > 0 ? (
         <SectionCard title="Payments">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <MetaItem label="Project total">${formatCurrency(money.contract_total)}</MetaItem>
+            <MetaItem label="Project total">
+              ${formatCurrency(money.contract_total)}
+            </MetaItem>
             <MetaItem label="Billed">${formatCurrency(money.invoiced_total)}</MetaItem>
             <MetaItem label="Paid">${formatCurrency(money.paid_total)}</MetaItem>
             <MetaItem label="Balance due">
@@ -174,9 +179,13 @@ export default function CustomerPortalPage() {
           {payments.length > 0 ? (
             <div className="mt-4 space-y-2">
               {payments.map((payment) => (
-                <ListRow key={payment.id} className="flex items-center justify-between gap-3">
+                <ListRow
+                  key={payment.id}
+                  className="flex items-center justify-between gap-3"
+                >
                   <div className="min-w-0 text-sm">
-                    {formatDate(payment.received_at)} · {paymentMethodLabel(payment.method)}
+                    {formatDate(payment.received_at)} ·{" "}
+                    {paymentMethodLabel(payment.method)}
                     <span className="text-muted"> · {payment.invoice_number}</span>
                   </div>
                   <div className="shrink-0 font-semibold">
@@ -249,7 +258,9 @@ export default function CustomerPortalPage() {
                     {inv.kind === "deposit" ? "Deposit · " : ""}
                     {formatDate(inv.created_at)}
                     {inv.due_date ? ` · Due ${formatDate(inv.due_date)}` : ""}
-                    {inv.balance_due > 0 ? ` · $${formatCurrency(inv.balance_due)} due` : ""}
+                    {inv.balance_due > 0
+                      ? ` · $${formatCurrency(inv.balance_due)} due`
+                      : ""}
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">

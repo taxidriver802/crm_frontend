@@ -27,7 +27,10 @@ import { api } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { NAV_ITEMS } from "@/lib/preferences";
 import { CompanyMark, companyMarkProps } from "@/components/brand/company-mark";
-import { WorkspaceProvider, useWorkspace } from "@/components/workspace/workspace-provider";
+import {
+  WorkspaceProvider,
+  useWorkspace,
+} from "@/components/workspace/workspace-provider";
 import { PeekProvider } from "@/components/peek/peek-provider";
 import { PeekPanel } from "@/components/peek/peek-panel";
 import { DockPanel } from "@/components/workspace/dock-panel";
@@ -161,7 +164,11 @@ function OfflineBanner() {
             ? "You’re offline. Data needs a connection."
             : "Can’t reach the CRM right now. Changes may not be saved."}
         </span>
-        <button type="button" className="btn btn-sm" onClick={() => window.location.reload()}>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => window.location.reload()}
+        >
           Retry
         </button>
       </Alert>
@@ -212,7 +219,8 @@ function useViewportLock() {
         return;
       }
       const atTop = vertical.scrollTop <= 0;
-      const atBottom = vertical.scrollTop + vertical.clientHeight >= vertical.scrollHeight - 1;
+      const atBottom =
+        vertical.scrollTop + vertical.clientHeight >= vertical.scrollHeight - 1;
       if ((atTop && deltaY > 0) || (atBottom && deltaY < 0)) event.preventDefault();
     }
 
@@ -312,13 +320,21 @@ function AppShellFrame({ children }) {
     };
     apply();
     const observer = new MutationObserver(apply);
-    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
+    observer.observe(document.head, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
     return () => observer.disconnect();
   }, [company?.name]);
 
   // The rail paints from localStorage first (no flash; layout.js marks
   // <html data-sidebar>) and then follows the saved preference once loaded.
-  const localCollapsed = useSyncExternalStore(subscribeRail, readRailCollapsed, () => false);
+  const localCollapsed = useSyncExternalStore(
+    subscribeRail,
+    readRailCollapsed,
+    () => false,
+  );
   useLayoutEffect(() => {
     delete document.documentElement.dataset.sidebar;
   }, []);
@@ -390,13 +406,23 @@ function AppShellFrame({ children }) {
         <div className="workspace">
           <header className="topbar" role="banner">
             <div className="topbar-left">
-              <Link href="/dashboard" className="topbar-brand lg:hidden" aria-label={company?.name || "Today"}>
+              <Link
+                href="/dashboard"
+                className="topbar-brand lg:hidden"
+                aria-label={company?.name || "Today"}
+              >
                 <CompanyMark {...companyMarkProps(company)} className="h-7 w-7" alt="" />
               </Link>
               <ReturnBackButton back={back} />
-              <div className={cx("topbar-title", !description && !crumb && "justify-center")}>
+              <div
+                className={cx("topbar-title", !description && !crumb && "justify-center")}
+              >
                 {crumb && title ? (
-                  <Link href={crumb.href} className="crumb" onClick={() => clearReturnStack()}>
+                  <Link
+                    href={crumb.href}
+                    className="crumb"
+                    onClick={() => clearReturnStack()}
+                  >
                     {crumb.label}
                   </Link>
                 ) : null}
@@ -406,7 +432,11 @@ function AppShellFrame({ children }) {
             </div>
 
             <div className="topbar-right">
-              {right ? <div className="hidden min-w-0 items-center gap-2 lg:flex lg:flex-wrap">{right}</div> : null}
+              {right ? (
+                <div className="hidden min-w-0 items-center gap-2 lg:flex lg:flex-wrap">
+                  {right}
+                </div>
+              ) : null}
               <button
                 type="button"
                 onClick={openSearch}
@@ -434,14 +464,23 @@ function AppShellFrame({ children }) {
 
           {mobileMenuOpen ? (
             <>
-              <Overlay className="lg:hidden" aria-hidden onClick={() => setMobileMenuOpen(false)} />
-              <div className="mobile-menu sheet lg:hidden" role="dialog" aria-label="Menu">
+              <Overlay
+                className="lg:hidden"
+                aria-hidden
+                onClick={() => setMobileMenuOpen(false)}
+              />
+              <div
+                className="mobile-menu sheet lg:hidden"
+                role="dialog"
+                aria-label="Menu"
+              >
                 <div className="sheet-head">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <Avatar user={user} />
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold">
-                        {`${user?.first_name || ""} ${user?.last_name || ""}`.trim() || "Menu"}
+                        {`${user?.first_name || ""} ${user?.last_name || ""}`.trim() ||
+                          "Menu"}
                       </div>
                       <div className="truncate text-xs text-muted">{company?.name}</div>
                     </div>
@@ -458,7 +497,11 @@ function AppShellFrame({ children }) {
                 <div className="sheet-body scrollbar-theme">
                   <NavList unread={unread} onNavigate={() => setMobileMenuOpen(false)} />
                   <div className="rail-group border-t border-base pt-3">
-                    <Link href="/settings" className="rail-link" onClick={() => setMobileMenuOpen(false)}>
+                    <Link
+                      href="/settings"
+                      className="rail-link"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
                       <Icon name="sliders" className="h-[1.05rem] w-[1.05rem]" />
                       <span>Preferences</span>
                     </Link>
@@ -523,7 +566,10 @@ function AppShellFrame({ children }) {
         <PeekPanel />
         <HelpPanel />
 
-        <InviteUserModal open={inviteModalOpen} onClose={() => setInviteModalOpen(false)} />
+        <InviteUserModal
+          open={inviteModalOpen}
+          onClose={() => setInviteModalOpen(false)}
+        />
         <ConfirmModal
           open={logoutConfirmOpen}
           onClose={() => setLogoutConfirmOpen(false)}

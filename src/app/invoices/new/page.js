@@ -133,7 +133,10 @@ function NewInvoicePageInner() {
               />
             </Field>
 
-            <Field label="Notes for the client" help="Shown on the invoice the client opens and on its PDF.">
+            <Field
+              label="Notes for the client"
+              help="Shown on the invoice the client opens and on its PDF."
+            >
               <textarea
                 className="input"
                 rows={3}

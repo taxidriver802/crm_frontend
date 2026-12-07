@@ -12,16 +12,16 @@ your layout follows you to every device.
 
 ## Where things are
 
-| Area | Files |
-|---|---|
-| Shell (rail, topbar, tab bar, sheet, Create, inbox, account menu, shortcuts) | `src/components/app-shell.js`, `src/components/shell/*` |
-| Preferences state (server-backed, optimistic) | `src/components/workspace/workspace-provider.js`, `src/lib/preferences.js` |
-| Peek panel (`?peek=kind:id`) | `src/components/peek/*` |
-| Record layout (head, tabs, rail, arrange) | `src/components/records/*`, `src/app/jobs/[id]/page.js`, `src/app/leads/[id]/page.js` |
-| One table for every list | `src/components/ui/record-table.js`, `src/components/lists/columns.js` |
-| Today | `src/app/dashboard/page.js`, `src/components/today/*` |
-| Preferences page | `src/app/settings/page.js` |
-| Design system ("Field Ledger") | `src/app/workbench.css`, `src/theme/themes/rooftop.js` |
+| Area                                                                         | Files                                                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Shell (rail, topbar, tab bar, sheet, Create, inbox, account menu, shortcuts) | `src/components/app-shell.js`, `src/components/shell/*`                               |
+| Preferences state (server-backed, optimistic)                                | `src/components/workspace/workspace-provider.js`, `src/lib/preferences.js`            |
+| Peek panel (`?peek=kind:id`)                                                 | `src/components/peek/*`                                                               |
+| Record layout (head, tabs, rail, arrange)                                    | `src/components/records/*`, `src/app/jobs/[id]/page.js`, `src/app/leads/[id]/page.js` |
+| One table for every list                                                     | `src/components/ui/record-table.js`, `src/components/lists/columns.js`                |
+| Today                                                                        | `src/app/dashboard/page.js`, `src/components/today/*`                                 |
+| Preferences page                                                             | `src/app/settings/page.js`                                                            |
+| Design system ("Field Ledger")                                               | `src/app/workbench.css`, `src/theme/themes/rooftop.js`                                |
 
 ## Shortcuts
 

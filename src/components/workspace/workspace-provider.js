@@ -41,7 +41,8 @@ function resolveEffective(defaults, mine) {
 function mergePatches(a, b) {
   const out = { ...a };
   for (const [section, value] of Object.entries(b)) {
-    if (value === null || !isObject(value) || !isObject(out[section])) out[section] = value;
+    if (value === null || !isObject(value) || !isObject(out[section]))
+      out[section] = value;
     else out[section] = { ...out[section], ...value };
   }
   return out;
@@ -70,7 +71,8 @@ function applyDocumentAppearance(appearance) {
 export function WorkspaceProvider({ children }) {
   const { showToast } = useToast();
   const { setTheme, theme } = useTheme();
-  const { setPaletteId, clearPersonalPalette, setCompanyPaletteId } = useThemeController();
+  const { setPaletteId, clearPersonalPalette, setCompanyPaletteId } =
+    useThemeController();
 
   const [user, setUser] = useState(null);
   // True once /auth/me answered 401: pages that wait on the user can send
@@ -112,7 +114,9 @@ export function WorkspaceProvider({ children }) {
         // The page keeps the company's brand, looked up the way sign-in does.
         const slug = readStoredCompanySlug();
         if (slug) {
-          fetch(`/api/public/companies/${encodeURIComponent(slug)}`, { credentials: "omit" })
+          fetch(`/api/public/companies/${encodeURIComponent(slug)}`, {
+            credentials: "omit",
+          })
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
               if (data?.company) setCompany(data.company);
@@ -175,7 +179,8 @@ export function WorkspaceProvider({ children }) {
     const palette = effective.appearance?.palette;
     if (palette) setPaletteId(palette);
     // A cleared palette goes back to the company look.
-    if (effective.appearance && effective.appearance.palette === null) clearPersonalPalette();
+    if (effective.appearance && effective.appearance.palette === null)
+      clearPersonalPalette();
     // Theme application is a one-time sync from the server per load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded, effective.appearance?.palette, effective.appearance?.theme]);
@@ -204,7 +209,9 @@ export function WorkspaceProvider({ children }) {
   const updatePrefs = useCallback(
     (patch) => {
       setMine((current) => applyPatch(current, patch));
-      pendingRef.current = pendingRef.current ? mergePatches(pendingRef.current, patch) : patch;
+      pendingRef.current = pendingRef.current
+        ? mergePatches(pendingRef.current, patch)
+        : patch;
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(flush, SAVE_DELAY_MS);
       if (patch.appearance?.theme) setTheme(patch.appearance.theme);
@@ -240,17 +247,14 @@ export function WorkspaceProvider({ children }) {
     }
   }, [clearPersonalPalette, showToast]);
 
-  const saveAsDefaults = useCallback(
-    async (patch) => {
-      const data = await api("/company/workspace-defaults", {
-        method: "PATCH",
-        body: JSON.stringify(patch),
-      });
-      setDefaults(data.defaults || {});
-      return data.defaults;
-    },
-    [],
-  );
+  const saveAsDefaults = useCallback(async (patch) => {
+    const data = await api("/company/workspace-defaults", {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    });
+    setDefaults(data.defaults || {});
+    return data.defaults;
+  }, []);
 
   const pins = useMemo(() => prefs.nav?.pins || [], [prefs.nav?.pins]);
   const isPinned = useCallback(
@@ -263,7 +267,10 @@ export function WorkspaceProvider({ children }) {
       const exists = pins.some((pin) => pin.id === key);
       const next = exists
         ? pins.filter((pin) => pin.id !== key)
-        : [{ id: key, kind, label: String(label || key).slice(0, 120), href }, ...pins].slice(0, 20);
+        : [
+            { id: key, kind, label: String(label || key).slice(0, 120), href },
+            ...pins,
+          ].slice(0, 20);
       updatePrefs({ nav: { pins: next } });
       showToast(exists ? `Unpinned ${label}` : `Pinned ${label}`);
     },

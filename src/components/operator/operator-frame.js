@@ -99,7 +99,9 @@ export function OperatorFrame({ title, description, children }) {
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
                   className={cx(
                     "text-sm font-medium",
-                    isActive(pathname, item.href) ? "text-main" : "text-muted hover:text-main",
+                    isActive(pathname, item.href)
+                      ? "text-main"
+                      : "text-muted hover:text-main",
                   )}
                 >
                   {item.label}

@@ -2,13 +2,7 @@
 
 import { readParam, useUrlFilterSync } from "@/lib/url-filters";
 import { Alert } from "@/components/ui/alert";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
@@ -56,13 +50,17 @@ function TasksPageInner() {
 
   const [title, setTitle] = useState(() => searchParams.get("q") || "");
   const [status, setStatus] = useState(() => statusParam);
-  const [linkedFilter, setLinkedFilter] = useState(() => readParam(searchParams, "linked", "", ["job", "lead"]));
+  const [linkedFilter, setLinkedFilter] = useState(() =>
+    readParam(searchParams, "linked", "", ["job", "lead"]),
+  );
   const [leadId, setLeadId] = useState("");
   const [jobId, setJobId] = useState("");
 
   const [currentUser, setCurrentUser] = useState(null);
   const [teamUsers, setTeamUsers] = useState([]);
-  const [viewScope, setViewScope] = useState(() => readParam(searchParams, "scope", "mine", ["mine", "all"]));
+  const [viewScope, setViewScope] = useState(() =>
+    readParam(searchParams, "scope", "mine", ["mine", "all"]),
+  );
   const [assignedFilter, setAssignedFilter] = useState(() => assignedParam);
 
   const [viewMode, setViewMode] = useState("list");
@@ -107,7 +105,13 @@ function TasksPageInner() {
   );
 
   useUrlFilterSync(
-    { q: title, status, linked: linkedFilter, assignedTo: assignedFilter, scope: viewScope },
+    {
+      q: title,
+      status,
+      linked: linkedFilter,
+      assignedTo: assignedFilter,
+      scope: viewScope,
+    },
     { q: "", status: "", linked: "", assignedTo: "", scope: "mine" },
   );
 
@@ -300,17 +304,27 @@ function TasksPageInner() {
 
   async function setTaskStatus(taskId, nextStatus, { undoable = true } = {}) {
     const before = tasks.find((t) => t.id === taskId);
-    setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: nextStatus } : t)));
+    setTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, status: nextStatus } : t)),
+    );
     try {
       await api(`/tasks/${taskId}`, {
         method: "PATCH",
         body: JSON.stringify({ status: nextStatus }),
       });
       if (undoable && before) {
-        showToast(nextStatus === "Completed" ? `Completed “${before.title}”` : `Reopened “${before.title}”`, {
-          tone: "success",
-          action: { label: "Undo", onClick: () => setTaskStatus(taskId, before.status, { undoable: false }) },
-        });
+        showToast(
+          nextStatus === "Completed"
+            ? `Completed “${before.title}”`
+            : `Reopened “${before.title}”`,
+          {
+            tone: "success",
+            action: {
+              label: "Undo",
+              onClick: () => setTaskStatus(taskId, before.status, { undoable: false }),
+            },
+          },
+        );
       }
       await refreshAll();
     } catch (e) {
@@ -366,7 +380,8 @@ function TasksPageInner() {
   ];
 
   const taskColumns = buildTaskColumns({
-    onToggle: (task) => setTaskStatus(task.id, task.status === "Completed" ? "Pending" : "Completed"),
+    onToggle: (task) =>
+      setTaskStatus(task.id, task.status === "Completed" ? "Pending" : "Completed"),
   });
 
   return (
@@ -523,7 +538,9 @@ function TasksPageInner() {
                   const yyyy = day.getFullYear();
                   const mm = String(day.getMonth() + 1).padStart(2, "0");
                   const dd = String(day.getDate()).padStart(2, "0");
-                  router.push(`${newTaskHref}${newTaskHref.includes("?") ? "&" : "?"}due=${yyyy}-${mm}-${dd}T09:00`);
+                  router.push(
+                    `${newTaskHref}${newTaskHref.includes("?") ? "&" : "?"}due=${yyyy}-${mm}-${dd}T09:00`,
+                  );
                 }}
               />
             </div>
@@ -543,7 +560,9 @@ function TasksPageInner() {
                   <button
                     type="button"
                     className="btn btn-sm"
-                    onClick={() => bulkTasks(rows, { status: "Completed" }, "completed", clear)}
+                    onClick={() =>
+                      bulkTasks(rows, { status: "Completed" }, "completed", clear)
+                    }
                   >
                     Complete
                   </button>
@@ -555,7 +574,10 @@ function TasksPageInner() {
                         if (e.target.value === "") return;
                         bulkTasks(
                           rows,
-                          { assigned_to: e.target.value === "unassigned" ? null : e.target.value },
+                          {
+                            assigned_to:
+                              e.target.value === "unassigned" ? null : e.target.value,
+                          },
                           "reassigned",
                           clear,
                         );

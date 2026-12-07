@@ -42,7 +42,11 @@ export function HealthDot({ health, withLabel = false }) {
       title={reasons ? `${label}: ${reasons}` : label}
     >
       <span className="health-dot" aria-hidden />
-      {withLabel ? <span>{reasons || label}</span> : <span className="sr-only">{label}</span>}
+      {withLabel ? (
+        <span>{reasons || label}</span>
+      ) : (
+        <span className="sr-only">{label}</span>
+      )}
     </span>
   );
 }
@@ -59,7 +63,10 @@ export function PhaseRail({ status, className }) {
   const lost = status === "Lost";
   const index = RAIL_PHASES.findIndex((p) => p.id === current);
   return (
-    <div className={cx("phase-rail", lost && "phase-rail-lost", className)} aria-label={`Phase: ${lost ? "Lost" : RAIL_PHASES[index]?.label}`}>
+    <div
+      className={cx("phase-rail", lost && "phase-rail-lost", className)}
+      aria-label={`Phase: ${lost ? "Lost" : RAIL_PHASES[index]?.label}`}
+    >
       {RAIL_PHASES.map((phase, i) => (
         <div
           key={phase.id}
@@ -86,11 +93,20 @@ export function MoneyStrip({ money, className }) {
   const items = [
     { label: "Contract", value: money.contract_total },
     { label: "Invoiced", value: money.invoiced_total },
-    { label: "Collected", value: money.collected_total, tone: money.collected_total > 0 ? "success" : null },
+    {
+      label: "Collected",
+      value: money.collected_total,
+      tone: money.collected_total > 0 ? "success" : null,
+    },
     {
       label: "Balance",
       value: money.outstanding_total,
-      tone: money.overdue_total > 0 ? "danger" : money.outstanding_total > 0 ? "warning" : null,
+      tone:
+        money.overdue_total > 0
+          ? "danger"
+          : money.outstanding_total > 0
+            ? "warning"
+            : null,
     },
   ];
   return (
@@ -98,7 +114,9 @@ export function MoneyStrip({ money, className }) {
       {items.map((item) => (
         <div key={item.label} className="money-cell">
           <dt>{item.label}</dt>
-          <dd className={cx("num", item.tone && `text-${item.tone}`)}>{formatMoney(item.value)}</dd>
+          <dd className={cx("num", item.tone && `text-${item.tone}`)}>
+            {formatMoney(item.value)}
+          </dd>
         </div>
       ))}
     </dl>
@@ -122,7 +140,13 @@ function isLate(task) {
  * Open work on a lead or job: tick it off (with Undo) or add one in a line.
  * The full task form stays one click away for dates, kinds and assignment.
  */
-export function QuickTasks({ entityType, entityId, limit = 6, onChanged, showDone = false }) {
+export function QuickTasks({
+  entityType,
+  entityId,
+  limit = 6,
+  onChanged,
+  showDone = false,
+}) {
   const { showToast } = useToast();
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -154,12 +178,18 @@ export function QuickTasks({ entityType, entityId, limit = 6, onChanged, showDon
   async function setStatus(task, status, { undoable = true } = {}) {
     setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, status } : t)));
     try {
-      await api(`/tasks/${task.id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+      await api(`/tasks/${task.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      });
       onChanged?.();
       if (undoable && status === "Completed") {
         showToast(`Completed “${task.title}”`, {
           tone: "success",
-          action: { label: "Undo", onClick: () => setStatus(task, "Pending", { undoable: false }) },
+          action: {
+            label: "Undo",
+            onClick: () => setStatus(task, "Pending", { undoable: false }),
+          },
         });
       }
     } catch (e) {
@@ -360,8 +390,12 @@ export function QuickNotes({ entityType, entityId, limit = 3 }) {
           {notes.slice(0, limit).map((note) => (
             <li key={note.id} className="note-line">
               <div className="note-line-meta">
-                <span className="font-medium text-main">{NOTE_LABEL[note.type] || "Note"}</span>
-                {note.direction && note.direction !== "internal" ? <span>· {note.direction}</span> : null}
+                <span className="font-medium text-main">
+                  {NOTE_LABEL[note.type] || "Note"}
+                </span>
+                {note.direction && note.direction !== "internal" ? (
+                  <span>· {note.direction}</span>
+                ) : null}
                 <span>· {formatDateTime(note.created_at)}</span>
               </div>
               <p className="note-line-body">{note.body}</p>
@@ -379,7 +413,9 @@ export function QuickNotes({ entityType, entityId, limit = 3 }) {
 
 export function ContactLinks({ phone, email, address }) {
   const items = [
-    phone ? { icon: "phone", label: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` } : null,
+    phone
+      ? { icon: "phone", label: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` }
+      : null,
     email ? { icon: "mail", label: email, href: `mailto:${email}` } : null,
     address
       ? {
@@ -438,7 +474,14 @@ export function isUnavailable(error) {
  * that is not yours reads the same as one that does not exist: the server
  * scopes both to 404, and the page must not offer controls for either.
  */
-export function RecordUnavailable({ noun, error, listHref, listLabel, onRetry, compact = false }) {
+export function RecordUnavailable({
+  noun,
+  error,
+  listHref,
+  listLabel,
+  onRetry,
+  compact = false,
+}) {
   const missing = isUnavailable(error);
   return (
     <section

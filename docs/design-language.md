@@ -44,11 +44,11 @@ calm, familiar. Brand shows in details, not decoration.
 
 Three shells. Do not mix them.
 
-| Shell | Pages | Rules |
-| --- | --- | --- |
-| App (`AppShell`) | Every signed-in page | Persistent rail (collapses to icons), top bar with search and Create, phone tab bar. `AppShell` `title` is the page's only `h1`. |
-| Auth (`AuthFrame`) | login, register, accept-invite, forgot-password, reset-password | Centred card; the frame title is the only `h1`. Company brand once a slug is known, Joist before that. |
-| Public (`PublicFrame`) | `/public/portal`, `intake`, `estimate`, `invoice` | Company header, one muted "Powered by Joist" line. Always light scheme, company palette. Stacked, always-open sections. |
+| Shell                  | Pages                                                           | Rules                                                                                                                            |
+| ---------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| App (`AppShell`)       | Every signed-in page                                            | Persistent rail (collapses to icons), top bar with search and Create, phone tab bar. `AppShell` `title` is the page's only `h1`. |
+| Auth (`AuthFrame`)     | login, register, accept-invite, forgot-password, reset-password | Centred card; the frame title is the only `h1`. Company brand once a slug is known, Joist before that.                           |
+| Public (`PublicFrame`) | `/public/portal`, `intake`, `estimate`, `invoice`               | Company header, one muted "Powered by Joist" line. Always light scheme, company palette. Stacked, always-open sections.          |
 
 ## Page types
 

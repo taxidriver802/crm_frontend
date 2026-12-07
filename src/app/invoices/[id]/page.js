@@ -14,8 +14,18 @@ import { Icon } from "@/components/icons";
 import { PeekLink } from "@/components/peek/peek-provider";
 import { useWorkspace } from "@/components/workspace/workspace-provider";
 import { PinMenu } from "@/components/workspace/pin-menu";
-import { DetailList, RecordUnavailable, StatusPill } from "@/components/records/record-bits";
-import { RailPanel, TabPanel, Tabs, useRecordSections, useUrlTab } from "@/components/records/record-layout";
+import {
+  DetailList,
+  RecordUnavailable,
+  StatusPill,
+} from "@/components/records/record-bits";
+import {
+  RailPanel,
+  TabPanel,
+  Tabs,
+  useRecordSections,
+  useUrlTab,
+} from "@/components/records/record-layout";
 import {
   InvoiceNextStep,
   InvoiceTotals,
@@ -73,7 +83,12 @@ function LineForm({ form, onChange, onSubmit, saving, onCancel, onDelete, editin
           {saving ? "Saving…" : editing ? "Update line" : "Add line"}
         </button>
         {editing ? (
-          <button type="button" className="btn btn-danger btn-sm" disabled={saving} onClick={onDelete}>
+          <button
+            type="button"
+            className="btn btn-danger btn-sm"
+            disabled={saving}
+            onClick={onDelete}
+          >
             Delete
           </button>
         ) : null}
@@ -87,7 +102,8 @@ function LineForm({ form, onChange, onSubmit, saving, onCancel, onDelete, editin
 
 /** Why the lines cannot change, in the words the server uses. */
 function lockReason(invoice) {
-  if (invoice.status === "Void") return "This invoice is void, so its lines are kept as they were.";
+  if (invoice.status === "Void")
+    return "This invoice is void, so its lines are kept as they were.";
   if (invoice.applied_on) {
     return `${invoice.applied_on} already subtracts this deposit, so its lines are locked. Void ${invoice.applied_on} first if the deposit has to change.`;
   }
@@ -146,7 +162,8 @@ export default function InvoiceRecordPage() {
 
   // A payment recorded in a peek, or a void from the job, shows up here too.
   useRecordChanges((detail) => {
-    if (detail.kind === "invoice" && String(detail.id) === String(id) && !detail.deleted) load();
+    if (detail.kind === "invoice" && String(detail.id) === String(id) && !detail.deleted)
+      load();
   });
 
   const actions = useInvoiceActions(invoice || { id, job_id: null }, setInvoice);
@@ -179,7 +196,8 @@ export default function InvoiceRecordPage() {
   const isAdmin = workspace.isAdmin;
   const locked = invoice.locked;
   const payments = invoice.payments || [];
-  const canVoid = invoice.status !== "Void" && payments.length === 0 && !invoice.applied_on;
+  const canVoid =
+    invoice.status !== "Void" && payments.length === 0 && !invoice.applied_on;
   const canDelete = payments.length === 0 && !invoice.applied_on;
   const pinned = workspace.isPinned("invoice", invoice.id);
 
@@ -210,7 +228,8 @@ export default function InvoiceRecordPage() {
   function confirmRemovePayment(payment) {
     askConfirm({
       title: `Remove the ${formatMoney(payment.amount)} payment?`,
-      description: "Use this to correct a mistake. The balance goes back up, and a closed job reopens.",
+      description:
+        "Use this to correct a mistake. The balance goes back up, and a closed job reopens.",
       confirmLabel: "Remove payment",
       tone: "danger",
       onConfirm: () => actions.removePayment(payment),
@@ -248,7 +267,9 @@ export default function InvoiceRecordPage() {
       tone: "danger",
       onConfirm: async () => {
         try {
-          await api(`/invoices/${invoice.id}/line-items/${editingLine.id}`, { method: "DELETE" });
+          await api(`/invoices/${invoice.id}/line-items/${editingLine.id}`, {
+            method: "DELETE",
+          });
           setLineForm(null);
           setEditingLine(null);
           await load();
@@ -264,14 +285,19 @@ export default function InvoiceRecordPage() {
   const lines = invoice.line_items || [];
 
   return (
-    <AppShell title={invoice.invoice_number} description={invoice.job?.title || undefined}>
+    <AppShell
+      title={invoice.invoice_number}
+      description={invoice.job?.title || undefined}
+    >
       <div className="min-w-0 space-y-4">
         <section className="record-head" data-testid="invoice-head">
           <div className="record-head-top">
             <div className="min-w-0 space-y-2">
               <div className="record-meta">
                 <StatusPill kind="invoice" status={invoice.status} />
-                <span className="tag">{INVOICE_KIND_LABEL[invoice.kind] || "Invoice"}</span>
+                <span className="tag">
+                  {INVOICE_KIND_LABEL[invoice.kind] || "Invoice"}
+                </span>
                 <span>
                   Job{" "}
                   <PeekLink kind="job" id={invoice.job_id} className="link">
@@ -299,18 +325,30 @@ export default function InvoiceRecordPage() {
                 <span className="big-number num">{formatMoney(invoice.balance_due)}</span>
                 <span className="text-sm text-muted">
                   due of {formatMoney(invoice.grand_total)}
-                  {invoice.due_date ? ` · due ${formatDate(invoice.due_date)}` : " · no due date"}
+                  {invoice.due_date
+                    ? ` · due ${formatDate(invoice.due_date)}`
+                    : " · no due date"}
                 </span>
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <PinMenu kind="invoice" id={invoice.id} label={invoice.invoice_number} href={`/invoices/${invoice.id}`} />
+              <PinMenu
+                kind="invoice"
+                id={invoice.id}
+                label={invoice.invoice_number}
+                href={`/invoices/${invoice.id}`}
+              />
               <Menu
                 align="end"
                 label="Invoice actions"
                 className="w-60"
                 trigger={(props) => (
-                  <button type="button" {...props} className="btn btn-sm" aria-label="More invoice actions">
+                  <button
+                    type="button"
+                    {...props}
+                    className="btn btn-sm"
+                    aria-label="More invoice actions"
+                  >
                     More
                     <Icon name="chevronDown" className="h-3.5 w-3.5" />
                   </button>
@@ -336,7 +374,9 @@ export default function InvoiceRecordPage() {
                             actions.copyLink();
                           }}
                         >
-                          {invoice.status === "Draft" ? "Copy link (sends it)" : "Copy client link"}
+                          {invoice.status === "Draft"
+                            ? "Copy link (sends it)"
+                            : "Copy client link"}
                         </MenuItem>
                         <MenuItem
                           icon={<Icon name="mail" className="h-4 w-4 text-muted" />}
@@ -391,7 +431,9 @@ export default function InvoiceRecordPage() {
                 className="btn btn-sm btn-ghost hidden xl:inline-flex"
                 onClick={() => layout.setRailVisible(!layout.railVisible)}
                 aria-pressed={layout.railVisible}
-                title={layout.railVisible ? "Hide the details panel" : "Show the details panel"}
+                title={
+                  layout.railVisible ? "Hide the details panel" : "Show the details panel"
+                }
               >
                 <Icon name="panelLeft" className="h-3.5 w-3.5 rotate-180" />
                 Details
@@ -401,7 +443,11 @@ export default function InvoiceRecordPage() {
           <InvoiceNextStep invoice={invoice} actions={actions} />
         </section>
 
-        <div className={layout.railVisible ? "record-grid" : "record-grid record-grid-norail"}>
+        <div
+          className={
+            layout.railVisible ? "record-grid" : "record-grid record-grid-norail"
+          }
+        >
           <div className="record-main">
             <Tabs
               label="Invoice sections"
@@ -417,8 +463,9 @@ export default function InvoiceRecordPage() {
               <section className="panel">
                 <div className="panel-head">
                   <h2 className="panel-title">Payments</h2>
-                  <span className="text-sm text-muted num">
-                    {formatMoney(invoice.amount_paid)} paid · {formatMoney(invoice.balance_due)} due
+                  <span className="num text-sm text-muted">
+                    {formatMoney(invoice.amount_paid)} paid ·{" "}
+                    {formatMoney(invoice.balance_due)} due
                   </span>
                 </div>
                 <div className="panel-body">
@@ -487,10 +534,13 @@ export default function InvoiceRecordPage() {
                               <div className="font-medium">{item.name}</div>
                               <div className="doc-line-sub">
                                 {item.description ? `${item.description} · ` : ""}
-                                {Number(item.quantity).toLocaleString("en-US")} × {formatMoney(item.unit_price)}
+                                {Number(item.quantity).toLocaleString("en-US")} ×{" "}
+                                {formatMoney(item.unit_price)}
                               </div>
                             </div>
-                            <div className="num shrink-0 font-semibold">{formatMoney(item.line_total)}</div>
+                            <div className="num shrink-0 font-semibold">
+                              {formatMoney(item.line_total)}
+                            </div>
                           </>
                         );
                         return (
@@ -546,9 +596,20 @@ export default function InvoiceRecordPage() {
                           ? "Not yet"
                           : null,
                     },
-                    { label: "Due", value: invoice.due_date ? formatDate(invoice.due_date) : "On receipt" },
-                    { label: "Paid", value: invoice.paid_at ? formatDate(invoice.paid_at) : null },
-                    { label: "Voided", value: invoice.voided_at ? formatDate(invoice.voided_at) : null },
+                    {
+                      label: "Due",
+                      value: invoice.due_date
+                        ? formatDate(invoice.due_date)
+                        : "On receipt",
+                    },
+                    {
+                      label: "Paid",
+                      value: invoice.paid_at ? formatDate(invoice.paid_at) : null,
+                    },
+                    {
+                      label: "Voided",
+                      value: invoice.voided_at ? formatDate(invoice.voided_at) : null,
+                    },
                   ]}
                 />
               </RailPanel>

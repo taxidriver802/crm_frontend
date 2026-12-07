@@ -1,4 +1,8 @@
-import { DEFAULT_PALETTE_ID, PALETTE_STORAGE_KEY, COMPANY_PALETTE_STORAGE_KEY } from "./constants";
+import {
+  DEFAULT_PALETTE_ID,
+  PALETTE_STORAGE_KEY,
+  COMPANY_PALETTE_STORAGE_KEY,
+} from "./constants";
 import { rooftop } from "./themes/rooftop";
 import { azure } from "./themes/azure";
 import { slate } from "./themes/slate";

@@ -184,8 +184,8 @@ export function ShortcutsDialog({ open, onClose, onOpenHelp }) {
         </div>
       ))}
       <p className="mt-5 text-xs text-muted">
-        Navigation items you hide in Preferences keep their shortcuts.{" "}
-        {NAV_ITEMS.length} destinations in all.
+        Navigation items you hide in Preferences keep their shortcuts. {NAV_ITEMS.length}{" "}
+        destinations in all.
       </p>
       {onOpenHelp ? (
         <p className="mt-2 text-sm">

@@ -118,7 +118,10 @@ function FinalExport({ signOutButton }) {
     setSubmitting(true);
     setError("");
     try {
-      await api("/company-export/final", { method: "POST", body: JSON.stringify({ password }) });
+      await api("/company-export/final", {
+        method: "POST",
+        body: JSON.stringify({ password }),
+      });
       setPassword("");
       await reload();
     } catch (err) {
@@ -159,7 +162,8 @@ function FinalExport({ signOutButton }) {
     return (
       <div className="space-y-4">
         <p className="text-center text-sm text-muted">
-          Final export: {exportStatusLabel(latest.status).toLowerCase()}. It will be ready here once it is approved and prepared.
+          Final export: {exportStatusLabel(latest.status).toLowerCase()}. It will be ready
+          here once it is approved and prepared.
         </p>
         <FormActions>{signOutButton(true)}</FormActions>
       </div>
@@ -169,9 +173,15 @@ function FinalExport({ signOutButton }) {
   return (
     <form onSubmit={request} className="space-y-4">
       {latest?.status === "denied" ? (
-        <Alert tone="warning">Your last request wasn’t approved. You can ask again.</Alert>
+        <Alert tone="warning">
+          Your last request wasn’t approved. You can ask again.
+        </Alert>
       ) : null}
-      <Field label="Your password" required help="A copy of every record and file, for 72 hours after it is approved.">
+      <Field
+        label="Your password"
+        required
+        help="A copy of every record and file, for 72 hours after it is approved."
+      >
         <input
           type="password"
           className="input"
@@ -183,7 +193,11 @@ function FinalExport({ signOutButton }) {
       </Field>
       {error ? <Alert variant="inline">{error}</Alert> : null}
       <FormActions>
-        <button type="submit" className="btn btn-primary w-full" disabled={submitting || !password}>
+        <button
+          type="submit"
+          className="btn btn-primary w-full"
+          disabled={submitting || !password}
+        >
           {submitting ? "Requesting…" : "Request final export"}
         </button>
       </FormActions>

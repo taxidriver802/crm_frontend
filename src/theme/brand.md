@@ -4,27 +4,27 @@
 
 ## Two layers
 
-| Layer | What it is | Who decides |
-| --- | --- | --- |
-| **Joist** (app brand) | The name and the mark below. Fixed. | Nobody per install |
+| Layer                      | What it is                                                         | Who decides                                   |
+| -------------------------- | ------------------------------------------------------------------ | --------------------------------------------- |
+| **Joist** (app brand)      | The name and the mark below. Fixed.                                | Nobody per install                            |
 | **Company** (tenant brand) | Uploaded logo, chosen icon mark or initials, palette, company name | The company owner, in Settings → Company look |
 
 Once a company is known, Joist steps back to a footnote or disappears.
 
-| Surface | Brand | Where |
-| --- | --- | --- |
-| Browser tab icon, installed app icon and name | Joist | `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `public/icons/`, `manifest.js` |
-| Signed-out tab title | Joist | `layout.js` metadata |
-| Signed-in tab title | Company: `<company> CRM` | `components/app-shell.js` |
-| Sign-in, before a company is known; register and Forgot password (always) | Joist lockup | `components/auth/auth-frame.js` |
-| Sign-in once a slug resolves (typed or remembered), accept-invite, reset password | Company mark and name | same |
-| Nav rail, phone top bar, Settings | Company | `nav-rail.js`, `app-shell.js`, `settings/page.js` |
-| Customer pages (intake, estimate, portal, invoice) | Company header, plus one muted **Powered by Joist** line | `components/public/public-frame.js` |
-| Invite and password reset emails | Company card, plus one muted **Powered by Joist** line | `crm_backend/src/lib/invite-email.ts`, `reset-email.ts` |
-| Offline page | Joist (inline mark, the service worker caches this page) | `public/offline.html` |
-| 404 / error with no company on screen | Joist lockup | `components/brand/status-page.js` |
-| 404 / error inside the staff shell | None extra; the company rail is already there | same |
-| Loading with no company yet | Quiet empty tile, never another brand | `CompanyMark` with no name |
+| Surface                                                                           | Brand                                                    | Where                                                                               |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Browser tab icon, installed app icon and name                                     | Joist                                                    | `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `public/icons/`, `manifest.js` |
+| Signed-out tab title                                                              | Joist                                                    | `layout.js` metadata                                                                |
+| Signed-in tab title                                                               | Company: `<company> CRM`                                 | `components/app-shell.js`                                                           |
+| Sign-in, before a company is known; register and Forgot password (always)         | Joist lockup                                             | `components/auth/auth-frame.js`                                                     |
+| Sign-in once a slug resolves (typed or remembered), accept-invite, reset password | Company mark and name                                    | same                                                                                |
+| Nav rail, phone top bar, Settings                                                 | Company                                                  | `nav-rail.js`, `app-shell.js`, `settings/page.js`                                   |
+| Customer pages (intake, estimate, portal, invoice)                                | Company header, plus one muted **Powered by Joist** line | `components/public/public-frame.js`                                                 |
+| Invite and password reset emails                                                  | Company card, plus one muted **Powered by Joist** line   | `crm_backend/src/lib/invite-email.ts`, `reset-email.ts`                             |
+| Offline page                                                                      | Joist (inline mark, the service worker caches this page) | `public/offline.html`                                                               |
+| 404 / error with no company on screen                                             | Joist lockup                                             | `components/brand/status-page.js`                                                   |
+| 404 / error inside the staff shell                                                | None extra; the company rail is already there            | same                                                                                |
+| Loading with no company yet                                                       | Quiet empty tile, never another brand                    | `CompanyMark` with no name                                                          |
 
 Never show both brands at full size. Never show **Powered by Joist** in the staff shell.
 
@@ -68,14 +68,14 @@ Rooftop Realty's logo is Rooftop Realty's row's logo (storage key `builtin/rooft
 
 ## Files: one source, generated copies
 
-| File | Role |
-| --- | --- |
-| `src/assets/brand/joist-mark.svg` | **The only drawing. Edit this.** |
-| `src/components/brand/joist.js` | `JoistMark`, `JoistLockup`, `PoweredByJoist`. Imports the drawing through SVGR. |
-| `src/lib/brand.js` | The words: `Joist`, the description, `Powered by Joist` |
-| `scripts/generate-pwa-icons.mjs` | `npm run icons:pwa` writes every copy below from the drawing; `-- --check` fails on drift |
+| File                                                                | Role                                                                                                             |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src/assets/brand/joist-mark.svg`                                   | **The only drawing. Edit this.**                                                                                 |
+| `src/components/brand/joist.js`                                     | `JoistMark`, `JoistLockup`, `PoweredByJoist`. Imports the drawing through SVGR.                                  |
+| `src/lib/brand.js`                                                  | The words: `Joist`, the description, `Powered by Joist`                                                          |
+| `scripts/generate-pwa-icons.mjs`                                    | `npm run icons:pwa` writes every copy below from the drawing; `-- --check` fails on drift                        |
 | `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png` | Generated. Tab and iOS icons (Next file conventions; do not add `icons` to layout metadata, it suppresses these) |
-| `public/icons/icon-192/512.svg/png`, `icon-512-maskable.png` | Generated. Installed app. Maskable keeps the mark inside the centre 80% |
-| `public/offline.html` | Generated block between `joist-mark:start` and `joist-mark:end` |
+| `public/icons/icon-192/512.svg/png`, `icon-512-maskable.png`        | Generated. Installed app. Maskable keeps the mark inside the centre 80%                                          |
+| `public/offline.html`                                               | Generated block between `joist-mark:start` and `joist-mark:end`                                                  |
 
 Do not redraw the mark in a component, a CSS background or another SVG. Change the source, run `npm run icons:pwa`, commit the outputs.

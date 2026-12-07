@@ -13,10 +13,26 @@ import { Icon } from "@/components/icons";
 import { PeekLink, usePeek } from "@/components/peek/peek-provider";
 import { useWorkspace } from "@/components/workspace/workspace-provider";
 import { PinMenu } from "@/components/workspace/pin-menu";
-import { DetailList, RecordUnavailable, StatusPill } from "@/components/records/record-bits";
-import { RailPanel, TabPanel, Tabs, useRecordSections, useUrlTab } from "@/components/records/record-layout";
-import { EstimateLineItemForm, createEmptyLineItem } from "@/components/forms/estimate-line-item-form";
-import { EstimateNextStep, useEstimateActions } from "@/components/documents/estimate-parts";
+import {
+  DetailList,
+  RecordUnavailable,
+  StatusPill,
+} from "@/components/records/record-bits";
+import {
+  RailPanel,
+  TabPanel,
+  Tabs,
+  useRecordSections,
+  useUrlTab,
+} from "@/components/records/record-layout";
+import {
+  EstimateLineItemForm,
+  createEmptyLineItem,
+} from "@/components/forms/estimate-line-item-form";
+import {
+  EstimateNextStep,
+  useEstimateActions,
+} from "@/components/documents/estimate-parts";
 import { INVOICE_KIND_LABEL, formatMoney } from "@/lib/job-lifecycle";
 import { announceChange, useRecordChanges } from "@/lib/record-events";
 
@@ -25,14 +41,26 @@ const TABS = ["scope", "billing"];
 function EstimateTotals({ estimate }) {
   const rows = [
     { label: "Subtotal", value: formatMoney(estimate.subtotal) },
-    estimate.discount_total > 0 ? { label: "Discount", value: `−${formatMoney(estimate.discount_total)}` } : null,
-    estimate.tax_total > 0 ? { label: "Tax", value: formatMoney(estimate.tax_total) } : null,
-    { label: "Total", value: formatMoney(estimate.grand_total), strong: true, testId: "estimate-total" },
+    estimate.discount_total > 0
+      ? { label: "Discount", value: `−${formatMoney(estimate.discount_total)}` }
+      : null,
+    estimate.tax_total > 0
+      ? { label: "Tax", value: formatMoney(estimate.tax_total) }
+      : null,
+    {
+      label: "Total",
+      value: formatMoney(estimate.grand_total),
+      strong: true,
+      testId: "estimate-total",
+    },
   ].filter(Boolean);
   return (
     <div className="totals">
       {rows.map((row) => (
-        <div key={row.label} className={row.strong ? "totals-row totals-row-strong" : "totals-row"}>
+        <div
+          key={row.label}
+          className={row.strong ? "totals-row totals-row-strong" : "totals-row"}
+        >
           <span>{row.label}</span>
           <span className="num" data-testid={row.testId}>
             {row.value}
@@ -56,7 +84,9 @@ function ClientResponse({ estimate }) {
     <section className="panel" data-testid="client-response">
       <div className="panel-head">
         <h2 className="panel-title">Client response</h2>
-        <span className="text-xs text-muted">{formatDate(estimate.client_responded_at)}</span>
+        <span className="text-xs text-muted">
+          {formatDate(estimate.client_responded_at)}
+        </span>
       </div>
       <div className="panel-body space-y-2 text-sm">
         <p>{said}</p>
@@ -131,7 +161,8 @@ export default function EstimateRecordPage() {
   useRecordChanges((detail) => {
     if (!estimate) return;
     if (detail.kind === "estimate" && String(detail.id) === String(id)) return;
-    if (detail.kind === "invoice" && String(detail.jobId) === String(estimate.job_id)) load();
+    if (detail.kind === "invoice" && String(detail.jobId) === String(estimate.job_id))
+      load();
   });
 
   const actions = useEstimateActions(estimate || { id, job_id: null }, setEstimate);
@@ -168,7 +199,9 @@ export default function EstimateRecordPage() {
   const lines = estimate.line_items || [];
   const locked = estimate.locked;
   const pinned = workspace.isPinned("estimate", estimate.id);
-  const changeOrders = siblings.filter((e) => String(e.change_order_of) === String(estimate.id));
+  const changeOrders = siblings.filter(
+    (e) => String(e.change_order_of) === String(estimate.id),
+  );
   const invoices = estimate.invoices || [];
 
   function startLine() {
@@ -230,7 +263,9 @@ export default function EstimateRecordPage() {
       tone: "danger",
       onConfirm: async () => {
         try {
-          await api(`/estimates/${estimate.id}/line-items/${editingLine.id}`, { method: "DELETE" });
+          await api(`/estimates/${estimate.id}/line-items/${editingLine.id}`, {
+            method: "DELETE",
+          });
           closeLineForm();
           await load();
           announceChange({ kind: "estimate", id: estimate.id, jobId: estimate.job_id });
@@ -282,7 +317,8 @@ export default function EstimateRecordPage() {
   function confirmDeclined() {
     askConfirm({
       title: "Mark this estimate declined?",
-      description: "Use this when the client said no another way. You can revise and resend it after.",
+      description:
+        "Use this when the client said no another way. You can revise and resend it after.",
       confirmLabel: "Mark declined",
       tone: "danger",
       onConfirm: () => actions.setStatus("Rejected", "Marked declined."),
@@ -290,14 +326,19 @@ export default function EstimateRecordPage() {
   }
 
   return (
-    <AppShell title={estimate.title || `Estimate #${estimate.id}`} description={estimate.job?.title || undefined}>
+    <AppShell
+      title={estimate.title || `Estimate #${estimate.id}`}
+      description={estimate.job?.title || undefined}
+    >
       <div className="min-w-0 space-y-4">
         <section className="record-head" data-testid="estimate-head">
           <div className="record-head-top">
             <div className="min-w-0 space-y-2">
               <div className="record-meta">
                 <StatusPill kind="estimate" status={estimate.status} />
-                {estimate.change_order_of ? <span className="tag">Change order</span> : null}
+                {estimate.change_order_of ? (
+                  <span className="tag">Change order</span>
+                ) : null}
                 <span>
                   Job{" "}
                   <PeekLink kind="job" id={estimate.job_id} className="link">
@@ -315,23 +356,39 @@ export default function EstimateRecordPage() {
                 {estimate.change_order_of ? (
                   <span>
                     Amends{" "}
-                    <PeekLink kind="estimate" id={estimate.change_order_of} className="link">
-                      {estimate.change_order_of_title || `Estimate #${estimate.change_order_of}`}
+                    <PeekLink
+                      kind="estimate"
+                      id={estimate.change_order_of}
+                      className="link"
+                    >
+                      {estimate.change_order_of_title ||
+                        `Estimate #${estimate.change_order_of}`}
                     </PeekLink>
                   </span>
                 ) : null}
               </div>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="big-number num">{formatMoney(estimate.grand_total)}</span>
+                <span className="big-number num">
+                  {formatMoney(estimate.grand_total)}
+                </span>
                 <span className="text-sm text-muted">
                   {lines.length} line{lines.length === 1 ? "" : "s"}
-                  {estimate.approved_at ? ` · approved ${formatDate(estimate.approved_at)}` : ""}
-                  {!estimate.approved_at && estimate.sent_at ? ` · sent ${formatDate(estimate.sent_at)}` : ""}
+                  {estimate.approved_at
+                    ? ` · approved ${formatDate(estimate.approved_at)}`
+                    : ""}
+                  {!estimate.approved_at && estimate.sent_at
+                    ? ` · sent ${formatDate(estimate.sent_at)}`
+                    : ""}
                 </span>
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <PinMenu kind="estimate" id={estimate.id} label={estimate.title} href={`/estimates/${estimate.id}`} />
+              <PinMenu
+                kind="estimate"
+                id={estimate.id}
+                label={estimate.title}
+                href={`/estimates/${estimate.id}`}
+              />
               <Link className="btn btn-sm" href={`/estimates/${estimate.id}/edit`}>
                 Edit
               </Link>
@@ -340,7 +397,12 @@ export default function EstimateRecordPage() {
                 label="Estimate actions"
                 className="w-60"
                 trigger={(props) => (
-                  <button type="button" {...props} className="btn btn-sm" aria-label="More estimate actions">
+                  <button
+                    type="button"
+                    {...props}
+                    className="btn btn-sm"
+                    aria-label="More estimate actions"
+                  >
                     More
                     <Icon name="chevronDown" className="h-3.5 w-3.5" />
                   </button>
@@ -417,7 +479,9 @@ export default function EstimateRecordPage() {
                 className="btn btn-sm btn-ghost hidden xl:inline-flex"
                 onClick={() => layout.setRailVisible(!layout.railVisible)}
                 aria-pressed={layout.railVisible}
-                title={layout.railVisible ? "Hide the details panel" : "Show the details panel"}
+                title={
+                  layout.railVisible ? "Hide the details panel" : "Show the details panel"
+                }
               >
                 <Icon name="panelLeft" className="h-3.5 w-3.5 rotate-180" />
                 Details
@@ -433,7 +497,11 @@ export default function EstimateRecordPage() {
           />
         </section>
 
-        <div className={layout.railVisible ? "record-grid" : "record-grid record-grid-norail"}>
+        <div
+          className={
+            layout.railVisible ? "record-grid" : "record-grid record-grid-norail"
+          }
+        >
           <div className="record-main">
             <Tabs
               label="Estimate sections"
@@ -441,7 +509,11 @@ export default function EstimateRecordPage() {
               onChange={setTab}
               tabs={[
                 { id: "scope", label: "Scope", count: lines.length },
-                { id: "billing", label: "Billing", count: invoices.length + changeOrders.length },
+                {
+                  id: "billing",
+                  label: "Billing",
+                  count: invoices.length + changeOrders.length,
+                },
               ]}
             />
 
@@ -461,13 +533,16 @@ export default function EstimateRecordPage() {
                   <div className="panel-body space-y-3">
                     {locked ? (
                       <p className="text-sm text-muted">
-                        Approved scope is what the client agreed to, so it is locked. New or different work
-                        goes on a change order.
+                        Approved scope is what the client agreed to, so it is locked. New
+                        or different work goes on a change order.
                       </p>
                     ) : null}
                     {lineError ? <Alert>{lineError}</Alert> : null}
                     {estimate.status === "Draft" && templates.length > 0 && !lineForm ? (
-                      <div className="doc-form flex-row flex-wrap items-end" data-testid="apply-template">
+                      <div
+                        className="doc-form flex-row flex-wrap items-end"
+                        data-testid="apply-template"
+                      >
                         <label className="field-label block min-w-[12rem] flex-1">
                           Start from a template
                           <select
@@ -495,7 +570,11 @@ export default function EstimateRecordPage() {
                       </div>
                     ) : null}
                     {lineForm ? (
-                      <div ref={lineFormRef} className="doc-form" data-testid="estimate-line-form">
+                      <div
+                        ref={lineFormRef}
+                        className="doc-form"
+                        data-testid="estimate-line-form"
+                      >
                         <EstimateLineItemForm
                           form={lineForm}
                           onChange={setLineForm}
@@ -509,7 +588,9 @@ export default function EstimateRecordPage() {
                       </div>
                     ) : null}
                     {lines.length === 0 ? (
-                      <p className="px-1 text-sm text-muted">No lines yet. Add what the client is buying.</p>
+                      <p className="px-1 text-sm text-muted">
+                        No lines yet. Add what the client is buying.
+                      </p>
                     ) : (
                       <ul className="doc-lines">
                         {lines.map((item) => {
@@ -519,10 +600,13 @@ export default function EstimateRecordPage() {
                                 <div className="font-medium">{item.name}</div>
                                 <div className="doc-line-sub">
                                   {item.description ? `${item.description} · ` : ""}
-                                  {Number(item.quantity).toLocaleString("en-US")} × {formatMoney(item.unit_price)}
+                                  {Number(item.quantity).toLocaleString("en-US")} ×{" "}
+                                  {formatMoney(item.unit_price)}
                                 </div>
                               </div>
-                              <div className="num shrink-0 font-semibold">{formatMoney(item.line_total)}</div>
+                              <div className="num shrink-0 font-semibold">
+                                {formatMoney(item.line_total)}
+                              </div>
                             </>
                           );
                           return (
@@ -583,10 +667,14 @@ export default function EstimateRecordPage() {
                             <PeekLink kind="invoice" id={inv.id} className="doc-line">
                               <div className="min-w-0 flex-1">
                                 <div className="font-medium">{inv.invoice_number}</div>
-                                <div className="doc-line-sub">{INVOICE_KIND_LABEL[inv.kind] || "Invoice"}</div>
+                                <div className="doc-line-sub">
+                                  {INVOICE_KIND_LABEL[inv.kind] || "Invoice"}
+                                </div>
                               </div>
                               <StatusPill kind="invoice" status={inv.status} />
-                              <div className="num shrink-0 font-semibold">{formatMoney(inv.grand_total)}</div>
+                              <div className="num shrink-0 font-semibold">
+                                {formatMoney(inv.grand_total)}
+                              </div>
                             </PeekLink>
                           </li>
                         ))}
@@ -622,9 +710,13 @@ export default function EstimateRecordPage() {
                           {changeOrders.map((co) => (
                             <li key={co.id}>
                               <PeekLink kind="estimate" id={co.id} className="doc-line">
-                                <div className="min-w-0 flex-1 font-medium">{co.title}</div>
+                                <div className="min-w-0 flex-1 font-medium">
+                                  {co.title}
+                                </div>
                                 <StatusPill kind="estimate" status={co.status} />
-                                <div className="num shrink-0 font-semibold">{formatMoney(co.grand_total)}</div>
+                                <div className="num shrink-0 font-semibold">
+                                  {formatMoney(co.grand_total)}
+                                </div>
                               </PeekLink>
                             </li>
                           ))}
@@ -654,10 +746,17 @@ export default function EstimateRecordPage() {
                           ? "Not yet"
                           : null,
                     },
-                    { label: "Approved", value: estimate.approved_at ? formatDate(estimate.approved_at) : null },
+                    {
+                      label: "Approved",
+                      value: estimate.approved_at
+                        ? formatDate(estimate.approved_at)
+                        : null,
+                    },
                     {
                       label: "Answered",
-                      value: estimate.client_responded_at ? formatDate(estimate.client_responded_at) : null,
+                      value: estimate.client_responded_at
+                        ? formatDate(estimate.client_responded_at)
+                        : null,
                     },
                   ]}
                 />
@@ -671,7 +770,9 @@ export default function EstimateRecordPage() {
                       : "The scope, the total, the notes, and buttons to approve, decline or ask for changes."}
                 </p>
                 {estimate.share_expires_at ? (
-                  <p className="text-xs text-muted">Link open until {formatDate(estimate.share_expires_at)}.</p>
+                  <p className="text-xs text-muted">
+                    Link open until {formatDate(estimate.share_expires_at)}.
+                  </p>
                 ) : null}
               </RailPanel>
             </aside>

@@ -69,14 +69,14 @@ unless you have also set up cross-site cookies.
 
 ## Scripts
 
-| Command          | Purpose                                           |
-| ---------------- | ------------------------------------------------- |
-| `npm run dev`    | Next dev server (port 3000)                       |
-| `npm run build`  | Production build                                  |
-| `npm start`      | Serve the production build                        |
-| `npm run lint`   | ESLint (`eslint-config-next`)                     |
-| `npm run format` | Prettier (includes `prettier-plugin-tailwindcss`) |
-| `npm run icons:pwa` | Rasterize PWA PNGs from `public/icons/*.svg`   |
+| Command             | Purpose                                           |
+| ------------------- | ------------------------------------------------- |
+| `npm run dev`       | Next dev server (port 3000)                       |
+| `npm run build`     | Production build                                  |
+| `npm start`         | Serve the production build                        |
+| `npm run lint`      | ESLint (`eslint-config-next`)                     |
+| `npm run format`    | Prettier (includes `prettier-plugin-tailwindcss`) |
+| `npm run icons:pwa` | Rasterize PWA PNGs from `public/icons/*.svg`      |
 
 ## Layout
 
@@ -109,11 +109,11 @@ invoice pages.
 
 Three shells. Do not mix them.
 
-| Shell  | Use on                                                                    | Component                       |
-| ------ | ------------------------------------------------------------------------- | ------------------------------- |
-| App    | Signed-in workspace                                                       | `AppShell` — the only page `h1` |
-| Auth   | `/login`, `/register`, `/accept-invite`, `/forgot-password`, `/reset-password` | `AuthFrame`                |
-| Public | `/public/portal`, `/public/intake`, `/public/estimate`, `/public/invoice` | `PublicFrame`                   |
+| Shell  | Use on                                                                         | Component                       |
+| ------ | ------------------------------------------------------------------------------ | ------------------------------- |
+| App    | Signed-in workspace                                                            | `AppShell` — the only page `h1` |
+| Auth   | `/login`, `/register`, `/accept-invite`, `/forgot-password`, `/reset-password` | `AuthFrame`                     |
+| Public | `/public/portal`, `/public/intake`, `/public/estimate`, `/public/invoice`      | `PublicFrame`                   |
 
 `src/proxy.js` is Next 16’s proxy file (the old `middleware` convention). Its
 matcher covers `/dashboard`, `/leads`, `/tasks`, `/files`, `/jobs`,
@@ -151,7 +151,7 @@ Reuse these instead of inventing a parallel set:
   `EstimateNextStep` and `InvoiceNextStep` (`components/documents/*`) do the
   same for documents, so the record, its peek and the job agree.
 - **Keeping screens current:** after a write, `announceChange({ kind, id,
-  jobId })` (`lib/record-events.js`); anything showing that record or job
+jobId })` (`lib/record-events.js`); anything showing that record or job
   reloads through `useRecordChanges`.
 - **Older pieces still in use:** `SectionCard`, `StatusBadge`, `StatCard`
   (reports), `DataTable` (Files, Users, team report), `DetailHeader` (task

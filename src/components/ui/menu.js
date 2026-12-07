@@ -51,7 +51,9 @@ export function Menu({
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey, true);
     requestAnimationFrame(() => {
-      const first = panelRef.current?.querySelector('[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]');
+      const first = panelRef.current?.querySelector(
+        '[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]',
+      );
       first?.focus();
     });
     return () => {
@@ -62,7 +64,9 @@ export function Menu({
 
   function onPanelKeyDown(event) {
     const items = Array.from(
-      panelRef.current?.querySelectorAll('[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]') || [],
+      panelRef.current?.querySelectorAll(
+        '[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]',
+      ) || [],
     );
     if (items.length === 0) return;
     const index = items.indexOf(document.activeElement);
@@ -100,7 +104,11 @@ export function Menu({
           onKeyDown={onPanelKeyDown}
           className={cx(
             "menu-panel",
-            align === "end" ? "right-0" : align === "center" ? "left-1/2 -translate-x-1/2" : "left-0",
+            align === "end"
+              ? "right-0"
+              : align === "center"
+                ? "left-1/2 -translate-x-1/2"
+                : "left-0",
             side === "top" ? "bottom-full mb-1.5" : "top-full mt-1.5",
             className,
           )}
@@ -112,7 +120,16 @@ export function Menu({
   );
 }
 
-export function MenuItem({ children, onSelect, icon, hint, danger, disabled, as: Comp = "button", ...rest }) {
+export function MenuItem({
+  children,
+  onSelect,
+  icon,
+  hint,
+  danger,
+  disabled,
+  as: Comp = "button",
+  ...rest
+}) {
   return (
     <Comp
       role="menuitem"

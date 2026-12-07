@@ -95,7 +95,10 @@ export function CompanyMark({
       <span
         aria-hidden
         data-company-mark="pending"
-        className={cx("inline-block shrink-0 rounded-theme-sm bg-current opacity-[0.12]", className)}
+        className={cx(
+          "inline-block shrink-0 rounded-theme-sm bg-current opacity-[0.12]",
+          className,
+        )}
       />
     );
   }

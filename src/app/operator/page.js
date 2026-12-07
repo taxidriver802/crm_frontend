@@ -44,7 +44,11 @@ export default function OperatorOverviewPage() {
   return (
     <OperatorFrame
       title="Overview"
-      description={data ? `${data.companies} companies · ${data.active_people} people active` : "Loading…"}
+      description={
+        data
+          ? `${data.companies} companies · ${data.active_people} people active`
+          : "Loading…"
+      }
     >
       {error ? <Alert variant="inline">{error}</Alert> : null}
       {data && !data.totp_enabled ? (
@@ -58,11 +62,15 @@ export default function OperatorOverviewPage() {
       ) : null}
       {data?.lifecycle?.dry_run ? (
         <Alert tone="info">
-          The lifecycle timer is in dry run. It logs what it would do and changes no company.
+          The lifecycle timer is in dry run. It logs what it would do and changes no
+          company.
         </Alert>
       ) : null}
 
-      <section aria-label="Companies by status" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section
+        aria-label="Companies by status"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      >
         {data
           ? COMPANY_STATUS_ORDER.map((status) => (
               <StatCard
@@ -82,11 +90,15 @@ export default function OperatorOverviewPage() {
       <SectionCard
         title="Waiting for approval"
         description={
-          data ? `${data.signups_7d} new ${data.signups_7d === 1 ? "company" : "companies"} in the last 7 days` : null
+          data
+            ? `${data.signups_7d} new ${data.signups_7d === 1 ? "company" : "companies"} in the last 7 days`
+            : null
         }
       >
         {!data ? (
-          error ? null : <SectionSkeleton rows={2} />
+          error ? null : (
+            <SectionSkeleton rows={2} />
+          )
         ) : data.pending.length === 0 ? (
           <EmptyState title="No companies waiting" />
         ) : (
@@ -101,13 +113,20 @@ export default function OperatorOverviewPage() {
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{company.name}</div>
                   <div className="truncate text-xs text-muted">
-                    {personName(company.owner)} · {company.owner?.email || "no owner"} · asked{" "}
-                    {formatDate(company.created_at)}
-                    {company.clears_at ? ` · clears ${formatDate(company.clears_at)}` : ""}
+                    {personName(company.owner)} · {company.owner?.email || "no owner"} ·
+                    asked {formatDate(company.created_at)}
+                    {company.clears_at
+                      ? ` · clears ${formatDate(company.clears_at)}`
+                      : ""}
                   </div>
                 </div>
-                <StatusBadge kind="user" status={company.owner?.email_verified ? "Active" : "Pending"}>
-                  {company.owner?.email_verified ? "Email confirmed" : "Email not confirmed"}
+                <StatusBadge
+                  kind="user"
+                  status={company.owner?.email_verified ? "Active" : "Pending"}
+                >
+                  {company.owner?.email_verified
+                    ? "Email confirmed"
+                    : "Email not confirmed"}
                 </StatusBadge>
               </ListRow>
             ))}
@@ -115,9 +134,14 @@ export default function OperatorOverviewPage() {
         )}
       </SectionCard>
 
-      <SectionCard title="Export requests" description="Closing companies asking for their final export.">
+      <SectionCard
+        title="Export requests"
+        description="Closing companies asking for their final export."
+      >
         {!data ? (
-          error ? null : <SectionSkeleton rows={1} />
+          error ? null : (
+            <SectionSkeleton rows={1} />
+          )
         ) : data.export_requests.length === 0 ? (
           <EmptyState title="No export requests" />
         ) : (
@@ -132,8 +156,8 @@ export default function OperatorOverviewPage() {
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{req.company.name}</div>
                   <div className="truncate text-xs text-muted">
-                    {personName(req.requested_by)} · {req.requested_by?.email || "owner"} · asked{" "}
-                    {formatDateTime(req.created_at)}
+                    {personName(req.requested_by)} · {req.requested_by?.email || "owner"}{" "}
+                    · asked {formatDateTime(req.created_at)}
                   </div>
                 </div>
                 {req.final_sent_before ? (
@@ -152,7 +176,9 @@ export default function OperatorOverviewPage() {
         description="Companies pending deletion whose 30 days are up. Delete them, or restore them."
       >
         {!data ? (
-          error ? null : <SectionSkeleton rows={1} />
+          error ? null : (
+            <SectionSkeleton rows={1} />
+          )
         ) : data.ready_to_delete.length === 0 ? (
           <EmptyState title="Nothing to delete" />
         ) : (
@@ -179,7 +205,9 @@ export default function OperatorOverviewPage() {
 
       <SectionCard title="Timers in the next 7 days">
         {!data ? (
-          error ? null : <SectionSkeleton rows={2} />
+          error ? null : (
+            <SectionSkeleton rows={2} />
+          )
         ) : data.timers_7d.length === 0 ? (
           <EmptyState title="No timers due" />
         ) : (
@@ -210,13 +238,18 @@ export default function OperatorOverviewPage() {
         description="Kept as a tombstone. A deleted company’s slug stays reserved until the date shown; a cleared sign-up’s is free at once."
       >
         {!data ? (
-          error ? null : <SectionSkeleton rows={1} />
+          error ? null : (
+            <SectionSkeleton rows={1} />
+          )
         ) : data.recently_deleted.length === 0 ? (
           <EmptyState title="No companies deleted" />
         ) : (
           <div className="space-y-2">
             {data.recently_deleted.map((stone) => (
-              <ListRow key={stone.company_id} className="flex flex-wrap items-center justify-between gap-2">
+              <ListRow
+                key={stone.company_id}
+                className="flex flex-wrap items-center justify-between gap-2"
+              >
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{stone.name}</div>
                   <div className="truncate text-xs text-muted">

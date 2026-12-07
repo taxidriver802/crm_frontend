@@ -122,7 +122,9 @@ export function formatNumberDisplay(value, { group = true } = {}) {
   if (!/^\d+(\.\d*)?$/.test(raw)) return String(value);
 
   const [intPart, dec] = raw.split(".");
-  const grouped = group ? groupedInteger(intPart || "0") : intPart || (raw.includes(".") ? "0" : "");
+  const grouped = group
+    ? groupedInteger(intPart || "0")
+    : intPart || (raw.includes(".") ? "0" : "");
   if (!raw.includes(".")) return grouped;
   return `${grouped}.${dec ?? ""}`;
 }
